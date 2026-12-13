@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/bigsoundbank/whoosh_1795.ogg" id="1_hpg4r"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bigsoundbank/whoosh_1797.ogg" id="2_jpw5p"]
+
+[resource]
+random_pitch = 1.1
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("1_hpg4r")
+stream_1/stream = ExtResource("2_jpw5p")

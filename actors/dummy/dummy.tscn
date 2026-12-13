@@ -1,0 +1,77 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://actors/dummy/dummy.gd" id="1_f23xm"]
+[ext_resource type="Resource" path="res://resources/enemies/training_dummy.tres" id="2_nqb4v"]
+[ext_resource type="Resource" path="res://resources/combat/combat_rules.tres" id="3_l7sxj"]
+[ext_resource type="PackedScene" path="res://ui/damage_number/damage_number.tscn" id="4_o31w6"]
+[ext_resource type="ArrayMesh" path="res://actors/dummy/dummy_stand.res" id="5_tdqac"]
+[ext_resource type="ArrayMesh" path="res://actors/dummy/dummy_body.res" id="6_7prtq"]
+[ext_resource type="ArrayMesh" path="res://actors/dummy/dummy_arm.res" id="7_rk6m8"]
+[ext_resource type="Shape3D" path="res://actors/dummy/dummy_shape.tres" id="8_jftnp"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="9_q08ae"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="10_dst2n"]
+[ext_resource type="Shape3D" path="res://actors/dummy/dummy_hurt_shape.tres" id="11_dst2n"]
+[ext_resource type="SceneReplicationConfig" path="res://actors/dummy/dummy_sync.tres" id="12_t4mfs"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_dummy_hit.tres" id="13_03urp"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_quintain_swing.tres" id="14_03urp"]
+
+[node name="Dummy" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_f23xm")
+data = ExtResource("2_nqb4v")
+rules = ExtResource("3_l7sxj")
+damage_number_scene = ExtResource("4_o31w6")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+mesh = ExtResource("5_tdqac")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Body" type="MeshInstance3D" parent="BodyPivot"]
+mesh = ExtResource("6_7prtq")
+
+[node name="ArmPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="ArmPivot"]
+mesh = ExtResource("7_rk6m8")
+
+[node name="NumberPoint" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = ExtResource("8_jftnp")
+
+[node name="Hurtbox" type="Area3D" parent="." instance=ExtResource("9_q08ae")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_dst2n")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = ExtResource("11_dst2n")
+
+[node name="DummySync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("12_t4mfs")
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+stream = ExtResource("13_03urp")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="SwingSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+stream = ExtResource("14_03urp")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"

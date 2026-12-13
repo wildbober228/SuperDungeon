@@ -10,6 +10,8 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 @onready var _host_button: Button = %HostButton
 @onready var _join_button: Button = %JoinButton
 @onready var _status: Label = %Status
+@onready var _margin: Control = %Margin
+@onready var _settings: Control = %Settings
 
 
 func _ready() -> void:
@@ -47,6 +49,13 @@ func _on_join_pressed() -> void:
 	_status.text = "Подключаюсь к %s…" % address
 
 
+func _on_settings_pressed() -> void:
+	_margin.visible = false
+	_settings.open()
+	await _settings.closed
+	_margin.visible = true
+
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
@@ -81,6 +90,7 @@ func _load_settings() -> void:
 
 func _save_settings() -> void:
 	var config := ConfigFile.new()
+	config.load(SETTINGS_PATH)  # там же громкость (GameSettings) — не затираем
 	config.set_value("player", "name", _name_edit.text.strip_edges())
 	config.set_value("network", "address", _address_edit.text.strip_edges())
 	config.set_value("network", "port", _port())

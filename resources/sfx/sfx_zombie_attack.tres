@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=4 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/angry_zombie_grunting.mp3" id="1_nmqcg"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/frightening_zombie_roar.mp3" id="2_nmqcg"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/monster_growl.mp3" id="3_nmqcg"]
+
+[resource]
+random_pitch = 1.1
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("1_nmqcg")
+stream_1/stream = ExtResource("2_nmqcg")
+stream_2/stream = ExtResource("3_nmqcg")

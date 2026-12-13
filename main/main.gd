@@ -6,9 +6,12 @@ extends Node
 
 @export var player_scene: PackedScene
 @export var start_level: PackedScene
+## Хост расставляет врагов по EnemySpawnPoint уровня (DevCli --no-enemies выключает).
+@export var spawn_enemies: bool = true
 
 @onready var _level_root: Node3D = %Level
 @onready var _players: Node3D = %Players
+@onready var _enemies: Node3D = %Enemies
 @onready var _player_spawner: MultiplayerSpawner = %PlayerSpawner
 @onready var _main_menu: CanvasLayer = %MainMenu
 @onready var _pause_menu: CanvasLayer = %PauseMenu
@@ -16,6 +19,7 @@ extends Node
 
 
 func _ready() -> void:
+	GameSettings.load_and_apply()
 	_player_spawner.spawn_function = _create_player
 	Net.hosted.connect(_on_hosted)
 	Net.joined.connect(_on_joined)
@@ -28,9 +32,21 @@ func _ready() -> void:
 
 func _on_hosted() -> void:
 	_clear_world()
-	_level_root.add_child(start_level.instantiate(), true)
+	var level := start_level.instantiate() as Level
+	_level_root.add_child(level, true)
 	_spawn_player(1)
 	_hud.visible = true
+	if spawn_enemies:
+		# Враги ходят по навмешу: ждём, пока хост его испечёт.
+		if level.get_node_or_null("%Nav") and not level.navigation_baked:
+			level.navigation_ready.connect(_spawn_enemies, CONNECT_ONE_SHOT)
+		else:
+			_spawn_enemies()
+
+
+func _spawn_enemies() -> void:
+	for point: EnemySpawnPoint in get_tree().get_nodes_in_group("enemy_spawn_points"):
+		point.spawn_into(_enemies)
 
 
 func _on_joined() -> void:
@@ -77,7 +93,7 @@ func _return_to_menu(reason: String) -> void:
 
 
 func _clear_world() -> void:
-	for container: Node in [_players, _level_root]:
+	for container: Node in [_enemies, _players, _level_root]:
 		for child in container.get_children():
 			container.remove_child(child)
 			child.queue_free()

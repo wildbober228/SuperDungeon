@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=2 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/enemy_death_voice.mp3" id="1_scw1u"]
+
+[resource]
+random_pitch = 1.12
+random_volume_offset_db = 0.5
+streams_count = 1
+stream_0/stream = ExtResource("1_scw1u")

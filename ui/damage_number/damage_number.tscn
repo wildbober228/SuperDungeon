@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/AlegreyaSC-Regular.ttf" id="1_48hyd"]
+[ext_resource type="Script" path="res://ui/damage_number/damage_number.gd" id="1_i4q1m"]
+
+[node name="DamageNumber" type="Label3D"]
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.85, 0.6, 1)
+text = "35"
+font = ExtResource("1_48hyd")
+font_size = 56
+outline_size = 10
+script = ExtResource("1_i4q1m")

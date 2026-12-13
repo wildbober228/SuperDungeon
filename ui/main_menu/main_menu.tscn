@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://ui/main_menu/main_menu.gd" id="1_uhj5c"]
 [ext_resource type="Texture2D" path="res://ui/main_menu/menu_bg.jpg" id="2_mu8pm"]
+[ext_resource type="PackedScene" path="res://ui/settings/settings_panel.tscn" id="3_i5wg5"]
+[ext_resource type="Script" path="res://ui/settings/settings_panel.gd" id="4_3c04x"]
 
 [node name="MainMenu" type="CanvasLayer"]
 layer = 10
@@ -30,6 +32,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Margin" type="MarginContainer" parent="Root"]
+unique_name_in_owner = true
 layout_mode = 0
 anchor_bottom = 1.0
 offset_right = 720.0
@@ -118,12 +121,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Подключиться"
 
-[node name="QuitButton" type="Button" parent="Root/Margin/VBox"]
-custom_minimum_size = Vector2(220, 58)
-layout_mode = 2
-size_flags_horizontal = 0
-text = "Выход"
-
 [node name="Status" type="Label" parent="Root/Margin/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(520, 0)
@@ -131,6 +128,32 @@ layout_mode = 2
 theme_type_variation = &"HintLabel"
 autowrap_mode = 3
 
+[node name="SettingsButton" type="Button" parent="Root/Margin/VBox"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Настройки"
+
+[node name="QuitButton" type="Button" parent="Root/Margin/VBox"]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Выход"
+
+[node name="SettingsCenter" type="CenterContainer" parent="Root"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Settings" type="PanelContainer" parent="Root/SettingsCenter" instance=ExtResource("3_i5wg5")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+script = ExtResource("4_3c04x")
+
 [connection signal="pressed" from="Root/Margin/VBox/Panel/Form/Buttons/HostButton" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="Root/Margin/VBox/Panel/Form/Buttons/JoinButton" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="Root/Margin/VBox/SettingsButton" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Root/Margin/VBox/QuitButton" to="." method="_on_quit_pressed"]

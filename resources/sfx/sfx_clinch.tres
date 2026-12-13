@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=4 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/drawKnife1.ogg" id="1_mq4p8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/drawKnife2.ogg" id="2_mq4p8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/drawKnife3.ogg" id="3_mq4p8"]
+
+[resource]
+random_pitch = 1.15
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_mq4p8")
+stream_1/stream = ExtResource("2_mq4p8")
+stream_2/stream = ExtResource("3_mq4p8")

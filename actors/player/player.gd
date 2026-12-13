@@ -4,6 +4,8 @@ extends CharacterBody3D
 ## себя сам и пишет состояние в sync_*; остальные пиры плавно догоняют его.
 
 const LOOK_LIMIT: float = 1.45
+## Звуки боя, которые владелец рассылает всем (RPC _play_combat_sound).
+enum CombatSound { BLOCK, PARRY, GUARD_BREAK, CLINCH, HURT }
 
 @export var stats: PlayerStats
 @export var interpolation_speed: float = 15.0
@@ -22,13 +24,25 @@ const LOOK_LIMIT: float = 1.45
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _level_ready: bool = false
+var _jump_timer: float = 0.0
+var _sprint_active: bool = false
+var _last_swing: int = 0
+var _step_distance: float = 0.0
 
 @onready var _head: Node3D = %Head
-@onready var _camera: Camera3D = %Camera
+@onready var _camera: CameraMotion = %Camera
 @onready var _body: PlayerBody = %Body
-@onready var _view_model: Node3D = %ViewModel
+@onready var _view_model: ViewModel = %ViewModel
 @onready var _interact_ray: RayCast3D = %InteractRay
 @onready var _name_label: Label3D = %NameLabel
+@onready var _combat: PlayerCombat = %Combat
+@onready var _stamina: StaminaComponent = %Stamina
+@onready var _sword_sound: AudioStreamPlayer3D = %SwordSound
+@onready var _footstep_sound: AudioStreamPlayer3D = %FootstepSound
+@onready var _armor_sound: AudioStreamPlayer3D = %ArmorSound
+@onready var _combat_sounds: Dictionary[int, AudioStreamPlayer3D] = {
+	CombatSound.BLOCK: %BlockSound, CombatSound.PARRY: %ParrySound,
+	CombatSound.GUARD_BREAK: %GuardBreakSound, CombatSound.CLINCH: %ClinchSound, CombatSound.HURT: %HurtSound}
 
 
 func _enter_tree() -> void:
@@ -48,6 +62,7 @@ func _ready() -> void:
 	rotation.y = sync_yaw
 	if local:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_connect_feedback()
 	else:
 		set_physics_process(false)
 	Events.player_spawned.emit(name.to_int())
@@ -62,12 +77,29 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion := event as InputEventMouseMotion
-		rotate_y(-motion.screen_relative.x * stats.mouse_sensitivity)
-		_head.rotation.x = clampf(_head.rotation.x - motion.screen_relative.y * stats.mouse_sensitivity, -LOOK_LIMIT, LOOK_LIMIT)
+		var sensitivity := stats.mouse_sensitivity * GameSettings.mouse_sensitivity
+		rotate_y(-motion.screen_relative.x * sensitivity)
+		_head.rotation.x = clampf(_head.rotation.x - motion.screen_relative.y * sensitivity, -LOOK_LIMIT, LOOK_LIMIT)
 	elif event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var target := get_interact_target()
 		if target:
 			target.request_interact()
+
+
+func get_combat() -> PlayerCombat:
+	return _combat
+
+
+func get_health() -> HealthComponent:
+	return %Health
+
+
+func get_stamina() -> StaminaComponent:
+	return _stamina
+
+
+func is_alive() -> bool:
+	return _combat.state != PlayerCombat.State.DEAD
 
 
 ## То, на что игрок сейчас смотрит (для подсказки в HUD).
@@ -85,22 +117,140 @@ func _physics_process(delta: float) -> void:
 			return
 	# Пока открыто меню или пауза (мышь свободна), ввод не управляет игроком.
 	var controls := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if controls else Vector2.ZERO
+	var sprinting := _update_sprint(controls and Input.is_action_pressed("sprint") and input.y < -0.3, delta)
+	_jump_timer = maxf(_jump_timer - delta, 0.0)
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
-	elif controls and Input.is_action_just_pressed("jump"):
+	elif controls and Input.is_action_just_pressed("jump") and _can_jump():
 		velocity.y = stats.jump_velocity
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if controls else Vector2.ZERO
-	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
-	var speed := stats.sprint_speed if controls and Input.is_action_pressed("sprint") else stats.walk_speed
-	var accel := stats.acceleration * (1.0 if is_on_floor() else stats.air_control) * delta
-	velocity.x = move_toward(velocity.x, direction.x * speed, accel)
-	velocity.z = move_toward(velocity.z, direction.z * speed, accel)
+		_stamina.spend(stats.jump_stamina_cost)
+	_apply_walk(input * _combat.get_move_multiplier(), sprinting, delta)
+	var fall_speed := -velocity.y
+	var was_on_floor := is_on_floor()
 	move_and_slide()
+	if is_on_floor() and not was_on_floor:
+		_on_landed(fall_speed)
+	var local_velocity := velocity * transform.basis
+	_camera.update_motion(local_velocity, is_on_floor(), stats.walk_speed, delta)
 	sync_position = global_position
 	sync_yaw = rotation.y
 	sync_pitch = _head.rotation.x
 	move_speed = Vector2(velocity.x, velocity.z).length()
 	grounded = is_on_floor()
+
+
+## Бег тратит выносливость; начать его можно только с запасом sprint_min_stamina.
+func _update_sprint(wants: bool, delta: float) -> bool:
+	var sprinting := wants and _combat.can_sprint() and _stamina.stamina > 0.0
+	if sprinting and not _sprint_active and _stamina.stamina < stats.sprint_min_stamina:
+		sprinting = false
+	_sprint_active = sprinting
+	if sprinting and is_on_floor() and Vector2(velocity.x, velocity.z).length() > stats.walk_speed * 0.5:
+		_stamina.spend(stats.sprint_stamina_per_second * delta)
+	return sprinting
+
+
+func _can_jump() -> bool:
+	return _jump_timer <= 0.0 and _combat.can_jump() and _stamina.stamina >= stats.jump_stamina_cost
+
+
+## Горизонтальная скорость рыцаря: разгон медленный, торможение и гашение заноса быстрые.
+func _apply_walk(input: Vector2, sprinting: bool, delta: float) -> void:
+	var forward_speed := stats.sprint_speed if sprinting else stats.walk_speed
+	var back_speed := stats.walk_speed * stats.back_multiplier
+	var local_target := Vector3(
+		input.x * stats.walk_speed * stats.strafe_multiplier,
+		0.0,
+		input.y * (forward_speed if input.y < 0.0 else back_speed))
+	var target := transform.basis * local_target
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
+	if not is_on_floor():
+		horizontal = horizontal.move_toward(target, stats.acceleration * stats.air_control * delta)
+	elif target.length_squared() < 0.0001:
+		horizontal = horizontal.move_toward(Vector3.ZERO, stats.deceleration * delta)
+	else:
+		var direction := target.normalized()
+		var along := horizontal.dot(direction)
+		var side := (horizontal - direction * along).move_toward(Vector3.ZERO, stats.turn_friction * delta)
+		var target_speed := target.length()
+		var rate := stats.deceleration
+		if along >= 0.0 and along < target_speed:
+			rate = stats.acceleration if along < stats.walk_speed else stats.sprint_acceleration
+		along = move_toward(along, target_speed, rate * delta)
+		horizontal = direction * along + side
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+
+
+func _on_landed(fall_speed: float) -> void:
+	velocity.x *= stats.landing_speed_keep
+	velocity.z *= stats.landing_speed_keep
+	_jump_timer = stats.jump_cooldown
+	_camera.land(fall_speed)
+
+
+## Отклик боя у владельца: анимации вьюмодели и тряска камеры.
+func _connect_feedback() -> void:
+	var weapon := _combat.weapon
+	_view_model.set_attack_timing(weapon.attack_duration, weapon.hit_start, weapon.hit_end)
+	_combat.attack_started.connect(func(swing: int) -> void:
+		_camera.play_swing(1.0 if swing % 2 == 1 else -1.0, weapon.hit_start, weapon.hit_end))
+	_combat.attack_started.connect(_view_model.play_attack)
+	_combat.state_changed.connect(_view_model.set_combat_state)
+	_combat.state_changed.connect(func(state: PlayerCombat.State) -> void:
+		if state != PlayerCombat.State.ATTACK:
+			_camera.cancel_swing())
+	_combat.hit_landed.connect(_view_model.hit_stop)
+	_combat.hit_landed.connect(_camera.shake.bind(0.12))
+	_combat.blocked_hit.connect(func(_cost: float) -> void:
+		_view_model.play_block_hit()
+		_camera.shake(0.35))
+	_combat.parried.connect(_view_model.play_block_hit)
+	_combat.guard_broken.connect(_camera.shake.bind(0.7))
+	_combat.took_damage.connect(func(amount: float) -> void: _camera.shake(clampf(amount / 30.0, 0.25, 0.8)))
+	_combat.blocked_hit.connect(func(_cost: float) -> void: _play_combat_sound.rpc(CombatSound.BLOCK))
+	_combat.parried.connect(func() -> void: _play_combat_sound.rpc(CombatSound.PARRY))
+	_combat.guard_broken.connect(func() -> void: _play_combat_sound.rpc(CombatSound.GUARD_BREAK))
+	_combat.clinch_progress_changed.connect(_on_clinch_progress)
+	_camera.footstep.connect(_play_footstep)
+	_combat.took_damage.connect(func(_amount: float) -> void: _play_combat_sound.rpc(CombatSound.HURT))
+	_combat.died.connect(_camera.set_dead.bind(true))
+	_combat.respawned.connect(_camera.set_dead.bind(false))
+
+
+var _last_clinch_progress: float = 0.0
+
+
+func _on_clinch_progress(progress: float) -> void:
+	# Скрежет — только на кликах (полоска растёт), не на её убывании.
+	if progress > _last_clinch_progress + 0.01:
+		_play_combat_sound.rpc(CombatSound.CLINCH)
+	_last_clinch_progress = progress
+
+
+## Шаг: удар подошвы и через раз звон доспеха.
+func _play_footstep() -> void:
+	_footstep_sound.play()
+	if randf() < 0.6:
+		_armor_sound.play()
+
+
+@rpc("authority", "call_local", "unreliable")
+func _play_combat_sound(sound: int) -> void:
+	if _combat_sounds.has(sound):
+		_combat_sounds[sound].play()
+
+
+## Временная смерть (до этапа 4): перенос на точку спавна уровня.
+func respawn() -> void:
+	var level := get_tree().get_first_node_in_group("level") as Level
+	var spawn := level.get_spawn_transform(randi() % 4) if level else Transform3D.IDENTITY
+	global_position = spawn.origin
+	rotation.y = spawn.basis.get_euler().y
+	velocity = Vector3.ZERO
+	sync_position = global_position
+	sync_yaw = rotation.y
 
 
 func _process(delta: float) -> void:
@@ -109,6 +259,17 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(sync_position, weight)
 		rotation.y = lerp_angle(rotation.y, sync_yaw, weight)
 		_head.rotation.x = lerpf(_head.rotation.x, sync_pitch, weight)
-	_body.set_locomotion(move_speed, grounded)
+	_body.update_animation(move_speed, grounded, _combat.state, _combat.swing_count, delta)
+	# Свист меча — у всех пиров по новому номеру удара.
+	if _combat.swing_count != _last_swing:
+		_last_swing = _combat.swing_count
+		if _combat.state == PlayerCombat.State.ATTACK:
+			_sword_sound.play()
+	# Шаги чужих — по пройденному пути (у владельца их задаёт камера).
+	if not is_multiplayer_authority() and grounded:
+		_step_distance += move_speed * delta
+		if _step_distance >= _camera.step_length:
+			_step_distance = 0.0
+			_play_footstep()
 	if _view_model.visible:
-		_view_model.update_motion(move_speed, grounded, delta)
+		_view_model.update_motion(velocity * transform.basis, grounded, _camera.step_phase, delta)

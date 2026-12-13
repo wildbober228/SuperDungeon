@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://qiwtsdd1rt7r"
-path="res://.godot/imported/Rig_Medium_CombatMelee.glb-3a9637a8e44cadb629d9e01714fdf1ff.scn"
+path="res://.godot/imported/Rig_Medium_CombatMelee.glb-3a9637a8e44cadb629d9e01714fdf1ff.res"
 
 [deps]
 
 source_file="res://assets/models/kaykit_animations/Rig_Medium_CombatMelee.glb"
-dest_files=["res://.godot/imported/Rig_Medium_CombatMelee.glb-3a9637a8e44cadb629d9e01714fdf1ff.scn"]
+dest_files=["res://.godot/imported/Rig_Medium_CombatMelee.glb-3a9637a8e44cadb629d9e01714fdf1ff.res"]
 
 [params]
 

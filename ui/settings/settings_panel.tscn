@@ -1,0 +1,88 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/settings/settings_panel.gd" id="1_omfqp"]
+
+[node name="SettingsPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(760, 0)
+script = ExtResource("1_omfqp")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Настройки"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Общая громкость"
+
+[node name="MasterSlider" type="HSlider" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SfxLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Эффекты"
+
+[node name="SfxSlider" type="HSlider" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VoiceLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Голоса"
+
+[node name="VoiceSlider" type="HSlider" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="AmbientLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Окружение и музыка"
+
+[node name="AmbientSlider" type="HSlider" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="MouseLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Чувствительность мыши"
+
+[node name="MouseSlider" type="HSlider" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+value = 0.2
+
+[node name="BackButton" type="Button" parent="VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+text = "Назад"

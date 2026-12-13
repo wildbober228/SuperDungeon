@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://main/pixel_view.gd" id="1_53q0u"]
 [ext_resource type="Script" path="res://main/main.gd" id="1_grrlh"]
 [ext_resource type="Material" path="res://shaders/post_fx/post_fx_material.tres" id="1_pjrb6"]
-[ext_resource type="PackedScene" path="res://levels/test_room/test_room.tscn" id="3_na0o7"]
+[ext_resource type="PackedScene" path="res://levels/arena/arena.tscn" id="3_fwcvl"]
 [ext_resource type="PackedScene" path="res://actors/player/player.tscn" id="5_67ri8"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_grrlh"]
 [ext_resource type="Script" path="res://ui/hud/hud.gd" id="9_0i4oc"]
@@ -16,7 +16,7 @@
 [node name="Main" type="Node"]
 script = ExtResource("1_grrlh")
 player_scene = ExtResource("5_67ri8")
-start_level = ExtResource("3_na0o7")
+start_level = ExtResource("3_fwcvl")
 
 [node name="WorldView" type="SubViewportContainer" parent="."]
 texture_filter = 1
@@ -42,13 +42,20 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
-_spawnable_scenes = PackedStringArray("res://levels/test_room/test_room.tscn")
+_spawnable_scenes = PackedStringArray("res://levels/test_room/test_room.tscn", "res://levels/arena/arena.tscn")
 spawn_path = NodePath("../Level")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
 unique_name_in_owner = true
 _spawnable_scenes = PackedStringArray("res://actors/player/player.tscn")
 spawn_path = NodePath("../Players")
+
+[node name="Enemies" type="Node3D" parent="WorldView/GameViewport/World"]
+unique_name_in_owner = true
+
+[node name="EnemySpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
+_spawnable_scenes = PackedStringArray("res://actors/enemies/zombie/zombie.tscn")
+spawn_path = NodePath("../Enemies")
 
 [node name="Hud" type="CanvasLayer" parent="." instance=ExtResource("8_grrlh")]
 unique_name_in_owner = true

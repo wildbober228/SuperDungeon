@@ -87,6 +87,16 @@
 
 Исходники: `https://github.com/Redot-Engine/redot-engine/blob/redot-26.3-stable/modules/mcp/mcp_tools.cpp`, документация — `doc/mcp-integration.md` в том же теге.
 
+### Ловушки MCP, найденные на этапе 2 (2026-12-13)
+
+- **Кеш сцен в одном процессе.** Сервер при старте грузит `main.tscn` со всеми зависимостями (игрок, вьюмодель, HUD, стартовый уровень, их префабы). Каждая правка такой сцены в том же процессе начинается с этой копии из кеша, поэтому в пакете выживает только последняя правка, а узлы после `instance` «не найдены». Решение — `mcp_call.py --each` (каждый вызов в своём сервере, ~0.2–1 с на вызов). Новые сцены и ресурсы спокойно собираются `--batch` (арена — 369 вызовов за 1.3 с).
+- **После нового `class_name` — сначала `--import`**, потом `set_prop script`: иначе скрипт не компилируется, его `@export` не ставятся, а сцена сохраняется без них (так терялись `stats` у игрока и свойства `Combat`). После любого пакета проверяем файл `grep`-ом.
+- **Ссылку на узел в `@export var x: Node3D`** MCP не ставит («Failed to load resource»). Делаем разумное значение по умолчанию в скрипте (так `Hurtbox.receiver` = родитель).
+- **Нулевой вектор `{"x":0,"y":0,"z":0}`** в пакете вместе с другими правками трансформа может не сохраниться; пишем `0.0` и ставим `position`/`rotation`/`scale` отдельными вызовами.
+- **Свойство скрипта на корне инстанса** (`attack_interval` у манекена в уровне) однажды не сохранилось. Если не сохраняется — отдельный префаб с нужным значением на своём корне (так сделана `quintain.tscn`).
+
+- **`scene_action connect` дописывает в скрипт цели заглушку** `func _on_…(): pass # Added by MCP`, даже если метод уже есть, и скрипт перестаёт компилироваться. После `connect` ищем `Added by MCP` и удаляем дубли.
+
 ### Помощник `tools/mcp_call.py`
 
 Поднимает отдельный headless MCP-сервер, шлёт вызовы с честным JSON и выходит. Нужен для строковых значений, настроек проекта и больших пачек (146 вызовов прошли за 0.4 с).
@@ -94,6 +104,7 @@
 ```bash
 python3 tools/mcp_call.py scene_action '{"action":"set_prop","scene_path":"res://main/main.tscn","node_path":"WorldView","property":"script","value":"res://main/pixel_view.gd"}'
 python3 tools/mcp_call.py --batch calls.json   # [["scene_action", {...}], ["resource_action", {...}], ...]
+python3 tools/mcp_call.py --each calls.json    # то же, каждый вызов в своём сервере (для сцен из main.tscn)
 ```
 
 - Основной сервер перечитывает сцены и ресурсы с диска на каждый вызов, поэтому правки помощника он не затирает (проверено). Затирает только `project.godot`, см. выше.
@@ -119,7 +130,7 @@ redot --headless --path . -s /абсолютный/путь/net_test.gd -- --rol
 
 ### Автотест коопа на одной машине
 
-`main/dev_cli.gd` разбирает аргументы после `--`: `--host`, `--join=IP`, `--name=`, `--port=`, `--warp=x,y,z,yaw@сек`, `--press=действие@сек[-сек],…`, `--shot=сек --shot-path=файл.png`, `--quit=сек`. Пример (проверено 2026-12-13):
+`main/dev_cli.gd` разбирает аргументы после `--`: `--host`, `--join=IP`, `--name=`, `--port=`, `--level=res://…tscn`, `--no-enemies`, `--warp=x,y,z,yaw@сек`, `--press=действие@сек[-сек],…` (в том числе `attack`, `block`), `--shot=сек[,сек…] --shot-path=файл.png`, `--trace=сек-сек` (позиция, скорость, состояние боя, HP, выносливость, клинч каждые 0.1 с), `--dump=сек,…` (игроки и враги с HP), `--quit=сек`. Пример (проверено 2026-12-13):
 
 ```bash
 redot --path . --resolution 960x540 --position 0,40 -- --host --name=Хост --warp=2,0.05,-10,22@6 --shot=10 --shot-path=/tmp/.../host.png --quit=13 &
@@ -168,6 +179,26 @@ redot --path . --resolution 960x540 --position 980,40 -- --join=127.0.0.1 --name
 5. Экспорт: `use_selection=True`, **`use_active_scene=True`** (иначе захватываются выделенные объекты других сцен), `export_animation_mode='ACTIVE_ACTIONS'`.
 6. В Godot: `Pivot` вьюмодели сдвинут вправо-вверх и наклонён (0.22, 0.08, −0.05; поворот −15°, −8°; масштаб 0.85), модель под ним — (0, −1.743, 0) и поворот 180°.
 
+### Blender без окна (этап 2)
+
+Blender можно запускать в фоне, MCP и открытый Blender для этого не нужны:
+
+```bash
+/home/wildbober/.local/share/Steam/steamapps/common/Blender/blender -b assets/originals/viewmodel_source.blend -S ViewModel --python tools/blender/viewmodel_build.py -- export /tmp/папка
+```
+
+- `-S Имя` делает сцену активной (иначе `bpy.context.scene` — первая сцена файла).
+- **Вьюмодель** (`tools/blender/viewmodel_build.py`): свой двуручник (bmesh, 1.4 м, рукоять на две ладони), руки PSX перекрашены в латы (кисти — тёмная кожа, остальное — сталь, по весам вершин). Меч висит на пустышке `SwordCtrl`, кисти тянутся к `GripR/GripL` (IK предплечий + копия поворота кисти). Позы задаются в осях камеры (`POSES`: середина хвата, направление клинка, направление ширины), анимации — ключи `SwordCtrl` (`ANIMS`), позы рук запекаются покадрово (`pb.matrix` → `matrix_basis`), меч висит на отдельной кости `weapon` (повторяет `SwordCtrl`), поэтому кисти могут скользить по рукояти (`swap` в `ANIMS`: в блоке левая у гарды, правая ниже). Пальцы левой кисти — зеркало правой. Кулаки садятся на рукоять по кольцу пальцев (`fit_grip`: центр — среднее середин фаланг и ладони, ось — от мизинца к указательному), поворот вокруг рукояти — ближайший к прежнему хвату. Режим `closeup` — крупный план левой кисти в блоке. Режим `blockroll` перебирает поворот меча вокруг клинка и печатает углы сгиба запястий. Режимы: `poses` (рендер поз), `anims` (лист кадров), `export` (glb + `assets/originals/viewmodel_v2.blend`). Экспорт `export_animation_mode="ACTIONS"`, 7 анимаций: idle, swing_a, swing_b, block, block_hit, clinch, guard_broken.
+- **Манекен** (`tools/blender/dummy_build.py`, `--factory-startup`): три объекта с началом в точке поворота (Stand, Body, Arm), в Godot меши вытащены в `.res` (`tools/extract_mesh.gd` теперь принимает имя меша третьим аргументом).
+- **Python из Blender с numpy:** `/home/wildbober/.local/share/Steam/steamapps/common/Blender/5.3/python/bin/python3.13 -I`. На нём синтезируются звуки-заглушки (`tools/synth_sfx.py` → `assets/sounds/synth/`).
+- Превью-листы удобно склеивать PIL (системный `python3`).
+
+### Mixamo для вьюмодели — пробовали, не подошло (2026-12-13)
+
+- `tools/blender/mixamo_extract.py` достаёт из FBX Mixamo траекторию хвата в осях стабилизированной камеры (голова без поворотов): середина кулаков, ось рукояти (от мизинца к указательному обеих рук — кулаки в двуручных анимациях сходятся вплотную), направление кромки, скорость острия. Треки: `assets/originals/mixamo/tracks/`.
+- В `viewmodel_build.py` есть `MOCAP` (отрезки кадров, ужатие и сдвиг траектории, разворот клинка «назад» вверх), выключен флагом `USE_MOCAP`. Итог: полнотелый мокап от первого лица на коротких руках PSX уводит предплечья в лицо, а удар — под нижний край кадра. Годится для анимаций тела от третьего лица, не для вьюмодели.
+- Оси Mixamo после импорта FBX совпадают с осями вьюмодели (вперёд −Y, вправо −X, вверх +Z), масштаб армутуры 0.01.
+
 ### Пайплайн модели
 
 1. Найти или сделать модель в Blender: поиск по банкам или простая low poly геометрия через MCP.
@@ -204,7 +235,7 @@ codex exec --skip-git-repo-check --ephemeral -s workspace-write -C <папка> 
 
 ### Анимации и текстуры KayKit
 
-- **Библиотеки анимаций** (`Rig_Medium_*.glb`) импортируем как `AnimationLibrary`: в `.import` меняем `importer="animation_library"` и `type="AnimationLibrary"`, затем `--import`. В префабе тела `AnimationPlayer` с `root_node = ../Model`, библиотеки подключает скрипт в `_ready()` из `@export` полей (MCP не умеет словарь `libraries`). Пути треков `Rig_Medium/Skeleton3D:кость` совпадают у всех персонажей Rig_Medium. Зацикливание (`loop_mode`) ставит скрипт.
+- **Библиотеки анимаций** (`Rig_Medium_*.glb`; так импортированы MovementBasic, General, CombatMelee, Special) импортируем как `AnimationLibrary`: в `.import` меняем `importer="animation_library"` и `type="AnimationLibrary"`, затем `--import`. В префабе тела `AnimationPlayer` с `root_node = ../Model`, библиотеки подключает скрипт в `_ready()` из `@export` полей (MCP не умеет словарь `libraries`). Пути треков `Rig_Medium/Skeleton3D:кость` совпадают у всех персонажей Rig_Medium. Зацикливание (`loop_mode`) ставит скрипт.
 - **Оружие в руке** — `BoneAttachment3D` с `use_external_skeleton`, `external_skeleton = ../Model/Rig_Medium/Skeleton3D`, кость `handslot.r`. Оружие KayKit садится в слот без смещений.
 - **Встроенные текстуры glb** Godot извлекает рядом с моделью (`Knight_knight_texture.png`) и помечает `generator_parameters` в `.import`. Такой файл Godot не переимпортирует после правки. Чтобы править (затемнять), удаляем блок `generator_parameters` из его `.import`: файл становится «своим», импортируется как обычная текстура и при переимпорте модели не перезаписывается.
 - **`.blend` нельзя класть в `res://`**: Godot пытается импортировать его через Blender и сыпет ошибками в headless. Исходники `.blend` — в `assets/originals/` (закрыта `.gdignore`).

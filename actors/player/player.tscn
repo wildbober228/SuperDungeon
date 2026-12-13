@@ -1,21 +1,42 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_nvxhs"]
-[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="2_ilk7j"]
+[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="2_icg72"]
 [ext_resource type="Shape3D" path="res://actors/player/player_capsule.tres" id="3_ax26v"]
 [ext_resource type="PackedScene" path="res://actors/player/player_body/player_body.tscn" id="4_bop6h"]
 [ext_resource type="Script" path="res://actors/player/player_body/player_body.gd" id="5_a744p"]
 [ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_MovementBasic.glb" id="6_388e2"]
+[ext_resource type="Script" path="res://actors/player/camera_motion.gd" id="7_hiosj"]
 [ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="7_lsln6"]
 [ext_resource type="PackedScene" path="res://actors/player/view_model/view_model.tscn" id="8_388e2"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_CombatMelee.glb" id="8_lj3dd"]
 [ext_resource type="Script" path="res://actors/player/view_model/view_model.gd" id="9_lsln6"]
+[ext_resource type="PackedScene" path="res://components/hitbox/hitbox.tscn" id="10_12xki"]
 [ext_resource type="PackedScene" path="res://actors/player/lantern/lantern.tscn" id="10_lsln6"]
 [ext_resource type="SceneReplicationConfig" path="res://actors/player/player_sync.tres" id="11_hiosj"]
+[ext_resource type="Script" path="res://components/hitbox/hitbox.gd" id="11_rt46e"]
+[ext_resource type="Shader" path="res://shaders/viewmodel/viewmodel.gdshader" id="12_1c637"]
+[ext_resource type="PackedScene" path="res://components/health/health_component.tscn" id="12_7aotg"]
+[ext_resource type="Shape3D" path="res://actors/player/sword_hitbox_shape.tres" id="12_ctwkf"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="13_k67x5"]
+[ext_resource type="PackedScene" path="res://components/stamina/stamina_component.tscn" id="16_0wchr"]
+[ext_resource type="Script" path="res://components/stamina/stamina_component.gd" id="17_qrxv1"]
+[ext_resource type="Script" path="res://actors/player/player_combat.gd" id="18_qrxv1"]
+[ext_resource type="Resource" path="res://resources/weapons/sword_basic.tres" id="19_dqf5y"]
+[ext_resource type="Resource" path="res://resources/combat/combat_rules.tres" id="20_otn2r"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_swing.tres" id="24_nsxbo"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_block.tres" id="25_yeioo"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/metallic_sword_strike.mp3" id="27_4jc6f"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/heavy_sword_smashes_metal.mp3" id="28_4jc6f"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_clinch.tres" id="28_tpopl"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_footstep.tres" id="29_0nck3"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_player_hurt.tres" id="31_4ihbh"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_armor_jingle.tres" id="32_4jc6f"]
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 script = ExtResource("1_nvxhs")
-stats = ExtResource("2_ilk7j")
+stats = ExtResource("2_icg72")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -26,6 +47,7 @@ unique_name_in_owner = true
 script = ExtResource("5_a744p")
 locomotion_library = ExtResource("6_388e2")
 general_library = ExtResource("7_lsln6")
+combat_library = ExtResource("8_lj3dd")
 
 [node name="Head" type="Node3D" parent="."]
 unique_name_in_owner = true
@@ -33,16 +55,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera" type="Camera3D" parent="Head"]
 unique_name_in_owner = true
+script = ExtResource("7_hiosj")
 
 [node name="ViewModel" type="Node3D" parent="Head/Camera" instance=ExtResource("8_388e2")]
 unique_name_in_owner = true
 script = ExtResource("9_lsln6")
+viewmodel_shader = ExtResource("12_1c637")
 
 [node name="InteractRay" type="RayCast3D" parent="Head/Camera"]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -2.5)
 collision_mask = 33
 collide_with_areas = true
+
+[node name="SwordHitbox" type="Area3D" parent="Head" instance=ExtResource("10_12xki")]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 16
+monitorable = false
+script = ExtResource("11_rt46e")
+
+[node name="Shape" type="CollisionShape3D" parent="Head/SwordHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -1.15)
+shape = ExtResource("12_ctwkf")
 
 [node name="Lantern" type="Node3D" parent="." instance=ExtResource("10_lsln6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.95, -0.15)
@@ -57,3 +92,81 @@ outline_size = 8
 
 [node name="Sync" type="MultiplayerSynchronizer" parent="."]
 replication_config = ExtResource("11_hiosj")
+
+[node name="Health" type="Node" parent="." instance=ExtResource("12_7aotg")]
+unique_name_in_owner = true
+script = ExtResource("13_k67x5")
+
+[node name="Stamina" type="Node" parent="." instance=ExtResource("16_0wchr")]
+unique_name_in_owner = true
+script = ExtResource("17_qrxv1")
+
+[node name="Combat" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("18_qrxv1")
+weapon = ExtResource("19_dqf5y")
+rules = ExtResource("20_otn2r")
+
+[node name="SwordSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("24_nsxbo")
+volume_db = -6.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="BlockSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("25_yeioo")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="ParrySound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("27_4jc6f")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="GuardBreakSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("28_4jc6f")
+volume_db = -3.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="ClinchSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("28_tpopl")
+volume_db = -8.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="FootstepSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+stream = ExtResource("29_0nck3")
+volume_db = -6.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="HurtSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("31_4ihbh")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="ArmorSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("32_4jc6f")
+volume_db = -16.0
+unit_size = 3.0
+bus = &"SFX"

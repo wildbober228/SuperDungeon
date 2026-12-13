@@ -4,10 +4,13 @@ extends CanvasLayer
 signal disconnect_requested
 
 @onready var _address: Label = %Address
+@onready var _panel: Control = %Panel
+@onready var _settings: Control = %Settings
 
 
 func _ready() -> void:
 	visible = false
+	_settings.closed.connect(func() -> void: _panel.visible = true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,6 +22,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func toggle() -> void:
 	visible = not visible
+	_settings.visible = false
+	_panel.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if visible else Input.MOUSE_MODE_CAPTURED
 	var ip := Net.get_tailscale_ip()
 	_address.text = "Адрес для друга: %s" % ip if multiplayer.is_server() and not ip.is_empty() else ""
@@ -26,6 +31,11 @@ func toggle() -> void:
 
 func _on_resume_pressed() -> void:
 	toggle()
+
+
+func _on_settings_pressed() -> void:
+	_panel.visible = false
+	_settings.open()
 
 
 func _on_disconnect_pressed() -> void:

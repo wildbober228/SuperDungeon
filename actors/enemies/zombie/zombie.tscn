@@ -1,0 +1,110 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/enemy.gd" id="1_d8am3"]
+[ext_resource type="Resource" path="res://resources/enemies/zombie.tres" id="2_f67x1"]
+[ext_resource type="Resource" path="res://resources/combat/combat_rules.tres" id="3_5sokc"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="4_21t68"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_CombatMelee.glb" id="5_l8pll"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_Special.glb" id="6_41pk2"]
+[ext_resource type="Material" path="res://actors/enemies/zombie/zombie_material.tres" id="7_iegd8"]
+[ext_resource type="Shape3D" path="res://actors/enemies/zombie/zombie_capsule.tres" id="8_8tu5o"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/characters/Barbarian.glb" id="9_3am4q"]
+[ext_resource type="PackedScene" path="res://components/health/health_component.tscn" id="10_66imp"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="11_unwoh"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="12_wrtic"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="13_2e46p"]
+[ext_resource type="Shape3D" path="res://actors/enemies/zombie/zombie_hurt_shape.tres" id="14_2e46p"]
+[ext_resource type="SceneReplicationConfig" path="res://actors/enemies/enemy_sync.tres" id="15_6vw0r"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_zombie_groan.tres" id="16_pwcu3"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_zombie_attack.tres" id="17_stccv"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_hit_flesh.tres" id="18_k618s"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_zombie_hurt.tres" id="19_hrl4h"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_zombie_death.tres" id="20_23kq2"]
+
+[node name="Zombie" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_d8am3")
+data = ExtResource("2_f67x1")
+rules = ExtResource("3_5sokc")
+general_library = ExtResource("4_21t68")
+combat_library = ExtResource("5_l8pll")
+special_library = ExtResource("6_41pk2")
+skin_material = ExtResource("7_iegd8")
+hidden_meshes = PackedStringArray("BearHat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = ExtResource("8_8tu5o")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("9_3am4q")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+root_node = NodePath("../Model")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+unique_name_in_owner = true
+path_desired_distance = 0.6
+height = 1.8
+radius = 0.4
+
+[node name="Health" type="Node" parent="." instance=ExtResource("10_66imp")]
+unique_name_in_owner = true
+script = ExtResource("11_unwoh")
+
+[node name="Hurtbox" type="Area3D" parent="." instance=ExtResource("12_wrtic")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_2e46p")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = ExtResource("14_2e46p")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("15_6vw0r")
+
+[node name="VoiceSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+stream = ExtResource("16_pwcu3")
+volume_db = -8.0
+unit_size = 4.0
+bus = &"SFX"
+
+[node name="AttackSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+stream = ExtResource("17_stccv")
+volume_db = -4.0
+unit_size = 4.0
+bus = &"SFX"
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+stream = ExtResource("18_k618s")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="PainSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+stream = ExtResource("19_hrl4h")
+volume_db = -6.0
+unit_size = 4.0
+bus = &"SFX"
+
+[node name="DeathSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+stream = ExtResource("20_23kq2")
+volume_db = -4.0
+unit_size = 4.0
+bus = &"SFX"

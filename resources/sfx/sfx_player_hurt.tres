@@ -1,0 +1,17 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=6 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactPunch_heavy_000.ogg" id="1_1qlpv"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactPunch_heavy_001.ogg" id="2_io1gn"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactPunch_heavy_002.ogg" id="3_y8x5n"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/sword_strikes_armor.mp3" id="4_chviy"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/sword_lashes_chainmail.mp3" id="5_nhued"]
+
+[resource]
+random_pitch = 1.08
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("1_1qlpv")
+stream_1/stream = ExtResource("2_io1gn")
+stream_2/stream = ExtResource("3_y8x5n")
+stream_3/stream = ExtResource("4_chviy")
+stream_4/stream = ExtResource("5_nhued")

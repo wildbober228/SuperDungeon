@@ -1,21 +1,31 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://actors/player/view_model/view_model.gd" id="1_j7ttv"]
+[ext_resource type="Shader" path="res://shaders/viewmodel/viewmodel.gdshader" id="2_0qe5e"]
 [ext_resource type="PackedScene" path="res://assets/models/viewmodel/viewmodel_sword.glb" id="2_nwuie"]
+[ext_resource type="Material" path="res://actors/player/view_model/trail_material.tres" id="4_ej30m"]
+[ext_resource type="ImmediateMesh" path="res://actors/player/view_model/trail_mesh.tres" id="4_ug5s6"]
 
 [node name="ViewModel" type="Node3D"]
 script = ExtResource("1_j7ttv")
+viewmodel_shader = ExtResource("2_0qe5e")
 
 [node name="Pivot" type="Node3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.84172785, 0.030617565, -0.114266284, 0, 0.82103693, 0.21999624, 0.11829715, -0.21785526, 0.81304663, 0.22, 0.08, -0.05)
 
 [node name="Model" type="Node3D" parent="Pivot" instance=ExtResource("2_nwuie")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.743, 0)
 
 [node name="FillLight" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.25)
-light_color = Color(1, 0.75, 0.5, 1)
-light_energy = 0.35
+light_color = Color(0.72, 0.8, 1, 1)
+light_energy = 0.6
 light_cull_mask = 4
 omni_range = 2.0
+
+[node name="Trail" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+layers = 4
+material_override = ExtResource("4_ej30m")
+cast_shadow = 0
+mesh = ExtResource("4_ug5s6")

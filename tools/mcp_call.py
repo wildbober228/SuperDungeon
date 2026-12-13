@@ -5,6 +5,8 @@
 Пример: python3 tools/mcp_call.py resource_action '{"action":"modify","path":"res://a.tres","property":"shader","value":"res://b.gdshader"}'
 Пакет: python3 tools/mcp_call.py --batch calls.json   (файл: [["scene_action", {...}], ...]; "-" — stdin)
 Поднимает отдельный headless MCP-сервер, делает вызовы по порядку, на первой ошибке останавливается.
+--each calls.json — то же, но каждый вызов в своём сервере. Нужно для уже существующих сцен:
+в одном сервере вторая правка той же сцены берёт её из кеша, и выживает только последняя.
 """
 import json
 import subprocess
@@ -37,11 +39,19 @@ def main():
     if len(sys.argv) != 3:
         print(__doc__)
         sys.exit(2)
-    if sys.argv[1] == "--batch":
+    if sys.argv[1] in ("--batch", "--each"):
         src = sys.stdin.read() if sys.argv[2] == "-" else open(sys.argv[2], encoding="utf-8").read()
         calls = json.loads(src)
     else:
         calls = [[sys.argv[1], json.loads(sys.argv[2])]]
+    if sys.argv[1] == "--each":
+        for call in calls:
+            run([call])
+    else:
+        run(calls)
+
+
+def run(calls):
     proc = subprocess.Popen(
         [REDOT, "--headless", "--mcp-server", "--path", PROJECT],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
