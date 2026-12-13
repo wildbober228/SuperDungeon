@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "redot": {
+      "type": "stdio",
+      "command": "/home/wildbober/Redot/26.3/redot.linuxbsd.editor.x86_64",
+      "args": [
+        "--headless",
+        "--mcp-server",
+        "--path",
+        "/home/wildbober/ForDanikProd"
+      ]
+    }
+  }
+}

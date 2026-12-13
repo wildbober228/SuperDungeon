@@ -1,0 +1,18 @@
+[gd_resource type="Environment" load_steps=2 format=3]
+
+[ext_resource type="Sky" path="res://resources/env/night_sky.tres" id="1_cxkwc"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_cxkwc")
+ambient_light_source = 3
+ambient_light_energy = 2.0
+tonemap_mode = 4
+tonemap_exposure = 1.2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.4
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.102, 0.102, 0.133, 1)
+volumetric_fog_length = 40.0

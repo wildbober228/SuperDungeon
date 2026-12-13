@@ -1,0 +1,785 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_ut33f"]
+[ext_resource type="Environment" path="res://resources/env/world_env.tres" id="2_5khks"]
+[ext_resource type="PackedScene" path="res://levels/pieces/ground/ground.tscn" id="3_5v3tb"]
+[ext_resource type="PackedScene" path="res://levels/pieces/pine/pine.tscn" id="4_boldu"]
+[ext_resource type="PackedScene" path="res://levels/pieces/floor/floor.tscn" id="5_5nbqm"]
+[ext_resource type="PackedScene" path="res://levels/pieces/ceiling/ceiling.tscn" id="6_ghtbd"]
+[ext_resource type="PackedScene" path="res://levels/pieces/wall/wall.tscn" id="7_eov7g"]
+[ext_resource type="PackedScene" path="res://levels/pieces/wall_doorway/wall_doorway.tscn" id="8_geenb"]
+[ext_resource type="PackedScene" path="res://levels/pieces/pillar/pillar.tscn" id="9_pv3wv"]
+[ext_resource type="PackedScene" path="res://levels/pieces/railing/railing.tscn" id="10_ghttr"]
+[ext_resource type="PackedScene" path="res://levels/pieces/stairs/stairs.tscn" id="11_d42ga"]
+[ext_resource type="PackedScene" path="res://levels/pieces/door/door.tscn" id="12_wtfgn"]
+[ext_resource type="Script" path="res://levels/pieces/door/door.gd" id="13_h8ik0"]
+[ext_resource type="PackedScene" path="res://levels/pieces/torch_wall/torch_wall.tscn" id="14_h8ik0"]
+[ext_resource type="PackedScene" path="res://levels/pieces/barrel/barrel.tscn" id="15_efium"]
+[ext_resource type="PackedScene" path="res://levels/pieces/crate/crate.tscn" id="16_73gss"]
+
+[node name="TestRoom" type="Node3D"]
+script = ExtResource("1_ut33f")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_5khks")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.76604444, -0.34062552, 0.54511476, 0, 0.8480481, 0.52991927, -0.6427876, -0.4059417, 0.6496425, 0, 0, 0)
+light_color = Color(0.55, 0.65, 1, 1)
+light_energy = 0.6
+light_cull_mask = 1048571
+shadow_enabled = true
+
+[node name="Outside" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Outside" instance=ExtResource("3_5v3tb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+collision_mask = 0
+
+[node name="Pine1" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 6)
+collision_mask = 0
+
+[node name="Pine2" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -11.5, 0, 2)
+collision_mask = 0
+
+[node name="Pine3" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -13, 0, 9.5)
+collision_mask = 0
+
+[node name="Pine4" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 9, 0, 5)
+collision_mask = 0
+
+[node name="Pine5" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 12.5, 0, 1)
+collision_mask = 0
+
+[node name="Pine6" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 11, 0, 11)
+collision_mask = 0
+
+[node name="Pine7" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -5.5, 0, 15)
+collision_mask = 0
+
+[node name="Pine8" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 6, 0, 16)
+collision_mask = 0
+
+[node name="Pine9" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 15, 0, -6)
+collision_mask = 0
+
+[node name="Pine10" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -15, 0, -8)
+collision_mask = 0
+
+[node name="Pine11" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -17, 0, 4)
+collision_mask = 0
+
+[node name="Pine12" type="StaticBody3D" parent="Outside" instance=ExtResource("4_boldu")]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 17, 0, 8)
+collision_mask = 0
+
+[node name="Hall" type="Node3D" parent="."]
+
+[node name="Floor1" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -1.5)
+collision_mask = 0
+
+[node name="Ceiling1" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.19, -1.5)
+collision_mask = 0
+
+[node name="Floor2" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4.5)
+collision_mask = 0
+
+[node name="Ceiling2" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.19, -4.5)
+collision_mask = 0
+
+[node name="Floor3" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7.5)
+collision_mask = 0
+
+[node name="Ceiling3" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.19, -7.5)
+collision_mask = 0
+
+[node name="Floor4" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10.5)
+collision_mask = 0
+
+[node name="Ceiling4" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.19, -10.5)
+collision_mask = 0
+
+[node name="Floor5" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -13.5)
+collision_mask = 0
+
+[node name="Ceiling5" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.19, -13.5)
+collision_mask = 0
+
+[node name="Floor6" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1.5)
+collision_mask = 0
+
+[node name="Ceiling6" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.19, -1.5)
+collision_mask = 0
+
+[node name="Floor7" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4.5)
+collision_mask = 0
+
+[node name="Ceiling7" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.19, -4.5)
+collision_mask = 0
+
+[node name="Floor8" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -7.5)
+collision_mask = 0
+
+[node name="Ceiling8" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.19, -7.5)
+collision_mask = 0
+
+[node name="Floor9" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -10.5)
+collision_mask = 0
+
+[node name="Ceiling9" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.19, -10.5)
+collision_mask = 0
+
+[node name="Floor10" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -13.5)
+collision_mask = 0
+
+[node name="Ceiling10" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6.19, -13.5)
+collision_mask = 0
+
+[node name="Floor11" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+collision_mask = 0
+
+[node name="Ceiling11" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.19, -1.5)
+collision_mask = 0
+
+[node name="Floor12" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
+collision_mask = 0
+
+[node name="Ceiling12" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.19, -4.5)
+collision_mask = 0
+
+[node name="Floor13" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+collision_mask = 0
+
+[node name="Ceiling13" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.19, -7.5)
+collision_mask = 0
+
+[node name="Floor14" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.5)
+collision_mask = 0
+
+[node name="Ceiling14" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.19, -10.5)
+collision_mask = 0
+
+[node name="Floor15" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.5)
+collision_mask = 0
+
+[node name="Ceiling15" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.19, -13.5)
+collision_mask = 0
+
+[node name="Floor16" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1.5)
+collision_mask = 0
+
+[node name="Ceiling16" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.19, -1.5)
+collision_mask = 0
+
+[node name="Floor17" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4.5)
+collision_mask = 0
+
+[node name="Ceiling17" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.19, -4.5)
+collision_mask = 0
+
+[node name="Floor18" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7.5)
+collision_mask = 0
+
+[node name="Ceiling18" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.19, -7.5)
+collision_mask = 0
+
+[node name="Floor19" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -10.5)
+collision_mask = 0
+
+[node name="Ceiling19" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.19, -10.5)
+collision_mask = 0
+
+[node name="Floor20" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -13.5)
+collision_mask = 0
+
+[node name="Ceiling20" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.19, -13.5)
+collision_mask = 0
+
+[node name="Floor21" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -1.5)
+collision_mask = 0
+
+[node name="Ceiling21" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6.19, -1.5)
+collision_mask = 0
+
+[node name="Floor22" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4.5)
+collision_mask = 0
+
+[node name="Ceiling22" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6.19, -4.5)
+collision_mask = 0
+
+[node name="Floor23" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -7.5)
+collision_mask = 0
+
+[node name="Ceiling23" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6.19, -7.5)
+collision_mask = 0
+
+[node name="Floor24" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -10.5)
+collision_mask = 0
+
+[node name="Ceiling24" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6.19, -10.5)
+collision_mask = 0
+
+[node name="Floor25" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -13.5)
+collision_mask = 0
+
+[node name="Ceiling25" type="StaticBody3D" parent="Hall" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6.19, -13.5)
+collision_mask = 0
+
+[node name="Wall1" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+collision_mask = 0
+
+[node name="Wall2" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -15)
+collision_mask = 0
+
+[node name="Wall3" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 0)
+collision_mask = 0
+
+[node name="Wall4" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, -15)
+collision_mask = 0
+
+[node name="Wall5" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+collision_mask = 0
+
+[node name="Wall6" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -15)
+collision_mask = 0
+
+[node name="Wall7" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, 0)
+collision_mask = 0
+
+[node name="Wall8" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -15)
+collision_mask = 0
+
+[node name="Entrance" type="StaticBody3D" parent="Hall" instance=ExtResource("8_geenb")]
+collision_mask = 0
+
+[node name="Wall9" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_mask = 0
+
+[node name="Wall10" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -15)
+collision_mask = 0
+
+[node name="Wall11" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+collision_mask = 0
+
+[node name="Wall12" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -15)
+collision_mask = 0
+
+[node name="Wall13" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 0)
+collision_mask = 0
+
+[node name="Wall14" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -15)
+collision_mask = 0
+
+[node name="Wall15" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+collision_mask = 0
+
+[node name="Wall16" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -15)
+collision_mask = 0
+
+[node name="Wall17" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 0)
+collision_mask = 0
+
+[node name="Wall18" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -15)
+collision_mask = 0
+
+[node name="Wall19" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -1.5)
+collision_mask = 0
+
+[node name="Wall20" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0, -1.5)
+collision_mask = 0
+
+[node name="Wall21" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 3, -1.5)
+collision_mask = 0
+
+[node name="Wall22" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 3, -1.5)
+collision_mask = 0
+
+[node name="Wall23" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -4.5)
+collision_mask = 0
+
+[node name="Wall24" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0, -4.5)
+collision_mask = 0
+
+[node name="Wall25" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 3, -4.5)
+collision_mask = 0
+
+[node name="Wall26" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 3, -4.5)
+collision_mask = 0
+
+[node name="Wall27" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -7.5)
+collision_mask = 0
+
+[node name="Wall28" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0, -7.5)
+collision_mask = 0
+
+[node name="Wall29" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 3, -7.5)
+collision_mask = 0
+
+[node name="Wall30" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 3, -7.5)
+collision_mask = 0
+
+[node name="Wall31" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -10.5)
+collision_mask = 0
+
+[node name="Wall32" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0, -10.5)
+collision_mask = 0
+
+[node name="Wall33" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 3, -10.5)
+collision_mask = 0
+
+[node name="Wall34" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 3, -10.5)
+collision_mask = 0
+
+[node name="Wall35" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 0, -13.5)
+collision_mask = 0
+
+[node name="Wall36" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0, -13.5)
+collision_mask = 0
+
+[node name="Wall37" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5, 3, -13.5)
+collision_mask = 0
+
+[node name="Wall38" type="StaticBody3D" parent="Hall" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 3, -13.5)
+collision_mask = 0
+
+[node name="Pillar1" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 0)
+collision_mask = 0
+
+[node name="Pillar2" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+collision_mask = 0
+
+[node name="Pillar3" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+collision_mask = 0
+
+[node name="Pillar4" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+collision_mask = 0
+
+[node name="Pillar5" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -15)
+collision_mask = 0
+
+[node name="Pillar6" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, -15)
+collision_mask = 0
+
+[node name="Pillar7" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -15)
+collision_mask = 0
+
+[node name="Pillar8" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -15)
+collision_mask = 0
+
+[node name="Pillar9" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5.5)
+collision_mask = 0
+
+[node name="Pillar10" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -5.5)
+collision_mask = 0
+
+[node name="Pillar11" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.5)
+collision_mask = 0
+
+[node name="Pillar12" type="StaticBody3D" parent="Hall" instance=ExtResource("9_pv3wv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -5.5)
+collision_mask = 0
+
+[node name="Balcony1" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, -13.5)
+collision_mask = 0
+
+[node name="Balcony2" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -13.5)
+collision_mask = 0
+
+[node name="Balcony3" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -13.5)
+collision_mask = 0
+
+[node name="Balcony4" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -13.5)
+collision_mask = 0
+
+[node name="Balcony5" type="StaticBody3D" parent="Hall" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -13.5)
+collision_mask = 0
+
+[node name="Railing1" type="StaticBody3D" parent="Hall" instance=ExtResource("10_ghttr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.04, -12.19)
+collision_mask = 0
+
+[node name="Railing2" type="StaticBody3D" parent="Hall" instance=ExtResource("10_ghttr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.04, -12.19)
+collision_mask = 0
+
+[node name="Railing3" type="StaticBody3D" parent="Hall" instance=ExtResource("10_ghttr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.04, -12.19)
+collision_mask = 0
+
+[node name="Stairs1" type="StaticBody3D" parent="Hall" instance=ExtResource("11_d42ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0, -12)
+collision_mask = 0
+
+[node name="CorridorDoor" type="Node3D" parent="Hall" instance=ExtResource("12_wtfgn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+script = ExtResource("13_h8ik0")
+
+[node name="InteriorProbe" type="ReflectionProbe" parent="Hall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7.5)
+size = Vector3(15, 6, 15)
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.04, 0.04, 0.063, 1)
+
+[node name="Corridor" type="Node3D" parent="."]
+
+[node name="Floor31" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.5)
+collision_mask = 0
+
+[node name="Ceiling26" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, -16.5)
+collision_mask = 0
+
+[node name="Wall39" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -16.5)
+collision_mask = 0
+
+[node name="Wall40" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, -16.5)
+collision_mask = 0
+
+[node name="Floor32" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.5)
+collision_mask = 0
+
+[node name="Ceiling27" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, -19.5)
+collision_mask = 0
+
+[node name="Wall41" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -19.5)
+collision_mask = 0
+
+[node name="Wall42" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, -19.5)
+collision_mask = 0
+
+[node name="Floor33" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -22.5)
+collision_mask = 0
+
+[node name="Ceiling28" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, -22.5)
+collision_mask = 0
+
+[node name="Wall43" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -22.5)
+collision_mask = 0
+
+[node name="Wall44" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, -22.5)
+collision_mask = 0
+
+[node name="Floor34" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -25.5)
+collision_mask = 0
+
+[node name="Ceiling29" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.19, -25.5)
+collision_mask = 0
+
+[node name="Floor35" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -28.5)
+collision_mask = 0
+
+[node name="Ceiling30" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.19, -28.5)
+collision_mask = 0
+
+[node name="Floor36" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -31.5)
+collision_mask = 0
+
+[node name="Ceiling31" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.19, -31.5)
+collision_mask = 0
+
+[node name="Wall45" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -33)
+collision_mask = 0
+
+[node name="Floor37" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25.5)
+collision_mask = 0
+
+[node name="Ceiling32" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, -25.5)
+collision_mask = 0
+
+[node name="Floor38" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.5)
+collision_mask = 0
+
+[node name="Ceiling33" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, -28.5)
+collision_mask = 0
+
+[node name="Floor39" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -31.5)
+collision_mask = 0
+
+[node name="Ceiling34" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.19, -31.5)
+collision_mask = 0
+
+[node name="Wall46" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33)
+collision_mask = 0
+
+[node name="Floor40" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -25.5)
+collision_mask = 0
+
+[node name="Ceiling35" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.19, -25.5)
+collision_mask = 0
+
+[node name="Floor41" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -28.5)
+collision_mask = 0
+
+[node name="Ceiling36" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.19, -28.5)
+collision_mask = 0
+
+[node name="Floor42" type="StaticBody3D" parent="Corridor" instance=ExtResource("5_5nbqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -31.5)
+collision_mask = 0
+
+[node name="Ceiling37" type="StaticBody3D" parent="Corridor" instance=ExtResource("6_ghtbd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.19, -31.5)
+collision_mask = 0
+
+[node name="Wall47" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -33)
+collision_mask = 0
+
+[node name="Wall48" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -24)
+collision_mask = 0
+
+[node name="RoomEntrance" type="StaticBody3D" parent="Corridor" instance=ExtResource("8_geenb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+collision_mask = 0
+
+[node name="Wall49" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -24)
+collision_mask = 0
+
+[node name="Wall50" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, 0, -25.5)
+collision_mask = 0
+
+[node name="Wall51" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.5, 0, -25.5)
+collision_mask = 0
+
+[node name="Wall52" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, 0, -28.5)
+collision_mask = 0
+
+[node name="Wall53" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.5, 0, -28.5)
+collision_mask = 0
+
+[node name="Wall54" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, 0, -31.5)
+collision_mask = 0
+
+[node name="Wall55" type="StaticBody3D" parent="Corridor" instance=ExtResource("7_eov7g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.5, 0, -31.5)
+collision_mask = 0
+
+[node name="DarkProbe" type="ReflectionProbe" parent="Corridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -24)
+size = Vector3(9, 3, 18)
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.015, 0.015, 0.022, 1)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="TorchWall1" type="Node3D" parent="Lights" instance=ExtResource("14_h8ik0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.12, 2, -4.5)
+
+[node name="TorchWall2" type="Node3D" parent="Lights" instance=ExtResource("14_h8ik0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.12, 2, -10.5)
+
+[node name="TorchWall3" type="Node3D" parent="Lights" instance=ExtResource("14_h8ik0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.12, 2, -4.5)
+
+[node name="TorchWall4" type="Node3D" parent="Lights" instance=ExtResource("14_h8ik0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.9, -14.62)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Barrel1" type="StaticBody3D" parent="Props" instance=ExtResource("15_efium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -2)
+collision_mask = 0
+
+[node name="Barrel2" type="StaticBody3D" parent="Props" instance=ExtResource("15_efium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -3.1)
+collision_mask = 0
+
+[node name="Barrel3" type="StaticBody3D" parent="Props" instance=ExtResource("15_efium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -2.4)
+collision_mask = 0
+
+[node name="Crate1" type="StaticBody3D" parent="Props" instance=ExtResource("16_73gss")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 6.2, 0, -1.2)
+collision_mask = 0
+
+[node name="Crate2" type="StaticBody3D" parent="Props" instance=ExtResource("16_73gss")]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 5.4, 0, -1.4)
+collision_mask = 0
+
+[node name="Crate3" type="StaticBody3D" parent="Props" instance=ExtResource("16_73gss")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -6.2, 0, -13)
+collision_mask = 0
+
+[node name="Barrel4" type="StaticBody3D" parent="Props" instance=ExtResource("15_efium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -32.2)
+collision_mask = 0
+
+[node name="Barrel5" type="StaticBody3D" parent="Props" instance=ExtResource("15_efium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -32.4)
+collision_mask = 0
+
+[node name="Crate4" type="StaticBody3D" parent="Props" instance=ExtResource("16_73gss")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 3.4, 0, -32.1)
+collision_mask = 0
+
+[node name="Crate5" type="StaticBody3D" parent="Props" instance=ExtResource("16_73gss")]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 3.6, 0, -31.2)
+collision_mask = 0
+
+[node name="PlayerSpawns" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Spawn1" type="Marker3D" parent="PlayerSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.05, 8)
+
+[node name="Spawn2" type="Marker3D" parent="PlayerSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.05, 8)
+
+[node name="Spawn3" type="Marker3D" parent="PlayerSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.05, 10)
+
+[node name="Spawn4" type="Marker3D" parent="PlayerSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.05, 10)

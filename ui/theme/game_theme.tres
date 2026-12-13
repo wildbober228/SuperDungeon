@@ -1,0 +1,59 @@
+[gd_resource type="Theme" load_steps=11 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/AlegreyaSans-Regular.ttf" id="font_sans"]
+[ext_resource type="FontFile" path="res://assets/fonts/AlegreyaSC-Regular.ttf" id="font_sc"]
+[ext_resource type="StyleBox" path="res://ui/theme/button_normal_style.tres" id="btn_normal"]
+[ext_resource type="StyleBox" path="res://ui/theme/button_hover_style.tres" id="btn_hover"]
+[ext_resource type="StyleBox" path="res://ui/theme/button_pressed_style.tres" id="btn_pressed"]
+[ext_resource type="StyleBox" path="res://ui/theme/button_disabled_style.tres" id="btn_disabled"]
+[ext_resource type="StyleBox" path="res://ui/theme/panel_style.tres" id="panel"]
+[ext_resource type="StyleBox" path="res://ui/theme/line_edit_style.tres" id="le_normal"]
+[ext_resource type="StyleBox" path="res://ui/theme/line_edit_focus_style.tres" id="le_focus"]
+[ext_resource type="StyleBox" path="res://ui/theme/empty_style.tres" id="empty"]
+
+[resource]
+default_font = ExtResource("font_sans")
+default_font_size = 24
+Button/colors/font_color = Color(0.9, 0.84, 0.72, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.47, 0.42, 1)
+Button/colors/font_focus_color = Color(0.9, 0.84, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.6, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.88, 0.6, 1)
+Button/colors/font_pressed_color = Color(0.8, 0.7, 0.55, 1)
+Button/font_sizes/font_size = 28
+Button/fonts/font = ExtResource("font_sc")
+Button/styles/disabled = ExtResource("btn_disabled")
+Button/styles/focus = ExtResource("empty")
+Button/styles/hover = ExtResource("btn_hover")
+Button/styles/hover_pressed = ExtResource("btn_pressed")
+Button/styles/normal = ExtResource("btn_normal")
+Button/styles/pressed = ExtResource("btn_pressed")
+HeaderLabel/base_type = &"Label"
+HeaderLabel/colors/font_color = Color(0.9, 0.8, 0.6, 1)
+HeaderLabel/font_sizes/font_size = 48
+HeaderLabel/fonts/font = ExtResource("font_sc")
+HintLabel/base_type = &"Label"
+HintLabel/colors/font_color = Color(0.62, 0.58, 0.5, 1)
+HintLabel/font_sizes/font_size = 21
+Label/colors/font_color = Color(0.85, 0.8, 0.7, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.6)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+LineEdit/colors/caret_color = Color(1, 0.8, 0.5, 1)
+LineEdit/colors/font_color = Color(0.92, 0.88, 0.8, 1)
+LineEdit/colors/font_placeholder_color = Color(0.5, 0.47, 0.42, 1)
+LineEdit/styles/focus = ExtResource("le_focus")
+LineEdit/styles/normal = ExtResource("le_normal")
+PanelContainer/styles/panel = ExtResource("panel")
+PromptLabel/base_type = &"Label"
+PromptLabel/colors/font_color = Color(0.96, 0.9, 0.8, 1)
+PromptLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+PromptLabel/constants/outline_size = 8
+PromptLabel/font_sizes/font_size = 28
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(0.93, 0.8, 0.55, 1)
+TitleLabel/colors/font_shadow_color = Color(0, 0, 0, 0.85)
+TitleLabel/constants/shadow_offset_x = 3
+TitleLabel/constants/shadow_offset_y = 5
+TitleLabel/font_sizes/font_size = 104
+TitleLabel/fonts/font = ExtResource("font_sc")

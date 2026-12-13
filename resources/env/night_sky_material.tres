@@ -1,0 +1,8 @@
+[gd_resource type="ProceduralSkyMaterial" format=3]
+
+[resource]
+sky_top_color = Color(0.012, 0.016, 0.035, 1)
+sky_horizon_color = Color(0.045, 0.05, 0.075, 1)
+ground_bottom_color = Color(0.005, 0.005, 0.008, 1)
+ground_horizon_color = Color(0.03, 0.032, 0.045, 1)
+sun_angle_max = 8.0

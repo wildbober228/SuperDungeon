@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://actors/player/player_body/player_body.gd" id="1_10d0l"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_MovementBasic.glb" id="2_bgldi"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="3_h2w5y"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/characters/Knight.glb" id="4_r586x"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/items/sword_2handed.gltf" id="5_4ue0t"]
+
+[node name="PlayerBody" type="Node3D"]
+script = ExtResource("1_10d0l")
+locomotion_library = ExtResource("2_bgldi")
+general_library = ExtResource("3_h2w5y")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("4_r586x")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+root_node = NodePath("../Model")
+
+[node name="WeaponAttach" type="BoneAttachment3D" parent="."]
+transform = Transform3D(-0.999999, 4.6839318e-07, 4.5751068e-07, 3.9800034e-07, -5.8875344e-07, 0.99999946, 3.9761645e-07, 0.99999946, 5.358822e-07, -0.6623492, 0.7869458, -5.457043e-07)
+bone_name = "handslot.r"
+bone_idx = 13
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/Rig_Medium/Skeleton3D")
+
+[node name="Sword" type="Node3D" parent="WeaponAttach" instance=ExtResource("5_4ue0t")]

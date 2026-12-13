@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PlaneMesh" path="res://levels/pieces/ground/ground_mesh.tres" id="1_yp5qh"]
+[ext_resource type="Shape3D" path="res://levels/pieces/ground/ground_shape.tres" id="2_o1e2e"]
+
+[node name="Ground" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_yp5qh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = ExtResource("2_o1e2e")

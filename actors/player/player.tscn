@@ -1,0 +1,59 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://actors/player/player.gd" id="1_nvxhs"]
+[ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="2_ilk7j"]
+[ext_resource type="Shape3D" path="res://actors/player/player_capsule.tres" id="3_ax26v"]
+[ext_resource type="PackedScene" path="res://actors/player/player_body/player_body.tscn" id="4_bop6h"]
+[ext_resource type="Script" path="res://actors/player/player_body/player_body.gd" id="5_a744p"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_MovementBasic.glb" id="6_388e2"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="7_lsln6"]
+[ext_resource type="PackedScene" path="res://actors/player/view_model/view_model.tscn" id="8_388e2"]
+[ext_resource type="Script" path="res://actors/player/view_model/view_model.gd" id="9_lsln6"]
+[ext_resource type="PackedScene" path="res://actors/player/lantern/lantern.tscn" id="10_lsln6"]
+[ext_resource type="SceneReplicationConfig" path="res://actors/player/player_sync.tres" id="11_hiosj"]
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_nvxhs")
+stats = ExtResource("2_ilk7j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = ExtResource("3_ax26v")
+
+[node name="Body" type="Node3D" parent="." instance=ExtResource("4_bop6h")]
+unique_name_in_owner = true
+script = ExtResource("5_a744p")
+locomotion_library = ExtResource("6_388e2")
+general_library = ExtResource("7_lsln6")
+
+[node name="Head" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera" type="Camera3D" parent="Head"]
+unique_name_in_owner = true
+
+[node name="ViewModel" type="Node3D" parent="Head/Camera" instance=ExtResource("8_388e2")]
+unique_name_in_owner = true
+script = ExtResource("9_lsln6")
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera"]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 33
+collide_with_areas = true
+
+[node name="Lantern" type="Node3D" parent="." instance=ExtResource("10_lsln6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.95, -0.15)
+
+[node name="NameLabel" type="Label3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+modulate = Color(0.9, 0.85, 0.75, 1)
+font_size = 40
+outline_size = 8
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("11_hiosj")

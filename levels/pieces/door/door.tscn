@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://levels/pieces/door/door.gd" id="1_xvgaa"]
+[ext_resource type="ArrayMesh" path="res://levels/pieces/wall_doorway/wall_doorway_mesh.res" id="2_fjk8a"]
+[ext_resource type="Shape3D" path="res://levels/pieces/wall_doorway/side_shape.tres" id="3_fuq2v"]
+[ext_resource type="Shape3D" path="res://levels/pieces/wall_doorway/lintel_shape.tres" id="4_pcke6"]
+[ext_resource type="ArrayMesh" path="res://levels/pieces/door/door_leaf_mesh.res" id="5_atau2"]
+[ext_resource type="Shape3D" path="res://levels/pieces/door/door_leaf_shape.tres" id="6_5m715"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="7_un3tq"]
+[ext_resource type="Script" path="res://components/interactable/interactable.gd" id="8_67an5"]
+[ext_resource type="Shape3D" path="res://levels/pieces/door/door_interact_shape.tres" id="9_67an5"]
+[ext_resource type="SceneReplicationConfig" path="res://levels/pieces/door/door_sync.tres" id="10_q1sh3"]
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_xvgaa")
+
+[node name="Frame" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="Frame"]
+mesh = ExtResource("2_fjk8a")
+
+[node name="SideLeft" type="CollisionShape3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.125, 1.5, 0)
+shape = ExtResource("3_fuq2v")
+
+[node name="SideRight" type="CollisionShape3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.125, 1.5, 0)
+shape = ExtResource("3_fuq2v")
+
+[node name="Lintel" type="CollisionShape3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.53, 0)
+shape = ExtResource("4_pcke6")
+
+[node name="Interactable" type="Area3D" parent="." instance=ExtResource("7_un3tq")]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_67an5")
+prompt = "Открыть"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = ExtResource("9_67an5")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("10_q1sh3")
+
+[node name="Hinge" type="AnimatableBody3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.615, 0, 0)
+collision_mask = 0
+
+[node name="Model" type="MeshInstance3D" parent="Hinge"]
+mesh = ExtResource("5_atau2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.615, 1.03, 0)
+shape = ExtResource("6_5m715")

@@ -1,0 +1,7 @@
+# Redot 4+ specific ignores
+.godot/
+/android/
+
+# Сборки и служебные файлы
+/build/
+/.redot/

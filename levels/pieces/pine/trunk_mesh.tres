@@ -1,0 +1,11 @@
+[gd_resource type="CylinderMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://levels/pieces/pine/bark_mat.tres" id="1_4kel3"]
+
+[resource]
+material = ExtResource("1_4kel3")
+top_radius = 0.1
+bottom_radius = 0.17
+height = 1.6
+radial_segments = 6
+rings = 1

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="CylinderMesh" path="res://levels/pieces/pine/trunk_mesh.tres" id="1_53amj"]
+[ext_resource type="CylinderMesh" path="res://levels/pieces/pine/crown_low_mesh.tres" id="2_pi52y"]
+[ext_resource type="CylinderMesh" path="res://levels/pieces/pine/crown_top_mesh.tres" id="3_ahcls"]
+[ext_resource type="Shape3D" path="res://levels/pieces/pine/pine_shape.tres" id="4_s4yao"]
+
+[node name="Pine" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = ExtResource("1_53amj")
+
+[node name="CrownLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+mesh = ExtResource("2_pi52y")
+
+[node name="CrownTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 0, 3.7, 0)
+mesh = ExtResource("3_ahcls")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = ExtResource("4_s4yao")
