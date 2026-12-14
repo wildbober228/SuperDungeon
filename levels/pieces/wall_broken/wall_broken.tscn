@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/wall_broken.gltf" id="1_dwlvl"]
+[ext_resource type="Shape3D" path="res://levels/pieces/wall/wall_shape.tres" id="2_vk2pu"]
+
+[node name="WallBroken" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_dwlvl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = ExtResource("2_vk2pu")

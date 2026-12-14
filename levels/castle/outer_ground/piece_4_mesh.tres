@@ -1,0 +1,7 @@
+[gd_resource type="PlaneMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://levels/castle/outer_ground/outer_ground_mat.tres" id="1_3rxwg"]
+
+[resource]
+material = ExtResource("1_3rxwg")
+size = Vector2(3, 160)

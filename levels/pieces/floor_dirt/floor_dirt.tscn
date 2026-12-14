@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/floor_dirt_large.gltf" id="1_1xdrf"]
+[ext_resource type="Shape3D" path="res://levels/pieces/floor/floor_shape.tres" id="2_koyym"]
+
+[node name="FloorDirt" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_1xdrf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+shape = ExtResource("2_koyym")

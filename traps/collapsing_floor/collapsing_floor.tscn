@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://traps/collapsing_floor/collapsing_floor.gd" id="1_t3l55"]
+[ext_resource type="Resource" path="res://resources/traps/collapsing_floor.tres" id="2_xb6kp"]
+[ext_resource type="Shape3D" path="res://levels/pieces/floor/floor_shape.tres" id="3_ca7dx"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/floor_tile_small_broken_A.gltf" id="4_aasyl"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/floor_tile_small.gltf" id="5_k0am0"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/floor_tile_small_broken_B.gltf" id="6_aeh2n"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/ceiling_tile.gltf" id="7_cua66"]
+[ext_resource type="Shape3D" path="res://traps/spikes/trigger_shape.tres" id="8_e4lfh"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/item_stone_02.ogg" id="9_wxg5y"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/stones_02.ogg" id="10_x5wlu"]
+[ext_resource type="SceneReplicationConfig" path="res://traps/collapsing_floor/collapsing_floor_sync.tres" id="11_i800f"]
+
+[node name="CollapsingFloor" type="Node3D"]
+script = ExtResource("1_t3l55")
+data = ExtResource("2_xb6kp")
+
+[node name="Slab" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Slab"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+shape = ExtResource("3_ca7dx")
+
+[node name="Debris" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="TileA" type="Node3D" parent="Debris" instance=ExtResource("4_aasyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -0.75)
+
+[node name="TileB" type="Node3D" parent="Debris" instance=ExtResource("5_k0am0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.75)
+
+[node name="TileC" type="Node3D" parent="Debris" instance=ExtResource("5_k0am0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.75, 0, 0.75)
+
+[node name="TileD" type="Node3D" parent="Debris" instance=ExtResource("6_aeh2n")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.75, 0, 0.75)
+
+[node name="Underside" type="Node3D" parent="Debris" instance=ExtResource("7_cua66")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+
+[node name="Trigger" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 128
+collision_mask = 6
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Trigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = ExtResource("8_e4lfh")
+
+[node name="CrackSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+stream = ExtResource("9_wxg5y")
+bus = &"SFX"
+
+[node name="CollapseSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+stream = ExtResource("10_x5wlu")
+volume_db = 4.0
+bus = &"SFX"
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("11_i800f")

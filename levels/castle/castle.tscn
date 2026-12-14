@@ -1,10 +1,123 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://levels/castle/part_1/part_1.tscn" id="1_angy0"]
 [ext_resource type="Script" path="res://levels/castle/castle_part.gd" id="2_r641w"]
+[ext_resource type="PackedScene" path="res://levels/castle/cellars/cellars.tscn" id="3_r641w"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_1_mesh.tres" id="4_quhwv"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_2_mesh.tres" id="5_cptm2"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_3_mesh.tres" id="6_q0a4e"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_4_mesh.tres" id="7_qn0s2"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_5_mesh.tres" id="8_gwsca"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_6_mesh.tres" id="9_6w2oi"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_7_mesh.tres" id="10_1rvay"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_8_mesh.tres" id="11_0kumu"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_9_mesh.tres" id="12_mvwu1"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_10_mesh.tres" id="13_1hs18"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_11_mesh.tres" id="14_fg7fj"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_12_mesh.tres" id="15_flh4i"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_13_mesh.tres" id="16_w16qa"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_14_mesh.tres" id="17_46gwo"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_15_mesh.tres" id="18_fqqh1"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_16_mesh.tres" id="19_te8j7"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_17_mesh.tres" id="20_4dv2i"]
+[ext_resource type="PackedScene" path="res://levels/castle/part_2/part_2.tscn" id="21_fbq8t"]
 
 [node name="Castle" type="Node3D"]
 
 [node name="Part1" type="Node3D" parent="." instance=ExtResource("1_angy0")]
 script = ExtResource("2_r641w")
 display_name = "Внешний двор и главный зал"
+
+[node name="Cellars" type="Node3D" parent="." instance=ExtResource("3_r641w")]
+
+[node name="OuterGround" type="Node3D" parent="."]
+
+[node name="Piece1" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.75, -0.06, -60)
+cast_shadow = 0
+mesh = ExtResource("4_quhwv")
+
+[node name="Piece2" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.06, -101.5)
+cast_shadow = 0
+mesh = ExtResource("5_cptm2")
+
+[node name="Piece3" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -0.06, -20)
+cast_shadow = 0
+mesh = ExtResource("6_q0a4e")
+
+[node name="Piece4" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -0.06, -60)
+cast_shadow = 0
+mesh = ExtResource("7_qn0s2")
+
+[node name="Piece5" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.06, -91)
+cast_shadow = 0
+mesh = ExtResource("8_gwsca")
+
+[node name="Piece6" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.06, -9.5)
+cast_shadow = 0
+mesh = ExtResource("9_6w2oi")
+
+[node name="Piece7" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -0.06, -60)
+cast_shadow = 0
+mesh = ExtResource("10_1rvay")
+
+[node name="Piece8" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.06, -103)
+cast_shadow = 0
+mesh = ExtResource("11_0kumu")
+
+[node name="Piece9" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.06, -20)
+cast_shadow = 0
+mesh = ExtResource("12_mvwu1")
+
+[node name="Piece10" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -0.06, -60)
+cast_shadow = 0
+mesh = ExtResource("13_1hs18")
+
+[node name="Piece11" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -0.06, -101.5)
+cast_shadow = 0
+mesh = ExtResource("14_fg7fj")
+
+[node name="Piece12" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -0.06, -55.5)
+cast_shadow = 0
+mesh = ExtResource("15_flh4i")
+
+[node name="Piece13" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -0.06, -12.5)
+cast_shadow = 0
+mesh = ExtResource("16_w16qa")
+
+[node name="Piece14" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, -0.06, -60)
+cast_shadow = 0
+mesh = ExtResource("17_46gwo")
+
+[node name="Piece15" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, -0.06, -101.5)
+cast_shadow = 0
+mesh = ExtResource("18_fqqh1")
+
+[node name="Piece16" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, -0.06, -20)
+cast_shadow = 0
+mesh = ExtResource("19_te8j7")
+
+[node name="Piece17" type="MeshInstance3D" parent="OuterGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.25, -0.06, -60)
+cast_shadow = 0
+mesh = ExtResource("20_4dv2i")
+
+[node name="Part2" type="Node3D" parent="." instance=ExtResource("21_fbq8t")]
+script = ExtResource("2_r641w")
+part_id = &"part_2"
+display_name = "Казармы и часовня"

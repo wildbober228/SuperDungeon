@@ -219,6 +219,10 @@ func _on_landed(fall_speed: float) -> void:
 	velocity.z *= stats.landing_speed_keep
 	_jump_timer = stats.jump_cooldown
 	_camera.land(fall_speed)
+	# Высота падения по скорости удара о пол: h = v² / 2g.
+	var height := fall_speed * fall_speed / (2.0 * _gravity)
+	if height > stats.fall_safe_height:
+		_combat.take_fall_damage((height - stats.fall_safe_height) * stats.fall_damage_per_meter)
 
 
 ## Отклик боя у владельца: анимации вьюмодели и тряска камеры.

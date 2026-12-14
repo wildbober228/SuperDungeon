@@ -44,6 +44,12 @@ extends Resource
 ## Прыжок стоит выносливости.
 @export var jump_stamina_cost: float = 10.0
 
+@export_group("Падение")
+## С такой высоты падение не ранит, м.
+@export var fall_safe_height: float = 2.0
+## Урон за каждый метр сверх безопасной высоты.
+@export var fall_damage_per_meter: float = 10.0
+
 @export_group("Управление")
 ## Временно здесь, потом переедет в настройки.
 @export var mouse_sensitivity: float = 0.0025

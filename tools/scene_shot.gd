@@ -6,6 +6,7 @@ extends SceneTree
 # @fov — перспектива, @oN — ортокамера размером N м. --bright — дневной свет вместо ночного окружения.
 # --row — вместо --scene: поставить сцены в ряд через 5 м (смотреть префабы кита).
 # --collisions — показать формы коллизий (как --debug-collisions в игре).
+# --hide=Ceiling,Roof — спрятать узлы, чьи имена начинаются так (смотреть сверху внутрь).
 
 
 func _initialize() -> void:
@@ -29,6 +30,12 @@ func _run() -> void:
 			x += float(args.get("step", "5"))
 	else:
 		world.add_child((load(args["scene"]) as PackedScene).instantiate())
+	if args.has("hide"):
+		var prefixes := String(args["hide"]).split(",", false)
+		for node in world.find_children("*", "Node3D", true, false):
+			for prefix in prefixes:
+				if String(node.name).begins_with(prefix):
+					node.visible = false
 	if args.has("bright"):
 		var env := WorldEnvironment.new()
 		env.environment = Environment.new()

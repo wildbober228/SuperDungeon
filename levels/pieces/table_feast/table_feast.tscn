@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/table_long_tablecloth_decorated_A.gltf" id="1_56wqv"]
+[ext_resource type="Shape3D" path="res://levels/pieces/table_long/table_long_shape.tres" id="2_m3acy"]
+
+[node name="TableFeast" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_56wqv")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = ExtResource("2_m3acy")

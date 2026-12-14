@@ -20,3 +20,6 @@ signal part_liberated(part_id: StringName, part_name: String)
 ## Только у того, кто обыскивает: открыть окно обыска (источник — Corpse или сундук).
 @warning_ignore("unused_signal")
 signal loot_opened(source: Node3D)
+## У всех: игрок перешёл между поверхностью и подземельем (ZoneArea.SURFACE / UNDERGROUND).
+@warning_ignore("unused_signal")
+signal player_zone_changed(peer_id: int, zone: StringName)

@@ -248,6 +248,14 @@ func _is_in_front(point: Vector3) -> bool:
 	return rad_to_deg(forward.angle_to(to_point.normalized())) <= rules.block_angle * 0.5
 
 
+## Владелец: урон от падения. Блоком не закрыть.
+func take_fall_damage(amount: float) -> void:
+	if state == State.DEAD or amount <= 0.0:
+		return
+	print("Падение: −%d HP" % roundi(amount))
+	_take_damage(amount)
+
+
 func _take_damage(amount: float) -> void:
 	_health.apply_damage(amount)
 	took_damage.emit(amount)

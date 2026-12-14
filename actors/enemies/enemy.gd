@@ -99,6 +99,10 @@ var _groan_timer: float = 0.0
 @export var sleep_range: float = 45.0
 var _asleep: bool = false
 var _sleep_check: float = 0.0
+## Дальше этого от своей камеры моба не рисуем и не анимируем, м: в тумане его всё равно не видно.
+## Каждый пир решает сам. Логика хоста от этого не зависит (смерть и сон — по таймерам).
+@export var draw_distance: float = 50.0
+var _far_check: float = 0.0
 ## Моб из волны захвата флага: сразу идёт на ближайшего игрока не дальше этого (стены не мешают).
 ## 0 — обычный поиск цели по виду и aggro_range.
 var hunt_range: float = 0.0
@@ -399,6 +403,7 @@ func _angle_to(point: Vector3) -> float:
 
 func _process(delta: float) -> void:
 	_anim_time += delta
+	_update_far(delta)
 	if not multiplayer.is_server():
 		var weight := 1.0 - exp(-interpolation_speed * delta)
 		global_position = global_position.lerp(sync_position, weight)
@@ -415,6 +420,19 @@ func _process(delta: float) -> void:
 			_groan_timer = randf_range(groan_interval.x, groan_interval.y)
 			if not _attack_sound.playing:
 				_voice_sound.play()
+
+
+## Далёкий моб: прячем модель и останавливаем анимацию (рисовка и скиннинг — самое дорогое в кадре).
+func _update_far(delta: float) -> void:
+	_far_check -= delta
+	if _far_check > 0.0:
+		return
+	_far_check = randf_range(0.4, 0.6)
+	var camera := get_viewport().get_camera_3d()
+	var near := camera == null or camera.global_position.distance_to(global_position) <= draw_distance
+	if _model.visible != near:
+		_model.visible = near
+		_anim.active = near
 
 
 func _on_damaged(_amount: float) -> void:

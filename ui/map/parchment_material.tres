@@ -4,3 +4,4 @@
 
 [resource]
 shader = ExtResource("1_6efw6")
+shader_parameter/texel = Vector2(0.0010416667, 0.00089285715)

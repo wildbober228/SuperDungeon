@@ -1,13 +1,15 @@
 extends SceneTree
 # Подложка карты: вид сверху ортокамерой на world.tscn без потолков, крыш и верхних этажей.
-# Прямоугольник — как в MapState (origin, size). Свет ровный сверху, без теней.
-# redot --path . --resolution 800x1120 -s /home/wildbober/ForDanikProd/tools/map_bake.gd -- \
+# Прямоугольник — как в MapState (origin, size), 8 пикселей на метр. Свет ровный сверху, без теней.
+# redot --path . --resolution 960x1120 -s /home/wildbober/ForDanikProd/tools/map_bake.gd -- \
 #   --out=/home/wildbober/ForDanikProd/ui/map/map_surface.png
+# Слой подземелий: --layer=under --out=…/ui/map/map_under.png (видны только погреба, узел Cellars).
 # Потом: redot --headless --path . --import
 
 ## Узлы с такими началами имён прячем: сверху они закрывают комнаты.
 const HIDE_PREFIXES := ["Ceiling", "Roof", "Merlon", "Parapet", "Flagpole", "Floor3_", "Floor6_", "Floor9_",
-	"Floor12_", "Floor15_", "Beacon", "Pendulum", "Portcullis", "Storeroom", "Barracks", "Archery", "Quarters"]
+	"Floor12_", "Floor15_", "Beacon", "Pendulum", "Portcullis", "Storeroom", "Barracks", "Archery", "Quarters",
+	"Bell1", "Bell2", "Bell3", "Bell4"]
 
 
 func _initialize() -> void:
@@ -27,10 +29,20 @@ func _run() -> void:
 	world.set_script(null)
 	root.add_child(world)
 	await process_frame
+	var under: bool = args.get("layer", "") == "under"
+	var cellars := world.find_child("Cellars", true, false) as Node3D
 	var hidden := 0
 	for node in world.find_children("*", "Node3D", true, false):
 		var n := String(node.name)
-		if node is Light3D or node is WorldEnvironment or HIDE_PREFIXES.any(func(p: String) -> bool: return n.begins_with(p)):
+		var in_cellars := cellars != null and (node == cellars or cellars.is_ancestor_of(node))
+		var hide: bool = node is Light3D or node is WorldEnvironment or node is ReflectionProbe or node is FogVolume \
+			or HIDE_PREFIXES.any(func(p: String) -> bool: return n.begins_with(p))
+		# Поверхность — без погребов (провалы видны тёмными), подземелья — только погреба.
+		if under and node is VisualInstance3D and not in_cellars:
+			hide = true
+		if not under and node == cellars:
+			hide = true
+		if hide:
 			node.visible = false
 			hidden += 1
 	for node in world.find_children("*", "WorldEnvironment", true, false):

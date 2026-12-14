@@ -18,6 +18,7 @@ extends Node
 ##   --flag-time=сек              хост: флаг поднимается за столько секунд (быстрая проверка захвата)
 ##   --god                        свой игрок не получает урона (проверка волн и ловушек)
 ##   --map=сек[,сек…]             открыть или закрыть карту (как M)
+##   --wheel=сек[,сек…]           прокрутка колеса мыши вниз (на открытой карте — другой слой)
 ##   --fps=сек[,сек…]             напечатать FPS, время кадра и число объектов в кадре
 
 var _args: Dictionary = {}
@@ -54,6 +55,9 @@ func _start() -> void:
 		for t in _args["map"].split(","):
 			_after(float(t), _send_action.bind(&"map", true))
 			_after(float(t) + 0.1, _send_action.bind(&"map", false))
+	if _args.has("wheel"):
+		for t in _args["wheel"].split(","):
+			_after(float(t), _send_wheel)
 	if _args.has("flag-time"):
 		get_tree().node_added.connect(_on_node_added_flag)
 	if _args.has("god"):
@@ -202,6 +206,16 @@ func _send_action(action: StringName, pressed: bool) -> void:
 	Input.parse_input_event(event)
 	if pressed:
 		print("DevCli: press ", action)
+
+
+func _send_wheel() -> void:
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		event.pressed = pressed
+		event.position = get_viewport().get_visible_rect().size * 0.5
+		Input.parse_input_event(event)
+	print("DevCli: колесо")
 
 
 func _send_key(keycode: Key, pressed: bool) -> void:
