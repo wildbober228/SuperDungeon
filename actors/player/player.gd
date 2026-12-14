@@ -46,6 +46,7 @@ var _holding: Interactable = null
 @onready var _inventory: InventoryComponent = %Inventory
 @onready var _loadout: LoadoutComponent = %Loadout
 @onready var _lantern: PlayerLantern = %Lantern
+@onready var _voice_speaker: VoiceSpeaker = %VoiceSpeaker
 @onready var _combat_sounds: Dictionary[int, AudioStreamPlayer3D] = {
 	CombatSound.BLOCK: %BlockSound, CombatSound.PARRY: %ParrySound,
 	CombatSound.GUARD_BREAK: %GuardBreakSound, CombatSound.CLINCH: %ClinchSound, CombatSound.HURT: %HurtSound}
@@ -79,6 +80,12 @@ func _ready() -> void:
 		_combat.died.connect(_loadout.report_death)
 	else:
 		set_physics_process(false)
+		# Голос чужого игрока: тембр зависит от его HP.
+		_voice_speaker.start(name.to_int())
+		var health := get_health()
+		health.changed.connect(func(hp: float, max_hp: float) -> void:
+			_voice_speaker.set_hp_fraction(hp / max_hp))
+		_voice_speaker.set_hp_fraction(health.hp / health.max_hp)
 	Events.player_spawned.emit(name.to_int())
 
 
@@ -125,6 +132,10 @@ func get_inventory() -> InventoryComponent:
 
 func get_loadout() -> LoadoutComponent:
 	return _loadout
+
+
+func get_voice_speaker() -> VoiceSpeaker:
+	return _voice_speaker
 
 
 func is_alive() -> bool:

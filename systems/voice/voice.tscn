@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://systems/voice/voice.gd" id="1_2csux"]
+[ext_resource type="Resource" path="res://systems/voice/voice_config.tres" id="2_jdebd"]
+[ext_resource type="AudioStream" path="res://systems/voice/voice_mic.tres" id="3_hl2sx"]
+
+[node name="Voice" type="Node"]
+script = ExtResource("1_2csux")
+config = ExtResource("2_jdebd")
+
+[node name="Mic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_hl2sx")
+bus = &"Mic"

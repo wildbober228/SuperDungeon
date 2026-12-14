@@ -81,6 +81,50 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
+[node name="MicLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Микрофон"
+
+[node name="MicModeButton" type="Button" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "По клавише V"
+
+[node name="MicThresholdLabel" type="Label" parent="VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Порог голоса"
+
+[node name="MicThresholdSlider" type="HSlider" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.005
+max_value = 0.2
+step = 0.005
+value = 0.02
+
+[node name="MicLevelLabel" type="Label" parent="VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Уровень микрофона"
+
+[node name="MicLevelBar" type="ProgressBar" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"StaminaBar"
+max_value = 0.2
+step = 0.001
+show_percentage = false
+
 [node name="BackButton" type="Button" parent="VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 58)

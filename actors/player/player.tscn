@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_nvxhs"]
 [ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="2_icg72"]
@@ -20,11 +20,16 @@
 [ext_resource type="Shape3D" path="res://actors/player/sword_hitbox_shape.tres" id="12_ctwkf"]
 [ext_resource type="Script" path="res://components/health/health_component.gd" id="13_k67x5"]
 [ext_resource type="PackedScene" path="res://components/stamina/stamina_component.tscn" id="16_0wchr"]
+[ext_resource type="PackedScene" path="res://components/voice_speaker/voice_speaker.tscn" id="16_ifggu"]
 [ext_resource type="Script" path="res://actors/player/lantern/lantern.gd" id="17_igrto"]
+[ext_resource type="AudioStream" path="res://components/voice_speaker/voice_generator.tres" id="17_qnicj"]
 [ext_resource type="Script" path="res://components/stamina/stamina_component.gd" id="17_qrxv1"]
+[ext_resource type="Script" path="res://components/voice_speaker/voice_speaker.gd" id="18_m1hv5"]
 [ext_resource type="Script" path="res://actors/player/player_combat.gd" id="18_qrxv1"]
 [ext_resource type="Resource" path="res://resources/weapons/sword_basic.tres" id="19_dqf5y"]
+[ext_resource type="Resource" path="res://systems/voice/voice_config.tres" id="19_rswtf"]
 [ext_resource type="Resource" path="res://resources/combat/combat_rules.tres" id="20_otn2r"]
+[ext_resource type="AudioEffectPitchShift" path="res://components/voice_speaker/voice_pitch.tres" id="20_wn017"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_swing.tres" id="24_nsxbo"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_block.tres" id="25_yeioo"]
 [ext_resource type="AudioStream" path="res://assets/sounds/mixkit/metallic_sword_strike.mp3" id="27_4jc6f"]
@@ -86,6 +91,16 @@ script = ExtResource("11_rt46e")
 [node name="Shape" type="CollisionShape3D" parent="Head/SwordHitbox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -1.15)
 shape = ExtResource("12_ctwkf")
+
+[node name="VoiceSpeaker" type="AudioStreamPlayer3D" parent="Head" instance=ExtResource("16_ifggu")]
+unique_name_in_owner = true
+stream = ExtResource("17_qnicj")
+unit_size = 6.0
+max_distance = 45.0
+bus = &"Voice"
+script = ExtResource("18_m1hv5")
+config = ExtResource("19_rswtf")
+pitch_effect = ExtResource("20_wn017")
 
 [node name="Lantern" type="Node3D" parent="." instance=ExtResource("10_lsln6")]
 unique_name_in_owner = true

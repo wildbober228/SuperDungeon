@@ -20,10 +20,16 @@ extends Node
 ##   --map=сек[,сек…]             открыть или закрыть карту (как M)
 ##   --wheel=сек[,сек…]           прокрутка колеса мыши вниз (на открытой карте — другой слой)
 ##   --fps=сек[,сек…]             напечатать FPS, время кадра и число объектов в кадре
+##   --voice-tone=Гц@сек-сек      вместо микрофона слать в голосовой чат тон (проверка без речи)
+##   --voice-log                  раз в секунду: кто говорит, тембр, громкость и частота на шине Voice
+##   --mic=off|ptt|voice[,порог]  режим микрофона на этот запуск (настройки не трогает); порог — для voice
+##   --hurt=N@сек[,…]             ранить своего игрока на N HP
 
 var _args: Dictionary = {}
 ## Снаряды, перед которыми --auto-block уже поднимал блок.
 var _blocked_projectiles: Dictionary = {}
+## Слушает шину Voice для --voice-log.
+var _voice_capture: AudioEffectCapture
 
 
 func _ready() -> void:
@@ -62,6 +68,32 @@ func _start() -> void:
 		get_tree().node_added.connect(_on_node_added_flag)
 	if _args.has("god"):
 		Events.player_spawned.connect(_on_player_spawned_god)
+	if _args.has("mic"):
+		var mic: PackedStringArray = _args["mic"].split(",")
+		GameSettings.mic_mode = {"off": GameSettings.MicMode.OFF, "ptt": GameSettings.MicMode.PUSH_TO_TALK,
+			"voice": GameSettings.MicMode.VOICE}[mic[0]]
+		if mic.size() > 1:
+			GameSettings.mic_threshold = float(mic[1])
+	if _args.has("voice-tone"):
+		var spec: PackedStringArray = _args["voice-tone"].split("@")
+		var span: PackedStringArray = spec[1].split("-")
+		_after(float(span[0]), func() -> void: Voice.test_tone_hz = float(spec[0]))
+		_after(float(span[1]), func() -> void: Voice.test_tone_hz = 0.0)
+	if _args.has("voice-log"):
+		_voice_capture = AudioEffectCapture.new()
+		AudioServer.add_bus_effect(AudioServer.get_bus_index(&"Voice"), _voice_capture)
+		var timer := Timer.new()
+		timer.autostart = true
+		timer.timeout.connect(_voice_log)
+		add_child(timer)
+	if _args.has("hurt"):
+		for item in _args["hurt"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), func() -> void:
+				var me := _own_player()
+				if me:
+					me.get_combat().call("_take_damage", float(spec[0]))
+					print("DevCli: hurt %s → hp=%.0f" % [spec[0], me.get_health().hp]))
 	if _args.has("host"):
 		Net.host(player_name, port)
 	elif _args.has("join"):
@@ -261,8 +293,12 @@ func _give(item_id: StringName) -> void:
 
 
 func _click(button_name: String) -> void:
-	var button := get_tree().root.find_child(button_name, true, false) as BaseButton
-	if button == null or not button.is_visible_in_tree():
+	var button: BaseButton = null
+	for node in get_tree().root.find_children(button_name, "BaseButton", true, false):
+		if (node as BaseButton).is_visible_in_tree():
+			button = node
+			break
+	if button == null:
 		print("DevCli: click — нет видимой кнопки ", button_name)
 		return
 	# Настоящий клик мышью в центр кнопки: координаты канваса → пиксели окна.
@@ -360,3 +396,27 @@ func _print_fps() -> void:
 		Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		get_tree().get_nodes_in_group("enemies").size(), where.snapped(Vector3.ONE * 0.1)])
+
+
+## Что слышно на шине Voice за последнюю секунду: громкость и частота по переходам через ноль.
+func _voice_log() -> void:
+	var frames := _voice_capture.get_buffer(_voice_capture.get_frames_available())
+	var sum := 0.0
+	var crossings := 0
+	var previous := 0.0
+	for frame in frames:
+		var sample := (frame.x + frame.y) * 0.5
+		sum += sample * sample
+		if previous <= 0.0 and sample > 0.0:
+			crossings += 1
+		previous = sample
+	var seconds := frames.size() / AudioServer.get_mix_rate()
+	var speakers := []
+	for peer_id in Voice.get_speaking_peers():
+		var player := get_tree().get_nodes_in_group("players").filter(
+			func(p: Node) -> bool: return p.name == str(peer_id)).front() as Player
+		speakers.append("%d тембр=%.2f hp=%.0f" % [peer_id,
+			player.get_voice_speaker().get_pitch() if player else 0.0, player.get_health().hp if player else 0.0])
+	print("VOICE: id=%d говорят=[%s] микрофон=%.4f шина: rms=%.4f частота=%.0f Гц (%.2f с)" % [
+		multiplayer.get_unique_id(), "; ".join(speakers), Voice.mic_level,
+		sqrt(sum / maxi(frames.size(), 1)), crossings / maxf(seconds, 0.001), seconds])

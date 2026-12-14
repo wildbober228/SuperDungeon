@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="VoiceConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://systems/voice/voice_config.gd" id="1_eagtm"]
+
+[resource]
+script = ExtResource("1_eagtm")

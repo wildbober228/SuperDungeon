@@ -46,6 +46,7 @@ var _announce_left: float = 0.0
 @onready var _flag_label: Label = %FlagLabel
 @onready var _flag_bar: ProgressBar = %FlagBar
 @onready var _announce: Label = %Announce
+@onready var _voice_label: Label = %VoiceLabel
 
 
 func _ready() -> void:
@@ -63,6 +64,7 @@ func _process(delta: float) -> void:
 	var player := _find_local_player()
 	var target := player.get_interact_target() if player else null
 	_prompt.text = "[E] %s" % target.prompt if target else ""
+	_update_voice()
 	if _debug.visible:
 		_debug.text = "FPS %d   пинг %d мс   игроков %d" % [Engine.get_frames_per_second(), Net.get_ping_ms(), Net.players.size()]
 	_hp_trail.value = move_toward(_hp_trail.value, _hp_bar.value, _hp_bar.max_value * trail_speed * delta * 0.5) \
@@ -201,3 +203,14 @@ func _capture_near(player: Player) -> Flagpole:
 func _on_part_liberated(_part_id: StringName, part_name: String) -> void:
 	_announce.text = "Флаг поднят!\n%s — часть освобождена" % part_name
 	_announce_left = announce_time
+
+
+## Кто сейчас говорит: свой микрофон и имена остальных.
+func _update_voice() -> void:
+	var lines: PackedStringArray = []
+	var me := multiplayer.get_unique_id()
+	for peer_id in Voice.get_speaking_peers():
+		lines.append("Микрофон включён" if peer_id == me else "Говорит: %s" % Net.players.get(peer_id, "Игрок"))
+	var text := "\n".join(lines)
+	if _voice_label.text != text:
+		_voice_label.text = text
