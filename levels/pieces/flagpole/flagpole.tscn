@@ -1,0 +1,117 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://levels/pieces/flagpole/flagpole.gd" id="1_ykdhw"]
+[ext_resource type="Resource" path="res://resources/flags/part_1_flag.tres" id="2_i4dya"]
+[ext_resource type="Shape3D" path="res://levels/pieces/flagpole/pole_shape.tres" id="3_t2w24"]
+[ext_resource type="Shape3D" path="res://levels/pieces/flagpole/winch_shape.tres" id="4_erygo"]
+[ext_resource type="CylinderMesh" path="res://levels/pieces/flagpole/pole_mesh.tres" id="5_j1njp"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/banner_shield_red.gltf" id="6_ejboy"]
+[ext_resource type="BoxMesh" path="res://levels/pieces/flagpole/post_mesh.tres" id="7_puvec"]
+[ext_resource type="CylinderMesh" path="res://levels/pieces/flagpole/drum_mesh.tres" id="8_kbwo6"]
+[ext_resource type="BoxMesh" path="res://levels/pieces/flagpole/crank_mesh.tres" id="9_pdqix"]
+[ext_resource type="BoxMesh" path="res://levels/pieces/flagpole/handle_mesh.tres" id="10_18hhd"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="11_a2ub6"]
+[ext_resource type="Script" path="res://components/interactable/interactable.gd" id="12_s6b3j"]
+[ext_resource type="Shape3D" path="res://levels/pieces/flagpole/interact_shape.tres" id="13_s6b3j"]
+[ext_resource type="PackedScene" path="res://levels/pieces/campfire/campfire.tscn" id="14_q5d4k"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/chain_02.ogg" id="15_p71eg"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactBell_heavy_000.ogg" id="16_xax5q"]
+[ext_resource type="SceneReplicationConfig" path="res://levels/pieces/flagpole/flagpole_sync.tres" id="17_ipenf"]
+
+[node name="Flagpole" type="Node3D"]
+script = ExtResource("1_ykdhw")
+data = ExtResource("2_i4dya")
+banner_low = 0.2
+banner_high = 4.4
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="PoleShape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = ExtResource("3_t2w24")
+
+[node name="WinchShape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 1.2)
+shape = ExtResource("4_erygo")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mesh = ExtResource("5_j1njp")
+
+[node name="Banner" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 0.2, -0.76)
+
+[node name="Model" type="Node3D" parent="Banner" instance=ExtResource("6_ejboy")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Winch" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+
+[node name="PostLeft" type="MeshInstance3D" parent="Winch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.55, 0)
+mesh = ExtResource("7_puvec")
+
+[node name="PostRight" type="MeshInstance3D" parent="Winch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.55, 0)
+mesh = ExtResource("7_puvec")
+
+[node name="Drum" type="Node3D" parent="Winch"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Barrel" type="MeshInstance3D" parent="Winch/Drum"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_kbwo6")
+
+[node name="Crank" type="MeshInstance3D" parent="Winch/Drum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66, 0.2, 0)
+mesh = ExtResource("9_pdqix")
+
+[node name="Handle" type="MeshInstance3D" parent="Winch/Drum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.42, 0)
+mesh = ExtResource("10_18hhd")
+
+[node name="Interactable" type="Area3D" parent="." instance=ExtResource("11_a2ub6")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("12_s6b3j")
+prompt = "Держать: крутить ворот, поднять флаг"
+hold = true
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = ExtResource("13_s6b3j")
+
+[node name="Beacon" type="Node3D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Fire" type="StaticBody3D" parent="Beacon" instance=ExtResource("14_q5d4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 2.2)
+collision_mask = 0
+
+[node name="BannerLight" type="OmniLight3D" parent="Beacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 7.4, 2.6)
+light_color = Color(1, 0.62, 0.35, 1)
+light_energy = 1.6
+omni_range = 8.0
+
+[node name="ChainSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.2)
+stream = ExtResource("15_p71eg")
+unit_size = 4.0
+bus = &"SFX"
+
+[node name="BellSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("16_xax5q")
+bus = &"SFX"
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("17_ipenf")

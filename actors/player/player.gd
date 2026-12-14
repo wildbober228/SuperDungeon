@@ -28,6 +28,8 @@ var _jump_timer: float = 0.0
 var _sprint_active: bool = false
 var _last_swing: int = 0
 var _step_distance: float = 0.0
+## Что игрок сейчас держит на E (ворот флагштока); пока держит, драться нельзя.
+var _holding: Interactable = null
 
 @onready var _head: Node3D = %Head
 @onready var _camera: CameraMotion = %Camera
@@ -40,6 +42,10 @@ var _step_distance: float = 0.0
 @onready var _sword_sound: AudioStreamPlayer3D = %SwordSound
 @onready var _footstep_sound: AudioStreamPlayer3D = %FootstepSound
 @onready var _armor_sound: AudioStreamPlayer3D = %ArmorSound
+@onready var _pickup_sound: AudioStreamPlayer3D = %PickupSound
+@onready var _inventory: InventoryComponent = %Inventory
+@onready var _loadout: LoadoutComponent = %Loadout
+@onready var _lantern: PlayerLantern = %Lantern
 @onready var _combat_sounds: Dictionary[int, AudioStreamPlayer3D] = {
 	CombatSound.BLOCK: %BlockSound, CombatSound.PARRY: %ParrySound,
 	CombatSound.GUARD_BREAK: %GuardBreakSound, CombatSound.CLINCH: %ClinchSound, CombatSound.HURT: %HurtSound}
@@ -57,12 +63,20 @@ func _ready() -> void:
 	_view_model.visible = local
 	_name_label.visible = not local
 	_body.set_first_person(local)
+	_inventory.changed.connect(_on_inventory_changed)
+	_inventory.item_added.connect(func(_item: ItemData) -> void: _pickup_sound.play())
+	_on_inventory_changed()
+	_loadout.changed.connect(_on_loadout_changed)
+	_loadout.oil_changed.connect(_lantern.set_oil)
+	_on_loadout_changed()
+	_lantern.set_oil(_loadout.get_oil_fraction())
 	# Место спавна уже записано в sync_* из данных хоста (main.gd, spawn_function).
 	global_position = sync_position
 	rotation.y = sync_yaw
 	if local:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		_connect_feedback()
+		_combat.died.connect(_loadout.report_death)
 	else:
 		set_physics_process(false)
 	Events.player_spawned.emit(name.to_int())
@@ -82,8 +96,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_head.rotation.x = clampf(_head.rotation.x - motion.screen_relative.y * sensitivity, -LOOK_LIMIT, LOOK_LIMIT)
 	elif event.is_action_pressed("interact") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var target := get_interact_target()
-		if target:
+		if target and target.hold:
+			_start_hold(target)
+		elif target:
 			target.request_interact()
+	elif event.is_action_pressed("use_oil") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_loadout.request_use_flask()
+	elif event.is_action_pressed("drop_item") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var aim := -_camera.global_basis.z
+		_inventory.request_throw(_camera.global_position + aim * 0.5 + Vector3.DOWN * 0.35, aim)
 
 
 func get_combat() -> PlayerCombat:
@@ -98,13 +119,21 @@ func get_stamina() -> StaminaComponent:
 	return _stamina
 
 
+func get_inventory() -> InventoryComponent:
+	return _inventory
+
+
+func get_loadout() -> LoadoutComponent:
+	return _loadout
+
+
 func is_alive() -> bool:
 	return _combat.state != PlayerCombat.State.DEAD
 
 
 ## То, на что игрок сейчас смотрит (для подсказки в HUD).
 func get_interact_target() -> Interactable:
-	if _interact_ray.is_colliding():
+	if is_alive() and _interact_ray.is_colliding():
 		return _interact_ray.get_collider() as Interactable
 	return null
 
@@ -117,6 +146,7 @@ func _physics_process(delta: float) -> void:
 			return
 	# Пока открыто меню или пауза (мышь свободна), ввод не управляет игроком.
 	var controls := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	_update_hold(controls)
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if controls else Vector2.ZERO
 	var sprinting := _update_sprint(controls and Input.is_action_pressed("sprint") and input.y < -0.3, delta)
 	_jump_timer = maxf(_jump_timer - delta, 0.0)
@@ -125,7 +155,8 @@ func _physics_process(delta: float) -> void:
 	elif controls and Input.is_action_just_pressed("jump") and _can_jump():
 		velocity.y = stats.jump_velocity
 		_stamina.spend(stats.jump_stamina_cost)
-	_apply_walk(input * _combat.get_move_multiplier(), sprinting, delta)
+	var carry := stats.carry_multiplier if _inventory.is_carrying() else 1.0
+	_apply_walk(input * _combat.get_move_multiplier() * carry, sprinting, delta)
 	var fall_speed := -velocity.y
 	var was_on_floor := is_on_floor()
 	move_and_slide()
@@ -242,6 +273,29 @@ func _play_combat_sound(sound: int) -> void:
 		_combat_sounds[sound].play()
 
 
+func is_holding() -> bool:
+	return _holding != null
+
+
+func _start_hold(target: Interactable) -> void:
+	_holding = target
+	_combat.armed = false
+	target.request_hold(true)
+
+
+## Держим, пока зажата E, игрок жив и смотрит на то же самое.
+func _update_hold(controls: bool) -> void:
+	if _holding == null:
+		return
+	if is_instance_valid(_holding) and controls and Input.is_action_pressed("interact") \
+			and get_interact_target() == _holding:
+		return
+	if is_instance_valid(_holding):
+		_holding.request_hold(false)
+	_holding = null
+	_on_inventory_changed()
+
+
 ## Временная смерть (до этапа 4): перенос на точку спавна уровня.
 func respawn() -> void:
 	var level := get_tree().get_first_node_in_group("level") as Level
@@ -259,6 +313,8 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(sync_position, weight)
 		rotation.y = lerp_angle(rotation.y, sync_yaw, weight)
 		_head.rotation.x = lerpf(_head.rotation.x, sync_pitch, weight)
+	# Мёртвого вместо тела показывают останки (Corpse), пока он ждёт возрождения.
+	_body.visible = _combat.state != PlayerCombat.State.DEAD
 	_body.update_animation(move_speed, grounded, _combat.state, _combat.swing_count, delta)
 	# Свист меча — у всех пиров по новому номеру удара.
 	if _combat.swing_count != _last_swing:
@@ -273,3 +329,28 @@ func _process(delta: float) -> void:
 			_play_footstep()
 	if _view_model.visible:
 		_view_model.update_motion(velocity * transform.basis, grounded, _camera.step_phase, delta)
+
+
+## Крупный лут в руках: меч убран (бить и блокировать нельзя), предмет виден в руках.
+func _on_inventory_changed() -> void:
+	var held := _inventory.get_held_item()
+	_combat.armed = held == null and _holding == null
+	_view_model.set_held_item(held)
+	_body.set_held_item(held)
+
+
+## Снаряжение у всех пиров: оружие (урон считает хост, удар — владелец), запас HP
+## и выносливости (их считает владелец), фонарь. Рюкзак меняет LoadoutComponent на хосте.
+func _on_loadout_changed() -> void:
+	var weapon := _loadout.get_weapon()
+	if weapon:
+		_combat.weapon = weapon
+		if is_multiplayer_authority():
+			_view_model.set_attack_timing(weapon.attack_duration, weapon.hit_start, weapon.hit_end)
+	var armor := _loadout.get_armor()
+	if armor:
+		get_health().set_max_hp(armor.max_hp)
+	var amulet := _loadout.get_amulet()
+	if amulet:
+		_stamina.configure(amulet.max_stamina, amulet.stamina_regen)
+	_lantern.setup(_loadout.get_lantern())

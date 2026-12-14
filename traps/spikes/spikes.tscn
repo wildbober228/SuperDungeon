@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://traps/spikes/spikes.gd" id="1_ass0m"]
+[ext_resource type="Resource" path="res://resources/traps/spikes.tres" id="2_u5mnq"]
+[ext_resource type="ArrayMesh" path="res://traps/spikes/spikes_tile_mesh.res" id="3_4df6h"]
+[ext_resource type="Shape3D" path="res://levels/pieces/floor/floor_shape.tres" id="4_pxlfu"]
+[ext_resource type="ArrayMesh" path="res://traps/spikes/spikes_mesh.res" id="5_iwxyw"]
+[ext_resource type="Shape3D" path="res://traps/spikes/trigger_shape.tres" id="6_cfv6d"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/metalClick.ogg" id="7_2flvu"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/metal_02.ogg" id="8_idaij"]
+[ext_resource type="SceneReplicationConfig" path="res://traps/spikes/spikes_sync.tres" id="9_4swo2"]
+
+[node name="Spikes" type="Node3D"]
+script = ExtResource("1_ass0m")
+data = ExtResource("2_u5mnq")
+
+[node name="Tile" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Tile"]
+mesh = ExtResource("3_4df6h")
+
+[node name="Shape" type="CollisionShape3D" parent="Tile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+shape = ExtResource("4_pxlfu")
+
+[node name="Spikes" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.48, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Spikes"]
+mesh = ExtResource("5_iwxyw")
+
+[node name="Trigger" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 128
+collision_mask = 6
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Trigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = ExtResource("6_cfv6d")
+
+[node name="ClickSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+stream = ExtResource("7_2flvu")
+bus = &"SFX"
+
+[node name="SpikeSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+stream = ExtResource("8_idaij")
+bus = &"SFX"
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("9_4swo2")

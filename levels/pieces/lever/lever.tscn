@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://levels/pieces/lever/lever.gd" id="1_52j55"]
+[ext_resource type="BoxMesh" path="res://levels/pieces/lever/base_mesh.tres" id="2_8keii"]
+[ext_resource type="BoxMesh" path="res://levels/pieces/lever/stick_mesh.tres" id="3_y6rt3"]
+[ext_resource type="SphereMesh" path="res://levels/pieces/lever/knob_mesh.tres" id="4_kj02h"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="5_12vil"]
+[ext_resource type="Script" path="res://components/interactable/interactable.gd" id="6_3lhcf"]
+[ext_resource type="Shape3D" path="res://levels/pieces/lever/interact_shape.tres" id="7_3lhcf"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/metalLatch.ogg" id="8_8rksq"]
+[ext_resource type="SceneReplicationConfig" path="res://levels/pieces/lever/lever_sync.tres" id="9_sfe3s"]
+
+[node name="Lever" type="Node3D"]
+script = ExtResource("1_52j55")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
+mesh = ExtResource("2_8keii")
+
+[node name="Handle" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+
+[node name="Stick" type="MeshInstance3D" parent="Handle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = ExtResource("3_y6rt3")
+
+[node name="Knob" type="MeshInstance3D" parent="Handle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = ExtResource("4_kj02h")
+
+[node name="Interactable" type="Area3D" parent="." instance=ExtResource("5_12vil")]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_3lhcf")
+prompt = "Потянуть рычаг"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.2)
+shape = ExtResource("7_3lhcf")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("8_8rksq")
+bus = &"SFX"
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("9_sfe3s")

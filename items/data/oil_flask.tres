@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_5h4g8"]
+[ext_resource type="Texture2D" path="res://items/icons/oil_flask.png" id="1_83b7j"]
+[ext_resource type="PackedScene" path="res://items/models/oil_flask/oil_flask.tscn" id="2_l5oa7"]
+[ext_resource type="Shape3D" path="res://items/models/oil_flask/oil_flask_shape.tres" id="4_484je"]
+
+[resource]
+script = ExtResource("1_5h4g8")
+id = &"oil_flask"
+display_name = "Фляга масла"
+icon = ExtResource("1_83b7j")
+kind = 2
+price = 6
+buy_price = 15
+model_scene = ExtResource("2_l5oa7")
+shape = ExtResource("4_484je")
+shape_offset_y = 0.11
+mass = 0.5

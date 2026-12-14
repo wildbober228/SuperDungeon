@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MerchantStock" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://actors/merchant/merchant_stock.gd" id="1_stock"]
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://items/data/oil_flask.tres" id="3_oil_flask"]
+
+[resource]
+script = ExtResource("1_stock")
+items = Array[ExtResource("2_item")]([ExtResource("3_oil_flask")])

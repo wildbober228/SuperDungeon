@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://actors/merchant/merchant.gd" id="1_m06rl"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="2_v407u"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/characters/Rogue_Hooded.glb" id="3_28hfv"]
+[ext_resource type="Resource" path="res://actors/merchant/merchant_stock.tres" id="3_46lvw"]
+[ext_resource type="Shape3D" path="res://actors/merchant/merchant_capsule.tres" id="4_llqmc"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="5_qltja"]
+[ext_resource type="Script" path="res://components/interactable/interactable.gd" id="6_8modr"]
+[ext_resource type="Shape3D" path="res://actors/merchant/merchant_interact_shape.tres" id="7_8modr"]
+
+[node name="Merchant" type="Node3D"]
+script = ExtResource("1_m06rl")
+general_library = ExtResource("2_v407u")
+stock = ExtResource("3_46lvw")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("3_28hfv")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+root_node = NodePath("../Model")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = ExtResource("4_llqmc")
+
+[node name="Interactable" type="Area3D" parent="." instance=ExtResource("5_qltja")]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_8modr")
+prompt = "Торговать"
+max_distance = 3.5
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.85)
+shape = ExtResource("7_8modr")

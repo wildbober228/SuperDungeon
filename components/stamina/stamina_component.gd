@@ -28,6 +28,14 @@ func setup(new_max: float, regen: float, delay: float) -> void:
 	changed.emit(stamina, max_stamina)
 
 
+## Новый запас и восстановление (амулет другого уровня); текущая не больше запаса.
+func configure(new_max: float, regen: float) -> void:
+	max_stamina = new_max
+	regen_per_second = regen
+	stamina = minf(stamina, max_stamina)
+	changed.emit(stamina, max_stamina)
+
+
 ## Разовая или непрерывная трата: обнуляет паузу восстановления.
 func spend(amount: float) -> void:
 	stamina -= amount

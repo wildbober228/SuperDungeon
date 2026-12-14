@@ -1,14 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
+[ext_resource type="Script" path="res://actors/player/lantern/lantern.gd" id="1_cirk4"]
 [ext_resource type="ArrayMesh" path="res://actors/player/lantern/lantern_mesh.res" id="1_ypgmu"]
 
 [node name="Lantern" type="Node3D"]
+script = ExtResource("1_cirk4")
 
 [node name="Model" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 mesh = ExtResource("1_ypgmu")
 
 [node name="Light" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
 light_color = Color(1, 0.62, 0.32, 1)
 light_energy = 3.0

@@ -1,0 +1,9 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+[resource]
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.3

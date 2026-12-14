@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://items/icons/necklace.png" id="1_2ahou"]
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_ebbiy"]
+[ext_resource type="PackedScene" path="res://items/models/necklace/necklace.tscn" id="2_i2np8"]
+[ext_resource type="Shape3D" path="res://items/models/necklace/necklace_shape.tres" id="4_qcrb3"]
+
+[resource]
+script = ExtResource("1_ebbiy")
+id = &"necklace"
+display_name = "Ожерелье"
+icon = ExtResource("1_2ahou")
+price = 35
+model_scene = ExtResource("2_i2np8")
+shape = ExtResource("4_qcrb3")
+shape_offset_y = 0.015
+mass = 0.2

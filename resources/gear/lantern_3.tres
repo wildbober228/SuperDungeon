@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LanternData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/gear/lantern_data.gd" id="1_eh1tj"]
+[ext_resource type="Texture2D" path="res://resources/gear/icons/lantern.png" id="1_nyldx"]
+
+[resource]
+script = ExtResource("1_eh1tj")
+capacity = 720.0
+light_range = 11.5
+light_energy = 3.6
+slot = 3
+display_name = "Фонарь мастера"
+icon = ExtResource("1_nyldx")
+level = 3
+price = 400
+summary = "масла на 12 мин, светит дальше"

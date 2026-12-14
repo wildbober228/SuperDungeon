@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BackpackData" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://resources/gear/icons/backpack.png" id="1_imx6h"]
+[ext_resource type="Script" path="res://resources/gear/backpack_data.gd" id="1_smb26"]
+
+[resource]
+script = ExtResource("1_smb26")
+slots = 10
+slot = 4
+display_name = "Большой рюкзак"
+icon = ExtResource("1_imx6h")
+level = 3
+price = 450
+summary = "10 мест"

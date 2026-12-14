@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/shelf_small_candles.gltf" id="1_t6dg1"]
+
+[node name="CandleShelf" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_t6dg1")]
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.65, 0.3)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 0.9
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+omni_range = 4.5

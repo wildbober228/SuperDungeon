@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/wall.gltf" id="1_wthfi"]
+[ext_resource type="Shape3D" path="res://levels/pieces/wall_tall/wall_tall_shape.tres" id="2_rqodw"]
+
+[node name="WallTall" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Lower" type="Node3D" parent="." instance=ExtResource("1_wthfi")]
+
+[node name="Upper" type="Node3D" parent="." instance=ExtResource("1_wthfi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = ExtResource("2_rqodw")

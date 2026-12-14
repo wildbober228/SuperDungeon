@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://items/icons/gem.png" id="1_4o5mm"]
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_x38wg"]
+[ext_resource type="PackedScene" path="res://items/models/gem/gem.tscn" id="2_s73mw"]
+[ext_resource type="Shape3D" path="res://items/models/gem/gem_shape.tres" id="4_oae8h"]
+
+[resource]
+script = ExtResource("1_x38wg")
+id = &"gem"
+display_name = "Самоцвет"
+icon = ExtResource("1_4o5mm")
+price = 45
+model_scene = ExtResource("2_s73mw")
+shape = ExtResource("4_oae8h")
+shape_offset_y = 0.035
+mass = 0.1

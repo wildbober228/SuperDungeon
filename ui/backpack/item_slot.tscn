@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="StyleBox" path="res://ui/theme/slot_style.tres" id="1_f75jb"]
+[ext_resource type="Script" path="res://ui/backpack/item_slot.gd" id="1_xraox"]
+
+[node name="ItemSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(120, 112)
+theme_override_styles/panel = ExtResource("1_f75jb")
+script = ExtResource("1_xraox")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+text_overrun_behavior = 3

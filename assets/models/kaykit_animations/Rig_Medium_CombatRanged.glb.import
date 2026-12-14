@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://crht7tdue8bco"
-path="res://.godot/imported/Rig_Medium_CombatRanged.glb-55e6a732b8919f2f51de2a61ae9f9683.scn"
+path="res://.godot/imported/Rig_Medium_CombatRanged.glb-55e6a732b8919f2f51de2a61ae9f9683.res"
 
 [deps]
 
 source_file="res://assets/models/kaykit_animations/Rig_Medium_CombatRanged.glb"
-dest_files=["res://.godot/imported/Rig_Medium_CombatRanged.glb-55e6a732b8919f2f51de2a61ae9f9683.scn"]
+dest_files=["res://.godot/imported/Rig_Medium_CombatRanged.glb-55e6a732b8919f2f51de2a61ae9f9683.res"]
 
 [params]
 

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_mmbf5"]
+[ext_resource type="Texture2D" path="res://items/icons/candelabra.png" id="1_ok4pv"]
+[ext_resource type="PackedScene" path="res://items/models/candelabra/candelabra.tscn" id="2_1sodc"]
+[ext_resource type="Shape3D" path="res://items/models/candelabra/candelabra_shape.tres" id="4_pxdg2"]
+
+[resource]
+script = ExtResource("1_mmbf5")
+id = &"candelabra"
+display_name = "Канделябр"
+icon = ExtResource("1_ok4pv")
+kind = 1
+price = 60
+model_scene = ExtResource("2_1sodc")
+shape = ExtResource("4_pxdg2")
+shape_offset_y = 0.285
+mass = 3.0
+hold_lift = 0.1

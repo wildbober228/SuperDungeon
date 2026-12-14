@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://traps/pendulum/pendulum.gd" id="1_ldvrr"]
+[ext_resource type="Resource" path="res://resources/traps/pendulum.tres" id="2_i3j0l"]
+[ext_resource type="CylinderMesh" path="res://traps/pendulum/rod_mesh.tres" id="3_exdb4"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/items/axe_2handed.gltf" id="4_r7x2m"]
+[ext_resource type="Shape3D" path="res://traps/pendulum/blade_shape.tres" id="5_h74tb"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bigsoundbank/whoosh_1796.ogg" id="6_rbp3w"]
+
+[node name="Pendulum" type="Node3D"]
+script = ExtResource("1_ldvrr")
+data = ExtResource("2_i3j0l")
+
+[node name="Pivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.95, 0)
+
+[node name="Rod" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+mesh = ExtResource("3_exdb4")
+
+[node name="Axe" type="Node3D" parent="Pivot" instance=ExtResource("4_r7x2m")]
+transform = Transform3D(6.9938224e-08, -1.0560378e-14, 1.6, -2.4159328e-07, -1.6, 0, 1.6, -2.4159328e-07, -6.9938224e-08, 0, -1.01, 0)
+
+[node name="Blade" type="Area3D" parent="Pivot"]
+unique_name_in_owner = true
+collision_layer = 128
+collision_mask = 6
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Blade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
+shape = ExtResource("5_h74tb")
+
+[node name="SwingSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("6_rbp3w")
+bus = &"SFX"

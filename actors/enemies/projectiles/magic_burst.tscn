@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/projectiles/one_shot_effect.gd" id="1_nqw4e"]
+[ext_resource type="Material" path="res://actors/enemies/projectiles/magic_burst_process.tres" id="2_hx4iq"]
+[ext_resource type="SphereMesh" path="res://actors/enemies/projectiles/magic_spark_mesh.tres" id="3_crbj6"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_magic_impact.tres" id="4_fg5i6"]
+
+[node name="MagicBurst" type="Node3D"]
+script = ExtResource("1_nqw4e")
+lifetime = 0.8
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("2_hx4iq")
+draw_pass_1 = ExtResource("3_crbj6")
+
+[node name="Flash" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 1, 0.35, 1)
+light_energy = 4.0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_fg5i6")
+volume_db = -2.0
+unit_size = 4.0
+bus = &"SFX"

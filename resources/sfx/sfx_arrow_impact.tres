@@ -1,0 +1,17 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=6 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactWood_medium_000.ogg" id="1_5lji8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactWood_medium_001.ogg" id="2_e3h26"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactWood_medium_002.ogg" id="3_n0vkc"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactWood_medium_003.ogg" id="4_6yobl"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactWood_medium_004.ogg" id="5_s0u3b"]
+
+[resource]
+random_pitch = 1.1
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("1_5lji8")
+stream_1/stream = ExtResource("2_e3h26")
+stream_2/stream = ExtResource("3_n0vkc")
+stream_3/stream = ExtResource("4_6yobl")
+stream_4/stream = ExtResource("5_s0u3b")

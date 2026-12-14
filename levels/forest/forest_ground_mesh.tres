@@ -1,0 +1,7 @@
+[gd_resource type="PlaneMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://levels/forest/forest_ground_mat.tres" id="1_53n0h"]
+
+[resource]
+material = ExtResource("1_53n0h")
+size = Vector2(90, 80)

@@ -2,13 +2,27 @@ extends Node
 ## Аргументы командной строки для тестов (после «--»):
 ##   --host | --join=IP   автостарт без меню;  --name=Имя  --port=7777
 ##   --level=res://…tscn          уровень хоста вместо start_level;  --no-enemies  без врагов
-##   --warp=x,y,z,yaw@сек         поставить своего игрока в точку
+##   --warp=x,y,z,yaw[,pitch]@сек[;…] поставить своего игрока в точку (pitch — наклон головы)
 ##   --dump=сек[,сек…]            напечатать игроков и их позиции
 ##   --press=interact@3,move_forward@4-6   нажать действие (тап или удержание)
 ##   --shot=сек[,сек…] --shot-path=файл.png  скриншот окна (несколько — файл_1.png, файл_2.png…);  --quit=сек  выход
+##   --key=E@сек[,…]              настоящее нажатие клавиши (InputEventKey, physical_keycode), как у игрока
+##   --lmb=сек[,…]                настоящий клик левой кнопкой мыши в центр окна (удар)
+##   --click=ИмяКнопки@сек[,…]   клик мышью по кнопке UI (первая видимая нода с таким именем)
+##   --give=id@сек[,…]            хост кладёт предмет (items/data/<id>.tres) своему игроку
+##   --money=N@сек  хост: деньги в кошелёк;  --oil=N@сек[,…]  хост: масло своему фонарю;  --kill=сек  убить своего игрока
 ##   --trace=сек-сек              печатать позицию и скорость своего игрока каждые 0.1 с
+##   --enemies=skeleton_archer,zombie  хост ставит только этих врагов (часть пути сцены)
+##   --combat-log                 печатать удары по своему игроку: урон, блок (цена), отбив, пробой
+##   --auto-block=0.1             поднимать блок за столько секунд до прилёта снаряда (отбив — до 0.2)
+##   --flag-time=сек              хост: флаг поднимается за столько секунд (быстрая проверка захвата)
+##   --god                        свой игрок не получает урона (проверка волн и ловушек)
+##   --map=сек[,сек…]             открыть или закрыть карту (как M)
+##   --fps=сек[,сек…]             напечатать FPS, время кадра и число объектов в кадре
 
 var _args: Dictionary = {}
+## Снаряды, перед которыми --auto-block уже поднимал блок.
+var _blocked_projectiles: Dictionary = {}
 
 
 func _ready() -> void:
@@ -28,16 +42,67 @@ func _start() -> void:
 		get_parent().set("start_level", load(_args["level"]))
 	if _args.has("no-enemies"):
 		get_parent().set("spawn_enemies", false)
+	if _args.has("enemies"):
+		get_parent().set("enemy_filter", _args["enemies"].split(","))
+	if _args.has("combat-log"):
+		Events.player_spawned.connect(_on_player_spawned_log)
+		get_tree().node_added.connect(_on_node_added_log)
+	if _args.has("fps"):
+		for t in _args["fps"].split(","):
+			_after(float(t), _print_fps)
+	if _args.has("map"):
+		for t in _args["map"].split(","):
+			_after(float(t), _send_action.bind(&"map", true))
+			_after(float(t) + 0.1, _send_action.bind(&"map", false))
+	if _args.has("flag-time"):
+		get_tree().node_added.connect(_on_node_added_flag)
+	if _args.has("god"):
+		Events.player_spawned.connect(_on_player_spawned_god)
 	if _args.has("host"):
 		Net.host(player_name, port)
 	elif _args.has("join"):
 		Net.join(player_name, _args["join"], port)
 	if _args.has("warp"):
-		var spec: PackedStringArray = _args["warp"].split("@")
-		_after(float(spec[1]) if spec.size() > 1 else 0.0, _warp.bind(spec[0]))
+		for item in _args["warp"].split(";"):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]) if spec.size() > 1 else 0.0, _warp.bind(spec[0]))
 	if _args.has("press"):
 		for item in _args["press"].split(","):
 			_schedule_press(item)
+	if _args.has("click"):
+		for item in _args["click"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), _click.bind(spec[0]))
+	if _args.has("key"):
+		for item in _args["key"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			var keycode := OS.find_keycode_from_string(spec[0])
+			_after(float(spec[1]), _send_key.bind(keycode, true))
+			_after(float(spec[1]) + 0.1, _send_key.bind(keycode, false))
+	if _args.has("money"):
+		var spec: PackedStringArray = _args["money"].split("@")
+		_after(float(spec[1]), func() -> void: GameState.add_money(int(spec[0])))
+	if _args.has("oil"):
+		for item in _args["oil"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), func() -> void:
+				var loadout := LoadoutComponent.of_peer(get_tree(), multiplayer.get_unique_id())
+				loadout.add_oil(float(spec[0]) - loadout.oil))
+	if _args.has("kill"):
+		_after(float(_args["kill"]), func() -> void:
+			for node in get_tree().get_nodes_in_group("players"):
+				if node.is_multiplayer_authority():
+					# Через бой, как настоящий удар: он и объявляет смерть.
+					(node as Player).get_combat().call("_take_damage", 10000.0)
+					print("DevCli: kill"))
+	if _args.has("lmb"):
+		for t in _args["lmb"].split(","):
+			_after(float(t), _send_lmb.bind(true))
+			_after(float(t) + 0.08, _send_lmb.bind(false))
+	if _args.has("give"):
+		for item in _args["give"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), _give.bind(StringName(spec[0])))
 	if _args.has("shot"):
 		var times: PackedStringArray = _args["shot"].split(",")
 		for i in times.size():
@@ -53,6 +118,70 @@ func _start() -> void:
 			t += 0.1
 	if _args.has("quit"):
 		_after(float(_args["quit"]), get_tree().quit)
+
+
+func _process(_delta: float) -> void:
+	if _args.has("auto-block"):
+		_auto_block(float(_args["auto-block"]))
+
+
+## Поднять блок перед прилётом снаряда в своего игрока (проверка отбива).
+func _auto_block(lead: float) -> void:
+	var container := get_tree().root.find_child("Projectiles", true, false)
+	var me := _own_player()
+	if container == null or me == null:
+		return
+	for projectile: Projectile in container.get_children():
+		if _blocked_projectiles.has(projectile.get_instance_id()) or projectile.velocity.length() < 1.0:
+			continue
+		var to_me := me.global_position + Vector3.UP * 1.2 - projectile.global_position
+		var closing := to_me.dot(projectile.velocity.normalized())
+		if closing <= 0.0 or closing / projectile.velocity.length() > lead:
+			continue
+		_blocked_projectiles[projectile.get_instance_id()] = true
+		print("DevCli: auto-block за %.2f с до попадания" % (closing / projectile.velocity.length()))
+		_send_action(&"block", true)
+		_after(0.7, _send_action.bind(&"block", false))
+
+
+func _own_player() -> Player:
+	for node in get_tree().get_nodes_in_group("players"):
+		if node.is_multiplayer_authority():
+			return node as Player
+	return null
+
+
+func _on_player_spawned_log(peer_id: int) -> void:
+	if peer_id != multiplayer.get_unique_id():
+		return
+	var me := _own_player()
+	if me == null:
+		return
+	var combat := me.get_combat()
+	var stamina := me.get_stamina()
+	combat.took_damage.connect(func(amount: float) -> void:
+		print("COMBAT: %.2f с урон %.1f hp=%.0f" % [Time.get_ticks_msec() / 1000.0, amount, me.get_health().hp]))
+	combat.blocked_hit.connect(func(cost: float) -> void:
+		print("COMBAT: блок, выносливость −%.1f → %.1f" % [cost, stamina.stamina]))
+	combat.parried.connect(func() -> void:
+		print("COMBAT: отбив, выносливость %.1f" % stamina.stamina))
+	combat.guard_broken.connect(func() -> void: print("COMBAT: блок пробит"))
+	combat.state_changed.connect(func(state: int) -> void:
+		if state == PlayerCombat.State.CLINCH:
+			print("COMBAT: клинч, выносливость %.1f" % stamina.stamina))
+	combat.clinch_ended.connect(func(won: bool) -> void:
+		print("COMBAT: клинч %s, выносливость %.1f" % ["выигран" if won else "проигран", stamina.stamina]))
+
+
+func _on_node_added_log(node: Node) -> void:
+	var enemy := node as Enemy
+	if enemy == null:
+		return
+	enemy.hit_blocked.connect(func() -> void: print("ENEMY: %s — удар в щит" % enemy.name))
+	enemy.ready.connect(func() -> void:
+		var health := enemy.get_node("%Health") as HealthComponent
+		health.damaged.connect(func(amount: float) -> void:
+			print("ENEMY: %s урон %.0f hp=%.0f" % [enemy.name, amount, health.hp])), CONNECT_ONE_SHOT)
 
 
 func _schedule_press(item: String) -> void:
@@ -75,6 +204,27 @@ func _send_action(action: StringName, pressed: bool) -> void:
 		print("DevCli: press ", action)
 
 
+func _send_key(keycode: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = keycode
+	event.keycode = keycode
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	if pressed:
+		print("DevCli: key ", OS.get_keycode_string(keycode))
+
+
+func _send_lmb(pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.position = get_viewport().get_visible_rect().size * 0.5
+	event.global_position = event.position
+	Input.parse_input_event(event)
+	if pressed:
+		print("DevCli: lmb")
+
+
 func _warp(spec: String) -> void:
 	var v := spec.split(",")
 	for node in get_tree().get_nodes_in_group("players"):
@@ -83,21 +233,65 @@ func _warp(spec: String) -> void:
 			player.global_position = Vector3(float(v[0]), float(v[1]), float(v[2]))
 			if v.size() > 3:
 				player.rotation.y = deg_to_rad(float(v[3]))
+			if v.size() > 4:
+				(player.get_node("%Head") as Node3D).rotation.x = deg_to_rad(float(v[4]))
 			print("DevCli: warp ", player.global_position)
 			return
 	print("DevCli: warp — своего игрока нет")
+
+
+func _give(item_id: StringName) -> void:
+	var inventory := InventoryComponent.of_peer(get_tree(), multiplayer.get_unique_id())
+	var item := ItemData.find(item_id)
+	print("DevCli: give %s → %s" % [item_id, inventory.try_take(item) if inventory and item else false])
+
+
+func _click(button_name: String) -> void:
+	var button := get_tree().root.find_child(button_name, true, false) as BaseButton
+	if button == null or not button.is_visible_in_tree():
+		print("DevCli: click — нет видимой кнопки ", button_name)
+		return
+	# Настоящий клик мышью в центр кнопки: координаты канваса → пиксели окна.
+	var point := get_tree().root.get_final_transform() * button.get_global_rect().get_center()
+	print("DevCli: click ", button_name, " @", point.round())
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		event.position = point
+		event.global_position = point
+		Input.parse_input_event(event)
 
 
 func _dump() -> void:
 	var lines := []
 	for node in get_tree().get_nodes_in_group("players"):
 		var player := node as Node3D
-		lines.append("%s%s «%s» @%s" % [player.name, "*" if player.is_multiplayer_authority() else "", player.get("player_name"), player.global_position.snapped(Vector3.ONE * 0.1)])
+		var inventory := (player as Player).get_inventory()
+		var loadout := (player as Player).get_loadout()
+		var levels := []
+		for slot in loadout.gear.size():
+			var data := loadout.get_gear(slot)
+			levels.append(data.level if data else 0)
+		var target := (player as Player).get_interact_target() if player.is_multiplayer_authority() else null
+		lines.append("%s%s «%s» @%s hp=%.0f/%.0f ур=%s масло=%.0f рюкзак=%s руки=%s%s" % [player.name, "*" if player.is_multiplayer_authority() else "", player.get("player_name"),
+			player.global_position.snapped(Vector3.ONE * 0.1), (player as Player).get_health().hp, (player as Player).get_health().max_hp,
+			levels, loadout.oil, inventory.slots, inventory.held,
+			" смотрит=«%s»" % target.prompt if target else ""])
 	var enemies := []
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Node3D
 		enemies.append("%s hp=%.0f st=%s @%s" % [enemy.name, enemy.get_node("%Health").hp, enemy.get("anim_state"), enemy.global_position.snapped(Vector3.ONE * 0.1)])
-	print("DevCli: dump id=%d players=%s enemies=[%s]" % [multiplayer.get_unique_id(), ", ".join(lines), "; ".join(enemies)])
+	var items := []
+	for node in get_tree().get_nodes_in_group("world_items"):
+		var item := node as WorldItem
+		items.append("%s@%s" % [item.data.id, item.global_position.snapped(Vector3.ONE * 0.01)])
+	var corpses := []
+	for node in get_tree().get_nodes_in_group("corpses"):
+		var corpse := node as Corpse
+		corpses.append("%s %s" % [corpse.get_title(), corpse.get_bag().entries])
+	print("DevCli: dump id=%d деньги=%d players=%s enemies=[%s] items=[%s] corpses=[%s]" % [multiplayer.get_unique_id(), GameState.money,
+		", ".join(lines), "; ".join(enemies), "; ".join(items), "; ".join(corpses)])
 
 
 func _trace(t: float) -> void:
@@ -121,3 +315,34 @@ func _shot(index: int) -> void:
 
 func _after(seconds: float, callable: Callable) -> void:
 	get_tree().create_timer(seconds).timeout.connect(callable)
+
+
+func _on_node_added_flag(node: Node) -> void:
+	if node is Flagpole:
+		var flag := node as Flagpole
+		flag.data = flag.data.duplicate()
+		flag.data.raise_time = float(_args["flag-time"])
+
+
+## Бессмертие своего игрока: урон тут же возвращается.
+func _on_player_spawned_god(peer_id: int) -> void:
+	if peer_id != multiplayer.get_unique_id():
+		return
+	var player := get_tree().get_nodes_in_group("players").filter(
+		func(p: Node) -> bool: return p.name == str(peer_id)).front() as Player
+	if player:
+		var health := player.get_health()
+		health.damaged.connect(func(_amount: float) -> void: health.hp = health.max_hp)
+		print("DevCli: god")
+
+
+func _print_fps() -> void:
+	var player := get_tree().get_nodes_in_group("players").filter(
+		func(p: Node) -> bool: return p.is_multiplayer_authority())
+	var where: Vector3 = (player[0] as Node3D).global_position if not player.is_empty() else Vector3.ZERO
+	print("DevCli: fps=%d кадр=%.1f мс объектов=%d примитивов=%d вызовов=%d врагов=%d @%s" % [
+		Engine.get_frames_per_second(), Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+		Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
+		Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		get_tree().get_nodes_in_group("enemies").size(), where.snapped(Vector3.ONE * 0.1)])

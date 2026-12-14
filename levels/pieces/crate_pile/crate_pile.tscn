@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/box_stacked.gltf" id="1_qnl3k"]
+[ext_resource type="Shape3D" path="res://levels/pieces/crate_pile/crate_pile_shape1.tres" id="2_gj2q4"]
+
+[node name="CratePile" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_qnl3k")]
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = ExtResource("2_gj2q4")

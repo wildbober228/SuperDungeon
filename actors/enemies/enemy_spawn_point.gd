@@ -23,6 +23,9 @@ func spawn_into(container: Node) -> void:
 		var offset := Vector3(cos(angle), 0.0, sin(angle)) * (radius * sqrt(randf()) if count > 1 else 0.0)
 		enemy.position = global_position + offset
 		enemy.rotation.y = global_rotation.y + randf_range(-0.6, 0.6)
+		var part := CastlePart.part_of(self)
+		if part:
+			enemy.set_meta("part_id", part.part_id)
 		enemy.tree_exited.connect(_on_enemy_gone.bind(container), CONNECT_ONE_SHOT)
 		_alive += 1
 		container.add_child(enemy, true)

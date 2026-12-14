@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://items/data/loot_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://items/data/coins.tres" id="3_coins"]
+[ext_resource type="Resource" path="res://items/data/keyring.tres" id="3_keyring"]
+[ext_resource type="Resource" path="res://items/data/goblet.tres" id="3_goblet"]
+[ext_resource type="Resource" path="res://items/data/ring.tres" id="3_ring"]
+[ext_resource type="Resource" path="res://items/data/necklace.tres" id="3_necklace"]
+[ext_resource type="Resource" path="res://items/data/gem.tres" id="3_gem"]
+[ext_resource type="Resource" path="res://items/data/oil_flask.tres" id="3_oil_flask"]
+
+[resource]
+script = ExtResource("1_table")
+items = Array[ExtResource("2_item")]([ExtResource("3_coins"), ExtResource("3_keyring"), ExtResource("3_goblet"), ExtResource("3_ring"), ExtResource("3_necklace"), ExtResource("3_gem"), ExtResource("3_oil_flask")])
+weights = PackedFloat32Array(4, 3, 3, 2, 1.5, 1, 2)

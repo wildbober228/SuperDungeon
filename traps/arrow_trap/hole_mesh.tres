@@ -1,0 +1,7 @@
+[gd_resource type="BoxMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://traps/hole_mat.tres" id="1_jeucx"]
+
+[resource]
+material = ExtResource("1_jeucx")
+size = Vector3(0.04, 0.14, 0.14)

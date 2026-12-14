@@ -1,7 +1,18 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_xmswo"]
 [ext_resource type="Material" path="res://shaders/damage_vignette/damage_vignette_material.tres" id="2_4d6w6"]
+[ext_resource type="PackedScene" path="res://ui/backpack/backpack_panel.tscn" id="3_imuuq"]
+[ext_resource type="Script" path="res://ui/backpack/backpack_panel.gd" id="4_kwc50"]
+[ext_resource type="PackedScene" path="res://ui/backpack/item_slot.tscn" id="5_o2lis"]
+[ext_resource type="PackedScene" path="res://ui/merchant/trade_window.tscn" id="6_aixkq"]
+[ext_resource type="Script" path="res://ui/merchant/merchant_window.gd" id="7_cxhb7"]
+[ext_resource type="PackedScene" path="res://ui/merchant/sell_row.tscn" id="8_5uuaq"]
+[ext_resource type="PackedScene" path="res://ui/common/entry_row.tscn" id="9_p3vm3"]
+[ext_resource type="PackedScene" path="res://ui/loot_window/loot_window.tscn" id="10_5uuaq"]
+[ext_resource type="Script" path="res://ui/loot_window/loot_window.gd" id="11_p3vm3"]
+[ext_resource type="PackedScene" path="res://ui/map/map_window.tscn" id="12_gv4gi"]
+[ext_resource type="Script" path="res://ui/map/map_window.gd" id="13_5mn0o"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_xmswo")
@@ -151,3 +162,163 @@ offset_bottom = -80.0
 theme_type_variation = &"HeaderLabel"
 text = "Ты пал"
 horizontal_alignment = 1
+
+[node name="Backpack" type="PanelContainer" parent="Root" instance=ExtResource("3_imuuq")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -42.0
+offset_top = -24.0
+offset_right = 42.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_kwc50")
+slot_scene = ExtResource("5_o2lis")
+
+[node name="Notice" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 100.0
+offset_right = 400.0
+offset_bottom = 140.0
+theme_type_variation = &"PromptLabel"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="MerchantWindow" type="PanelContainer" parent="Root" instance=ExtResource("6_aixkq")]
+custom_minimum_size = Vector2(1320, 0)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -660.0
+offset_top = -280.0
+offset_right = 660.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_cxhb7")
+sell_row_scene = ExtResource("8_5uuaq")
+buy_row_scene = ExtResource("9_p3vm3")
+
+[node name="LootWindow" type="PanelContainer" parent="Root" instance=ExtResource("10_5uuaq")]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -200.0
+offset_right = 360.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_p3vm3")
+row_scene = ExtResource("9_p3vm3")
+
+[node name="OilBar" type="ProgressBar" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -30.0
+offset_right = 300.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_type_variation = &"OilBar"
+value = 100.0
+show_percentage = false
+
+[node name="OilHint" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 314.0
+offset_top = -42.0
+offset_right = 720.0
+offset_bottom = -10.0
+theme_type_variation = &"PromptLabel"
+theme_override_font_sizes/font_size = 22
+
+[node name="RespawnLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -70.0
+offset_right = 400.0
+offset_bottom = -30.0
+theme_type_variation = &"PromptLabel"
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="FlagLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 36.0
+offset_right = 400.0
+offset_bottom = 72.0
+theme_type_variation = &"PromptLabel"
+horizontal_alignment = 1
+
+[node name="FlagBar" type="ProgressBar" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 76.0
+offset_right = 220.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_type_variation = &"ClinchBar"
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="Announce" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 120.0
+offset_right = 600.0
+offset_bottom = 230.0
+theme_type_variation = &"HeaderLabel"
+horizontal_alignment = 1
+
+[node name="MapWindow" type="Control" parent="Root" instance=ExtResource("12_gv4gi")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_5mn0o")

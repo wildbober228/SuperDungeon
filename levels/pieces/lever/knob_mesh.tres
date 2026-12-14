@@ -1,0 +1,8 @@
+[gd_resource type="SphereMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://traps/iron_mat.tres" id="1_jph4i"]
+
+[resource]
+material = ExtResource("1_jph4i")
+radius = 0.06
+height = 0.12

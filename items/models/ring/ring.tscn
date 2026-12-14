@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/loot/ring.glb" id="1_2fq11"]
+
+[node name="Ring" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_2fq11")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)

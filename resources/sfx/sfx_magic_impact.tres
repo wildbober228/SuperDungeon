@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/spell_fire_07.ogg" id="1_ka387"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/spell_fire_06.ogg" id="2_ih88n"]
+
+[resource]
+random_pitch = 1.08
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("1_ka387")
+stream_1/stream = ExtResource("2_ih88n")

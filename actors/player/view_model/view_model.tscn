@@ -29,3 +29,7 @@ layers = 4
 material_override = ExtResource("4_ej30m")
 cast_shadow = 0
 mesh = ExtResource("4_ug5s6")
+
+[node name="HeldItem" type="Node3D" parent="."]
+unique_name_in_owner = true
+visible = false

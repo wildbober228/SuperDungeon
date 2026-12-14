@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/bed_frame.gltf" id="1_vslgw"]
+[ext_resource type="Shape3D" path="res://levels/pieces/bed_simple/bed_simple_shape1.tres" id="2_vcovi"]
+
+[node name="BedSimple" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_vslgw")]
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = ExtResource("2_vcovi")

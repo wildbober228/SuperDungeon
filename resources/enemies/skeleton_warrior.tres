@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_ahg4q"]
+
+[resource]
+script = ExtResource("1_ahg4q")
+display_name = "Скелет-воин"
+max_hp = 60.0
+damage = 20.0
+move_speed = 3.5
+turn_speed = 5.0
+clinch_strength = 1.3
+aggro_range = 14.0
+lose_range = 22.0
+block_chance = 0.4
+windup = 0.6
+recovery = 0.8

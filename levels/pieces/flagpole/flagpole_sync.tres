@@ -1,0 +1,15 @@
+[gd_resource type="SceneReplicationConfig" format=3]
+
+[resource]
+properties/0/path = NodePath(".:progress")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:state")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:turning")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:wave_in")
+properties/3/spawn = true
+properties/3/replication_mode = 2

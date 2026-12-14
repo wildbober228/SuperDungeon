@@ -1,0 +1,4 @@
+[gd_resource type="BoxOccluder3D" format=3]
+
+[resource]
+size = Vector3(0.3, 3, 12)

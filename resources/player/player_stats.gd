@@ -20,6 +20,8 @@ extends Resource
 ## Множители скорости шага вбок и назад (бег — только вперёд).
 @export var strafe_multiplier: float = 0.8
 @export var back_multiplier: float = 0.6
+## Множитель скорости, пока в руках крупный лут.
+@export var carry_multiplier: float = 0.6
 
 @export_group("Инерция")
 ## Разгон до шага, м/с².

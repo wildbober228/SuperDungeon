@@ -45,6 +45,12 @@ static func attack(attacker: Node, player: Player, data: EnemyData) -> void:
 		attacker.get_path(), data.damage, data.clinch_strength, data.attack_kind)
 
 
+## Снаряд попал в игрока: результат (блок, отбив, урон) решает владелец игрока.
+## Атакующим считается стрелок — по нему владелец проверяет, спереди ли удар.
+static func projectile_hit(shooter_path: NodePath, player: Player, damage: float, kind: int) -> void:
+	player.get_combat().incoming_attack.rpc_id(player.get_multiplayer_authority(), shooter_path, damage, 0.0, kind)
+
+
 static func release_clinch(attacker: Node, player: Player) -> void:
 	if is_instance_valid(player):
 		player.get_combat().release_clinch.rpc_id(player.get_multiplayer_authority(), attacker.get_path())

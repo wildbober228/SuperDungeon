@@ -1,0 +1,36 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://actors/player/corpse/corpse.gd" id="1_3y0c4"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="2_t0pr4"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/characters/Knight.glb" id="3_ylqgp"]
+[ext_resource type="PackedScene" path="res://components/interactable/interactable.tscn" id="4_kfg5s"]
+[ext_resource type="Script" path="res://components/interactable/interactable.gd" id="5_j1xfv"]
+[ext_resource type="Shape3D" path="res://actors/player/corpse/corpse_interact_shape.tres" id="6_j1xfv"]
+[ext_resource type="PackedScene" path="res://components/loot_bag/loot_bag.tscn" id="7_nonrd"]
+[ext_resource type="Script" path="res://components/loot_bag/loot_bag.gd" id="8_2qtjn"]
+
+[node name="Corpse" type="Node3D"]
+script = ExtResource("1_3y0c4")
+general_library = ExtResource("2_t0pr4")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("3_ylqgp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+root_node = NodePath("../Model")
+
+[node name="Interactable" type="Area3D" parent="." instance=ExtResource("4_kfg5s")]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_j1xfv")
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = ExtResource("6_j1xfv")
+
+[node name="LootBag" type="Node" parent="." instance=ExtResource("7_nonrd")]
+unique_name_in_owner = true
+script = ExtResource("8_2qtjn")

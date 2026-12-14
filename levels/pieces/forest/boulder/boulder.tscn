@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_forest/Rock_1_E_Color1.gltf" id="1_3oubp"]
+[ext_resource type="Shape3D" path="res://levels/pieces/forest/boulder/boulder_shape.tres" id="2_63ki8"]
+
+[node name="Boulder" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_3oubp")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = ExtResource("2_63ki8")

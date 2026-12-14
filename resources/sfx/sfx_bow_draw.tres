@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=4 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/creak1.ogg" id="1_kret8"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/creak2.ogg" id="2_nbb17"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/creak3.ogg" id="3_2d0sp"]
+
+[resource]
+random_pitch = 1.1
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("1_kret8")
+stream_1/stream = ExtResource("2_nbb17")
+stream_2/stream = ExtResource("3_2d0sp")

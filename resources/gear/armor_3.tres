@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://resources/gear/icons/armor.png" id="1_5t3d3"]
+[ext_resource type="Script" path="res://resources/gear/armor_data.gd" id="1_7y7x5"]
+
+[resource]
+script = ExtResource("1_7y7x5")
+max_hp = 170.0
+slot = 1
+display_name = "Тяжёлые латы"
+icon = ExtResource("1_5t3d3")
+level = 3
+price = 700
+summary = "здоровье 170"

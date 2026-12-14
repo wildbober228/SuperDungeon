@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LoadoutData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/gear/loadout_data.gd" id="1_fbcsj"]
+[ext_resource type="Resource" path="res://resources/gear/amulet_1.tres" id="1_h3n74"]
+[ext_resource type="Resource" path="res://resources/gear/armor_1.tres" id="1_nglin"]
+[ext_resource type="Resource" path="res://resources/weapons/sword_basic.tres" id="2_nx6rv"]
+[ext_resource type="Resource" path="res://resources/gear/backpack_1.tres" id="3_dsp38"]
+[ext_resource type="Resource" path="res://resources/gear/lantern_1.tres" id="3_pt72q"]
+
+[resource]
+script = ExtResource("1_fbcsj")
+weapon = ExtResource("2_nx6rv")
+armor = ExtResource("1_nglin")
+amulet = ExtResource("1_h3n74")
+lantern = ExtResource("3_pt72q")
+backpack = ExtResource("3_dsp38")

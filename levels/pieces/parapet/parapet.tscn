@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/barrier.gltf" id="1_xkp1s"]
+[ext_resource type="Shape3D" path="res://levels/pieces/parapet/parapet_shape.tres" id="2_sgafm"]
+
+[node name="Parapet" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_xkp1s")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = ExtResource("2_sgafm")

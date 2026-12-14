@@ -31,6 +31,19 @@ func setup(new_max_hp: float) -> void:
 	changed.emit(hp, max_hp)
 
 
+## Новый запас (броня другого уровня). Владелец сдвигает и текущее здоровье на разницу.
+func set_max_hp(value: float) -> void:
+	if is_equal_approx(value, max_hp):
+		return
+	var delta := value - max_hp
+	max_hp = value
+	if is_multiplayer_authority() and hp > 0.0:
+		hp = clampf(hp + delta, 1.0, max_hp)
+	else:
+		hp = minf(hp, max_hp)
+	changed.emit(hp, max_hp)
+
+
 func is_dead() -> bool:
 	return hp <= 0.0
 

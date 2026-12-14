@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_forest/Grass_2_A_Color1.gltf" id="1_6l7f8"]
+
+[node name="GrassB" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_6l7f8")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)

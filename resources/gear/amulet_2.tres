@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AmuletData" load_steps=4 format=3]
+
+[ext_resource type="Resource" path="res://resources/gear/amulet_3.tres" id="1_7qngw"]
+[ext_resource type="Script" path="res://resources/gear/amulet_data.gd" id="1_chxm7"]
+[ext_resource type="Texture2D" path="res://resources/gear/icons/amulet.png" id="1_ypiuk"]
+
+[resource]
+script = ExtResource("1_chxm7")
+max_stamina = 125.0
+stamina_regen = 24.0
+slot = 2
+display_name = "Серебряный оберег"
+icon = ExtResource("1_ypiuk")
+level = 2
+price = 200
+next = ExtResource("1_7qngw")
+summary = "выносливость 125, +24/с"

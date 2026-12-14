@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_ikncb")
+respawn_delay = 10.0

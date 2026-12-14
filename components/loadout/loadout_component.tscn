@@ -1,0 +1,14 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://components/loadout/loadout_component.gd" id="1_rr8qe"]
+[ext_resource type="Resource" path="res://resources/player/starter_loadout.tres" id="2_r8r2d"]
+[ext_resource type="Resource" path="res://items/data/oil_flask.tres" id="3_up4qs"]
+[ext_resource type="SceneReplicationConfig" path="res://components/loadout/loadout_sync.tres" id="4_adxen"]
+
+[node name="LoadoutComponent" type="Node"]
+script = ExtResource("1_rr8qe")
+starter = ExtResource("2_r8r2d")
+oil_flask = ExtResource("3_up4qs")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("4_adxen")

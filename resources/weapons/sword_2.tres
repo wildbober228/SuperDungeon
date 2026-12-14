@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://resources/gear/icons/weapon.png" id="1_7tuq4"]
+[ext_resource type="Script" path="res://resources/weapons/weapon_data.gd" id="1_n7taf"]
+[ext_resource type="Resource" path="res://resources/weapons/sword_3.tres" id="1_nogch"]
+
+[resource]
+script = ExtResource("1_n7taf")
+damage = 45.0
+attack_duration = 0.75
+hit_start = 0.245
+hit_end = 0.395
+display_name = "Закалённый меч"
+icon = ExtResource("1_7tuq4")
+level = 2
+price = 250
+next = ExtResource("1_nogch")
+summary = "урон 45, удар 0.75 с"

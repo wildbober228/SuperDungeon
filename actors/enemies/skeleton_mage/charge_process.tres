@@ -1,0 +1,10 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+[resource]
+emission_shape = 1
+emission_sphere_radius = 0.35
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -6.0
+radial_accel_max = -4.0
+scale_min = 0.6
+scale_max = 1.1

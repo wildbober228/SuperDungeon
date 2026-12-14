@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_nvxhs"]
 [ext_resource type="Resource" path="res://resources/player/player_stats.tres" id="2_icg72"]
@@ -20,6 +20,7 @@
 [ext_resource type="Shape3D" path="res://actors/player/sword_hitbox_shape.tres" id="12_ctwkf"]
 [ext_resource type="Script" path="res://components/health/health_component.gd" id="13_k67x5"]
 [ext_resource type="PackedScene" path="res://components/stamina/stamina_component.tscn" id="16_0wchr"]
+[ext_resource type="Script" path="res://actors/player/lantern/lantern.gd" id="17_igrto"]
 [ext_resource type="Script" path="res://components/stamina/stamina_component.gd" id="17_qrxv1"]
 [ext_resource type="Script" path="res://actors/player/player_combat.gd" id="18_qrxv1"]
 [ext_resource type="Resource" path="res://resources/weapons/sword_basic.tres" id="19_dqf5y"]
@@ -32,6 +33,13 @@
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_footstep.tres" id="29_0nck3"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_player_hurt.tres" id="31_4ihbh"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_armor_jingle.tres" id="32_4jc6f"]
+[ext_resource type="PackedScene" path="res://components/inventory/inventory_component.tscn" id="33_ne5l8"]
+[ext_resource type="Script" path="res://components/inventory/inventory_component.gd" id="34_qls60"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_pickup.tres" id="35_qls60"]
+[ext_resource type="PackedScene" path="res://components/loadout/loadout_component.tscn" id="37_c1klp"]
+[ext_resource type="Script" path="res://components/loadout/loadout_component.gd" id="38_s7w8x"]
+[ext_resource type="Resource" path="res://resources/player/starter_loadout.tres" id="39_i0btr"]
+[ext_resource type="Resource" path="res://items/data/oil_flask.tres" id="40_rfvym"]
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
@@ -80,7 +88,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -1.15)
 shape = ExtResource("12_ctwkf")
 
 [node name="Lantern" type="Node3D" parent="." instance=ExtResource("10_lsln6")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.95, -0.15)
+script = ExtResource("17_igrto")
 
 [node name="NameLabel" type="Label3D" parent="."]
 unique_name_in_owner = true
@@ -170,3 +180,21 @@ stream = ExtResource("32_4jc6f")
 volume_db = -16.0
 unit_size = 3.0
 bus = &"SFX"
+
+[node name="Inventory" type="Node" parent="." instance=ExtResource("33_ne5l8")]
+unique_name_in_owner = true
+script = ExtResource("34_qls60")
+
+[node name="PickupSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+stream = ExtResource("35_qls60")
+volume_db = -6.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="Loadout" type="Node" parent="." instance=ExtResource("37_c1klp")]
+unique_name_in_owner = true
+script = ExtResource("38_s7w8x")
+starter = ExtResource("39_i0btr")
+oil_flask = ExtResource("40_rfvym")

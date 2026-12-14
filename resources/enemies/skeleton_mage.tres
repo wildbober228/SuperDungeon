@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_x75mb"]
+
+[resource]
+script = ExtResource("1_x75mb")
+display_name = "Скелет-маг"
+max_hp = 50.0
+damage = 25.0
+move_speed = 2.5
+clinch_strength = 0.0
+attack_kind = 2
+aggro_range = 16.0
+lose_range = 24.0
+keep_range = Vector2(8, 13)
+projectile_speed = 11.0
+shot_cooldown = 2.5
+windup = 1.5
+recovery = 0.8

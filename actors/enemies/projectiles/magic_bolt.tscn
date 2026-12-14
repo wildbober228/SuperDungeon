@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/projectiles/projectile.gd" id="1_yblyw"]
+[ext_resource type="PackedScene" path="res://actors/enemies/projectiles/magic_burst.tscn" id="2_qx2o6"]
+[ext_resource type="SphereMesh" path="res://actors/enemies/projectiles/magic_core_mesh.tres" id="3_fmi1k"]
+[ext_resource type="Material" path="res://actors/enemies/projectiles/magic_trail_process.tres" id="4_s5s18"]
+[ext_resource type="SphereMesh" path="res://actors/enemies/projectiles/magic_spark_mesh.tres" id="5_ld2kl"]
+
+[node name="MagicBolt" type="Node3D"]
+script = ExtResource("1_yblyw")
+max_lifetime = 5.0
+stick_time = 0.0
+deflects = false
+impact_effect = ExtResource("2_qx2o6")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("3_fmi1k")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 1, 0.35, 1)
+light_energy = 2.0
+omni_range = 4.0
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 30
+lifetime = 0.35
+process_material = ExtResource("4_s5s18")
+draw_pass_1 = ExtResource("5_ld2kl")

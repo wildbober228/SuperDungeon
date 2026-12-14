@@ -16,10 +16,13 @@ const OWN_BODY_LAYER: int = 1 << 1
 @export var attack_time: float = 0.8
 
 var _current: StringName
+var _first_person: bool = false
 var _last_swing: int = 0
 var _attack_left: float = 0.0
 
 @onready var _anim: AnimationPlayer = %AnimationPlayer
+@onready var _sword: Node3D = %Sword
+@onready var _held: Node3D = %HeldItem
 
 
 func _ready() -> void:
@@ -32,10 +35,21 @@ func _ready() -> void:
 
 
 func set_first_person(enabled: bool) -> void:
+	_first_person = enabled
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if enabled \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mesh.layers = OWN_BODY_LAYER if enabled else 1
+
+
+## Крупный лут в руках: меч прячем, предмет держим перед грудью. null — снова меч.
+func set_held_item(item: ItemData) -> void:
+	for child in _held.get_children():
+		child.queue_free()
+	_sword.visible = item == null
+	if item:
+		_held.add_child(item.model_scene.instantiate())
+		set_first_person(_first_person)
 
 
 ## Каждый кадр: ходьба, поверх неё — состояние боя (PlayerCombat.State) и новые удары.

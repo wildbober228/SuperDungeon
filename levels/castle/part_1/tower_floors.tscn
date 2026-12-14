@@ -1,0 +1,173 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/pieces/pillar/pillar.tscn" id="1_ts13k"]
+[ext_resource type="PackedScene" path="res://levels/pieces/table_medium/table_medium.tscn" id="2_f6rsy"]
+[ext_resource type="PackedScene" path="res://levels/pieces/chair/chair.tscn" id="3_q7mwf"]
+[ext_resource type="PackedScene" path="res://levels/pieces/weapon_rack/weapon_rack.tscn" id="4_en4cl"]
+[ext_resource type="PackedScene" path="res://levels/pieces/barrel_stack/barrel_stack.tscn" id="5_5stcd"]
+[ext_resource type="PackedScene" path="res://levels/pieces/crates_stacked/crates_stacked.tscn" id="6_kcv5b"]
+[ext_resource type="PackedScene" path="res://levels/pieces/banner/banner.tscn" id="7_naqxw"]
+[ext_resource type="PackedScene" path="res://levels/pieces/candle_shelf/candle_shelf.tscn" id="8_7wgcy"]
+[ext_resource type="PackedScene" path="res://levels/pieces/crate_pile/crate_pile.tscn" id="9_34gyn"]
+[ext_resource type="PackedScene" path="res://levels/pieces/keg/keg.tscn" id="10_vubd6"]
+[ext_resource type="PackedScene" path="res://levels/pieces/trunk/trunk.tscn" id="11_43fst"]
+[ext_resource type="PackedScene" path="res://levels/pieces/barrel/barrel.tscn" id="12_10vry"]
+[ext_resource type="PackedScene" path="res://levels/pieces/bed/bed.tscn" id="13_alabc"]
+[ext_resource type="PackedScene" path="res://levels/pieces/bed_simple/bed_simple.tscn" id="14_6j15u"]
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_spawn_point.tscn" id="15_hi3a1"]
+[ext_resource type="Script" path="res://actors/enemies/enemy_spawn_point.gd" id="16_8rlku"]
+[ext_resource type="PackedScene" path="res://actors/enemies/zombie/zombie.tscn" id="17_tt700"]
+[ext_resource type="PackedScene" path="res://levels/pieces/bow_rack/bow_rack.tscn" id="18_8rlku"]
+[ext_resource type="PackedScene" path="res://levels/pieces/table_long/table_long.tscn" id="19_tt700"]
+[ext_resource type="PackedScene" path="res://levels/pieces/chest_gold/chest_gold.tscn" id="20_b1k22"]
+
+[node name="TowerFloors" type="Node3D"]
+
+[node name="Guardpost" type="Node3D" parent="."]
+
+[node name="Pillar1" type="StaticBody3D" parent="Guardpost" instance=ExtResource("1_ts13k")]
+collision_mask = 0
+
+[node name="Table1" type="StaticBody3D" parent="Guardpost" instance=ExtResource("2_f6rsy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -2.6)
+collision_mask = 0
+
+[node name="Chair1" type="Node3D" parent="Guardpost" instance=ExtResource("3_q7mwf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8, 0, -1.35)
+
+[node name="Chair2" type="Node3D" parent="Guardpost" instance=ExtResource("3_q7mwf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.55, 0, -2.6)
+
+[node name="Rack1" type="Node3D" parent="Guardpost" instance=ExtResource("4_en4cl")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.625, 2, 1.5)
+
+[node name="Rack2" type="Node3D" parent="Guardpost" instance=ExtResource("4_en4cl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2, -5.625)
+
+[node name="Barrels1" type="StaticBody3D" parent="Guardpost" instance=ExtResource("5_5stcd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0, 5)
+collision_mask = 0
+
+[node name="Crates1" type="StaticBody3D" parent="Guardpost" instance=ExtResource("6_kcv5b")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 4.6, 0, -4.7)
+collision_mask = 0
+
+[node name="Banner1" type="Node3D" parent="Guardpost" instance=ExtResource("7_naqxw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.6, -6)
+
+[node name="Candles1" type="Node3D" parent="Guardpost" instance=ExtResource("8_7wgcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1.5, -5.625)
+
+[node name="Storeroom" type="Node3D" parent="."]
+
+[node name="Pillar2" type="StaticBody3D" parent="Storeroom" instance=ExtResource("1_ts13k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_mask = 0
+
+[node name="CratePile1" type="StaticBody3D" parent="Storeroom" instance=ExtResource("9_34gyn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 3, 4.35)
+collision_mask = 0
+
+[node name="Barrels2" type="StaticBody3D" parent="Storeroom" instance=ExtResource("5_5stcd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 3, 5)
+collision_mask = 0
+
+[node name="Keg1" type="StaticBody3D" parent="Storeroom" instance=ExtResource("10_vubd6")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -1.8, 3, 1.9)
+collision_mask = 0
+
+[node name="Trunk1" type="StaticBody3D" parent="Storeroom" instance=ExtResource("11_43fst")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -1.8, 3, -1.4)
+collision_mask = 0
+
+[node name="Barrel1" type="StaticBody3D" parent="Storeroom" instance=ExtResource("12_10vry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3, 2.4)
+collision_mask = 0
+
+[node name="Barracks" type="Node3D" parent="."]
+
+[node name="Pillar3" type="StaticBody3D" parent="Barracks" instance=ExtResource("1_ts13k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+collision_mask = 0
+
+[node name="Bed1" type="StaticBody3D" parent="Barracks" instance=ExtResource("13_alabc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 6, -4.5)
+collision_mask = 0
+
+[node name="Bunk1" type="StaticBody3D" parent="Barracks" instance=ExtResource("14_6j15u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 6, -4.5)
+collision_mask = 0
+
+[node name="Bunk2" type="StaticBody3D" parent="Barracks" instance=ExtResource("14_6j15u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 6, -4.5)
+collision_mask = 0
+
+[node name="Bunk3" type="StaticBody3D" parent="Barracks" instance=ExtResource("14_6j15u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 6, -4.5)
+collision_mask = 0
+
+[node name="Trunk2" type="StaticBody3D" parent="Barracks" instance=ExtResource("11_43fst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 6, -2.8)
+collision_mask = 0
+
+[node name="Trunk3" type="StaticBody3D" parent="Barracks" instance=ExtResource("11_43fst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 6, -2.8)
+collision_mask = 0
+
+[node name="Rack3" type="Node3D" parent="Barracks" instance=ExtResource("4_en4cl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 8, 5.625)
+
+[node name="Candles2" type="Node3D" parent="Barracks" instance=ExtResource("8_7wgcy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 7.5, 5.625)
+
+[node name="BarracksZombie1" type="Marker3D" parent="Barracks" instance=ExtResource("15_hi3a1")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.5, 6.05, -1.6)
+script = ExtResource("16_8rlku")
+enemy_scene = ExtResource("17_tt700")
+
+[node name="Archery" type="Node3D" parent="."]
+
+[node name="Pillar4" type="StaticBody3D" parent="Archery" instance=ExtResource("1_ts13k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+collision_mask = 0
+
+[node name="BowRack1" type="Node3D" parent="Archery" instance=ExtResource("18_8rlku")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 10.6, 5.625)
+
+[node name="BowRack2" type="Node3D" parent="Archery" instance=ExtResource("18_8rlku")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.625, 10.6, -4.5)
+
+[node name="Barrels3" type="StaticBody3D" parent="Archery" instance=ExtResource("5_5stcd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 9, 5)
+collision_mask = 0
+
+[node name="Table2" type="StaticBody3D" parent="Archery" instance=ExtResource("2_f6rsy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 9, 2.4)
+collision_mask = 0
+
+[node name="Crates2" type="StaticBody3D" parent="Archery" instance=ExtResource("6_kcv5b")]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 4.6, 9, 4.6)
+collision_mask = 0
+
+[node name="Quarters" type="Node3D" parent="."]
+
+[node name="Pillar5" type="StaticBody3D" parent="Quarters" instance=ExtResource("1_ts13k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+collision_mask = 0
+
+[node name="Table3" type="StaticBody3D" parent="Quarters" instance=ExtResource("19_tt700")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, 12, -4.3)
+collision_mask = 0
+
+[node name="Chair3" type="Node3D" parent="Quarters" instance=ExtResource("3_q7mwf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 12, -2.95)
+
+[node name="Chest1" type="StaticBody3D" parent="Quarters" instance=ExtResource("20_b1k22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 12, -4.85)
+collision_mask = 0
+
+[node name="Banner2" type="Node3D" parent="Quarters" instance=ExtResource("7_naqxw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6, 12.6, -4.5)
+
+[node name="Candles3" type="Node3D" parent="Quarters" instance=ExtResource("8_7wgcy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 13.5, 5.625)

@@ -31,6 +31,8 @@ signal respawned
 @export var swing_count: int = 0
 
 var clinch_progress: float = 0.0
+## false — руки заняты крупным лутом: бить и блокировать нельзя.
+var armed: bool = true
 
 var _timer: float = 0.0
 var _stun_time: float = 0.0
@@ -85,7 +87,7 @@ func can_jump() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority() or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
-	if event.is_action_pressed("attack"):
+	if event.is_action_pressed("attack") and armed:
 		match state:
 			State.CLINCH:
 				_clinch_click()
@@ -101,7 +103,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_timer += delta
 	var controls := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-	var wants_block := controls and Input.is_action_pressed("block")
+	var wants_block := controls and armed and Input.is_action_pressed("block")
 	match state:
 		State.IDLE:
 			if wants_block:
@@ -207,7 +209,7 @@ func _resolve_attack(attacker_path: NodePath, damage: float, clinch_strength: fl
 		return AttackResult.IGNORED
 	var attacker := get_node_or_null(attacker_path) as Node3D
 	var in_front := attacker == null or _is_in_front(attacker.global_position)
-	if state != State.BLOCK or not in_front:
+	if state != State.BLOCK or not in_front or kind == CombatRules.AttackKind.TRAP:
 		_take_damage(damage)
 		return AttackResult.HIT
 	if kind == CombatRules.AttackKind.ARROW and _timer <= rules.parry_window:
@@ -281,13 +283,16 @@ func _clinch_click() -> void:
 
 
 func _end_clinch(won: bool) -> void:
-	report_clinch_end.rpc_id(1, _clinch_attacker, won)
 	clinch_progress = 0.0
 	clinch_ended.emit(won)
 	if won:
 		_set_state(State.BLOCK)
 	else:
 		_break_guard()
+	# Отчёт после смены состояния: у хоста он выполняется сразу, и release_clinch
+	# от отброшенного моба уже не застанет нас в клинче (иначе клинч кончался дважды).
+	report_clinch_end.rpc_id(1, _clinch_attacker, won)
+	if not won:
 		_take_damage(_clinch_damage)
 
 

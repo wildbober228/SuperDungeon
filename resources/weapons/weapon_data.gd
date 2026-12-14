@@ -1,8 +1,7 @@
 class_name WeaponData
-extends Resource
-## Оружие ближнего боя. Улучшенный меч — другой .tres с теми же полями.
+extends GearData
+## Оружие ближнего боя. Улучшенный меч — следующий уровень (GearData.next), другой .tres.
 
-@export var display_name: String = "Двуручный меч"
 @export var damage: float = 35.0
 ## Длительность удара целиком, с.
 @export var attack_duration: float = 0.8

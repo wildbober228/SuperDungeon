@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/bed_decorated.gltf" id="1_lwatu"]
+[ext_resource type="Shape3D" path="res://levels/pieces/bed/bed_shape1.tres" id="2_e53tw"]
+[ext_resource type="Shape3D" path="res://levels/pieces/bed/bed_shape2.tres" id="3_hjbum"]
+[ext_resource type="Shape3D" path="res://levels/pieces/bed/bed_shape3.tres" id="4_4bywx"]
+
+[node name="Bed" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_lwatu")]
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = ExtResource("2_e53tw")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.4, -0.7)
+shape = ExtResource("3_hjbum")
+
+[node name="Shape3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01, 0.35, 0.7)
+shape = ExtResource("4_4bywx")

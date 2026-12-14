@@ -1,13 +1,18 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://main/pixel_view.gd" id="1_53q0u"]
 [ext_resource type="Script" path="res://main/main.gd" id="1_grrlh"]
 [ext_resource type="Material" path="res://shaders/post_fx/post_fx_material.tres" id="1_pjrb6"]
-[ext_resource type="PackedScene" path="res://levels/arena/arena.tscn" id="3_fwcvl"]
+[ext_resource type="PackedScene" path="res://levels/world/world.tscn" id="3_s758e"]
 [ext_resource type="PackedScene" path="res://actors/player/player.tscn" id="5_67ri8"]
+[ext_resource type="Script" path="res://items/world/item_spawner.gd" id="6_na0o7"]
+[ext_resource type="PackedScene" path="res://items/world/world_item.tscn" id="7_73k8k"]
+[ext_resource type="Script" path="res://actors/player/corpse/corpse_spawner.gd" id="8_5xyti"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_grrlh"]
 [ext_resource type="Script" path="res://ui/hud/hud.gd" id="9_0i4oc"]
+[ext_resource type="PackedScene" path="res://actors/player/corpse/corpse.tscn" id="9_n3o0a"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="10_bsumw"]
+[ext_resource type="Script" path="res://actors/enemies/projectiles/projectile_spawner.gd" id="10_s758e"]
 [ext_resource type="Script" path="res://ui/pause_menu/pause_menu.gd" id="11_fwcvl"]
 [ext_resource type="Script" path="res://main/dev_cli.gd" id="12_fwcvl"]
 [ext_resource type="PackedScene" path="res://ui/main_menu/main_menu.tscn" id="12_na0o7"]
@@ -16,7 +21,7 @@
 [node name="Main" type="Node"]
 script = ExtResource("1_grrlh")
 player_scene = ExtResource("5_67ri8")
-start_level = ExtResource("3_fwcvl")
+start_level = ExtResource("3_s758e")
 
 [node name="WorldView" type="SubViewportContainer" parent="."]
 texture_filter = 1
@@ -24,6 +29,7 @@ material = ExtResource("1_pjrb6")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+focus_mode = 0
 script = ExtResource("1_53q0u")
 
 [node name="GameViewport" type="SubViewport" parent="WorldView"]
@@ -42,7 +48,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
-_spawnable_scenes = PackedStringArray("res://levels/test_room/test_room.tscn", "res://levels/arena/arena.tscn")
+_spawnable_scenes = PackedStringArray("res://levels/test_room/test_room.tscn", "res://levels/arena/arena.tscn", "res://levels/hub_test/hub_test.tscn", "res://levels/world/world.tscn")
 spawn_path = NodePath("../Level")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
@@ -54,8 +60,32 @@ spawn_path = NodePath("../Players")
 unique_name_in_owner = true
 
 [node name="EnemySpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
-_spawnable_scenes = PackedStringArray("res://actors/enemies/zombie/zombie.tscn")
+_spawnable_scenes = PackedStringArray("res://actors/enemies/zombie/zombie.tscn", "res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn", "res://actors/enemies/skeleton_archer/skeleton_archer.tscn", "res://actors/enemies/skeleton_mage/skeleton_mage.tscn")
 spawn_path = NodePath("../Enemies")
+
+[node name="Items" type="Node3D" parent="WorldView/GameViewport/World"]
+unique_name_in_owner = true
+
+[node name="ItemSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
+unique_name_in_owner = true
+spawn_path = NodePath("../Items")
+script = ExtResource("6_na0o7")
+item_scene = ExtResource("7_73k8k")
+
+[node name="Corpses" type="Node3D" parent="WorldView/GameViewport/World"]
+unique_name_in_owner = true
+
+[node name="CorpseSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
+spawn_path = NodePath("../Corpses")
+script = ExtResource("8_5xyti")
+corpse_scene = ExtResource("9_n3o0a")
+
+[node name="Projectiles" type="Node3D" parent="WorldView/GameViewport/World"]
+unique_name_in_owner = true
+
+[node name="ProjectileSpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
+spawn_path = NodePath("../Projectiles")
+script = ExtResource("10_s758e")
 
 [node name="Hud" type="CanvasLayer" parent="." instance=ExtResource("8_grrlh")]
 unique_name_in_owner = true

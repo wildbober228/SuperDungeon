@@ -24,6 +24,15 @@ func reset() -> void:
 	liberated_parts = PackedStringArray()
 
 
+## Хост: часть замка освобождена (флаг поднят). Синхронизатор раздаёт новый список.
+func liberate(part_id: StringName) -> void:
+	if not multiplayer.is_server() or liberated_parts.has(String(part_id)):
+		return
+	var parts := liberated_parts.duplicate()
+	parts.append(String(part_id))
+	liberated_parts = parts
+
+
 ## Хост: деньги в общий кошелёк.
 func add_money(amount: int) -> void:
 	if multiplayer.is_server():

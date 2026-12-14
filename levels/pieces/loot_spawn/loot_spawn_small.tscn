@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://levels/pieces/loot_spawn/loot_spawn_point.gd" id="1_g2ees"]
+[ext_resource type="Resource" path="res://items/loot_tables/loot_small.tres" id="2_s1d2e"]
+
+[node name="LootSpawnSmall" type="Marker3D"]
+gizmo_extents = 0.15
+script = ExtResource("1_g2ees")
+table = ExtResource("2_s1d2e")

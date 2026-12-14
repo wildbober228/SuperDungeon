@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_pd5gb"]
+[ext_resource type="Texture2D" path="res://items/icons/ring.png" id="1_pu00u"]
+[ext_resource type="PackedScene" path="res://items/models/ring/ring.tscn" id="2_auw5y"]
+[ext_resource type="Shape3D" path="res://items/models/ring/ring_shape.tres" id="4_gexkd"]
+
+[resource]
+script = ExtResource("1_pd5gb")
+id = &"ring"
+display_name = "Кольцо"
+icon = ExtResource("1_pu00u")
+price = 25
+model_scene = ExtResource("2_auw5y")
+shape = ExtResource("4_gexkd")
+shape_offset_y = 0.02
+mass = 0.1

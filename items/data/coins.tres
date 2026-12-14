@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://items/icons/coins.png" id="1_2r4bt"]
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_v8t6l"]
+[ext_resource type="PackedScene" path="res://items/models/coins/coins.tscn" id="2_1mffm"]
+[ext_resource type="Shape3D" path="res://items/models/coins/coins_shape.tres" id="4_v2fpi"]
+
+[resource]
+script = ExtResource("1_v8t6l")
+id = &"coins"
+display_name = "Монеты"
+icon = ExtResource("1_2r4bt")
+price = 12
+model_scene = ExtResource("2_1mffm")
+shape = ExtResource("4_v2fpi")
+shape_offset_y = 0.045
+mass = 0.4

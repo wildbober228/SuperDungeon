@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/loot_bag/loot_bag.gd" id="1_2hiww"]
+[ext_resource type="SceneReplicationConfig" path="res://components/loot_bag/loot_bag_sync.tres" id="2_jbusn"]
+
+[node name="LootBag" type="Node"]
+script = ExtResource("1_2hiww")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("2_jbusn")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Shape3D" path="res://levels/pieces/boundary/boundary_shape.tres" id="1_df6ds"]
+
+[node name="Boundary" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = ExtResource("1_df6ds")

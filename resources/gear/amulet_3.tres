@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AmuletData" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://resources/gear/icons/amulet.png" id="1_mfalk"]
+[ext_resource type="Script" path="res://resources/gear/amulet_data.gd" id="1_qsa3l"]
+
+[resource]
+script = ExtResource("1_qsa3l")
+max_stamina = 150.0
+stamina_regen = 28.0
+slot = 2
+display_name = "Золотой оберег"
+icon = ExtResource("1_mfalk")
+level = 3
+price = 500
+summary = "выносливость 150, +28/с"

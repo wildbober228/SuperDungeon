@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LanternData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/gear/lantern_data.gd" id="1_5yd2f"]
+[ext_resource type="Texture2D" path="res://resources/gear/icons/lantern.png" id="1_7kokg"]
+[ext_resource type="Resource" path="res://resources/gear/lantern_3.tres" id="1_thx4e"]
+
+[resource]
+script = ExtResource("1_5yd2f")
+capacity = 480.0
+light_range = 10.0
+light_energy = 3.3
+slot = 3
+display_name = "Медный фонарь"
+icon = ExtResource("1_7kokg")
+level = 2
+price = 150
+next = ExtResource("1_thx4e")
+summary = "масла на 8 мин"

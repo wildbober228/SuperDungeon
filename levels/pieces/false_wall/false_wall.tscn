@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://levels/pieces/false_wall/false_wall.gd" id="1_dfafo"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/wall_cracked.gltf" id="2_mkv2r"]
+[ext_resource type="Shape3D" path="res://levels/pieces/wall/wall_shape.tres" id="3_imler"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/stones_01.ogg" id="4_0g2bn"]
+[ext_resource type="SceneReplicationConfig" path="res://levels/pieces/false_wall/false_wall_sync.tres" id="5_m0wyn"]
+
+[node name="FalseWall" type="Node3D"]
+script = ExtResource("1_dfafo")
+
+[node name="Wall" type="AnimatableBody3D" parent="."]
+unique_name_in_owner = true
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Model" type="Node3D" parent="Wall" instance=ExtResource("2_mkv2r")]
+
+[node name="Shape" type="CollisionShape3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = ExtResource("3_imler")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("4_0g2bn")
+bus = &"SFX"
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("5_m0wyn")

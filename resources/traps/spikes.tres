@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TrapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/traps/trap_data.gd" id="1_k265d"]
+
+[resource]
+script = ExtResource("1_k265d")
+damage = 30.0
+warn_time = 0.45
+cooldown = 1.5

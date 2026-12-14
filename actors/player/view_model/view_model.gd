@@ -25,6 +25,13 @@ const VIEWMODEL_LAYER: int = 1 << 2
 ## Шейдер «поверх стен» (виден только владельцу, поэтому подмена материалов — здесь).
 @export var viewmodel_shader: Shader
 
+@export_group("Крупный лут в руках")
+## Где держим предмет: расстояние перед камерой и насколько верх предмета ниже взгляда, м.
+@export var held_distance: float = 0.72
+@export var held_top_drop: float = 0.24
+## Наклон предмета к камере, градусы.
+@export var held_tilt_degrees: float = 12.0
+
 @export_group("След клинка")
 ## Сколько живёт отрезок следа, с.
 @export var trail_lifetime: float = 0.14
@@ -47,10 +54,12 @@ var _hit_end: float = 0.42
 ## Отрезки следа: [время, база, острие] в осях вьюмодели.
 var _trail: Array = []
 var _blade: MeshInstance3D
+var _held_rest := Vector3.ZERO
 
 @onready var _pivot: Node3D = %Pivot
 @onready var _anim: AnimationPlayer = find_children("*", "AnimationPlayer", true, false)[0]
 @onready var _trail_mesh: ImmediateMesh = (%Trail as MeshInstance3D).mesh as ImmediateMesh
+@onready var _held: Node3D = %HeldItem
 
 
 func _ready() -> void:
@@ -90,6 +99,27 @@ func set_attack_timing(duration: float, hit_start: float, hit_end: float) -> voi
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event is InputEventMouseMotion:
 		_sway -= (event as InputEventMouseMotion).screen_relative * sway_amount
+
+
+## Крупный лут в руках: меч убираем, предмет держим внизу кадра. null — снова меч.
+func set_held_item(item: ItemData) -> void:
+	for child in _held.get_children():
+		child.queue_free()
+	_pivot.visible = item == null
+	_held.visible = item != null
+	if item == null:
+		return
+	var model := item.model_scene.instantiate() as Node3D
+	_held.add_child(model)
+	# Как меч: без теней, на слое viewmodel — его подсвечивает FillLight, луна не трогает.
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mesh.layers = VIEWMODEL_LAYER
+	# Модель стоит низом на нуле: опускаем её так, чтобы верх был чуть ниже взгляда.
+	var height := (item.shape as BoxShape3D).size.y if item.shape is BoxShape3D else 0.3
+	_held_rest = Vector3(0.0, -held_top_drop - height + item.hold_lift, -held_distance)
+	_held.position = _held_rest
+	_held.rotation = Vector3(deg_to_rad(held_tilt_degrees), 0.0, 0.0)
 
 
 # --- Бой: вызывает игрок по сигналам PlayerCombat ---
@@ -161,6 +191,8 @@ func update_motion(local_velocity: Vector3, on_floor: bool, step_phase: float, d
 	_pivot.position = _rest_position + Vector3(_sway.x, -_sway.y, 0.0) + bob + Vector3(inertia.x, inertia.y * 0.5, inertia.z)
 	var tilt := deg_to_rad(strafe_tilt_degrees) * clampf(-local_velocity.x, -3.0, 3.0)
 	_pivot.rotation = _rest_rotation + Vector3(0.0, 0.0, tilt)
+	if _held.visible:
+		_held.position = _held_rest + Vector3(_sway.x, -_sway.y, 0.0) * 0.6 + bob * 1.5 + Vector3(inertia.x, inertia.y * 0.5, inertia.z)
 
 
 # --- След клинка: полоса за клинком в окне удара (в осях вьюмодели, поэтому не мажется от поворота камеры) ---

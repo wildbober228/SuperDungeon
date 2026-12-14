@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## HUD: прицел, подсказка взаимодействия, полоски HP и выносливости, полоса клинча,
-## красная виньетка при уроне, надпись смерти, отладочная строка (F3).
+## красная виньетка при уроне, надпись смерти, отладочная строка (F3),
+## рюкзак (Tab) и короткие сообщения («+ Кольцо», «Рюкзак полон»), масло в фонаре,
+## отсчёт до возрождения, подъём флага рядом и объявление об освобождённой части.
 
 ## Как быстро светлый «след» на полоске HP догоняет здоровье, доля в секунду.
 @export var trail_speed: float = 1.5
@@ -9,10 +11,23 @@ extends CanvasLayer
 @export var flash_decay: float = 1.6
 ## Ниже этой доли HP виньетка пульсирует.
 @export var low_hp_fraction: float = 0.3
+## Сколько висит сообщение и за сколько гаснет, с.
+@export var notice_time: float = 1.8
+@export var notice_fade: float = 0.5
+## Ниже этой доли масла — подсказка долить.
+@export var low_oil_fraction: float = 0.15
+## Полоска подъёма флага видна ближе этого к флагштоку, м.
+@export var flag_hud_range: float = 25.0
+## Сколько висит объявление «часть освобождена», с.
+@export var announce_time: float = 6.0
 
 var _local_player: Player
 var _flash: float = 0.0
 var _hp_fraction: float = 1.0
+var _notice_left: float = 0.0
+var _respawn_left: float = -1.0
+var _oil_fraction: float = 1.0
+var _announce_left: float = 0.0
 
 @onready var _prompt: Label = %Prompt
 @onready var _debug: Label = %Debug
@@ -22,12 +37,26 @@ var _hp_fraction: float = 1.0
 @onready var _clinch_bar: ProgressBar = %ClinchBar
 @onready var _clinch_label: Label = %ClinchLabel
 @onready var _death_label: Label = %DeathLabel
+@onready var _backpack: BackpackPanel = %Backpack
+@onready var _notice: Label = %Notice
+@onready var _oil_bar: ProgressBar = %OilBar
+@onready var _oil_hint: Label = %OilHint
+@onready var _respawn_label: Label = %RespawnLabel
 @onready var _vignette: ShaderMaterial = (%Vignette as ColorRect).material as ShaderMaterial
+@onready var _flag_label: Label = %FlagLabel
+@onready var _flag_bar: ProgressBar = %FlagBar
+@onready var _announce: Label = %Announce
+
+
+func _ready() -> void:
+	Events.part_liberated.connect(_on_part_liberated)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_overlay"):
 		_debug.visible = not _debug.visible
+	elif event.is_action_pressed("inventory") and visible and _find_local_player():
+		_backpack.visible = not _backpack.visible
 
 
 func _process(delta: float) -> void:
@@ -39,6 +68,16 @@ func _process(delta: float) -> void:
 	_hp_trail.value = move_toward(_hp_trail.value, _hp_bar.value, _hp_bar.max_value * trail_speed * delta * 0.5) \
 		if _hp_trail.value > _hp_bar.value else _hp_bar.value
 	_flash = maxf(_flash - flash_decay * delta, 0.0)
+	_notice_left = maxf(_notice_left - delta, 0.0)
+	if _respawn_left >= 0.0:
+		_respawn_left = maxf(_respawn_left - delta, 0.0)
+		_respawn_label.text = "Возрождение на опушке через %d…" % ceili(_respawn_left)
+	_update_oil_hint(player)
+	_update_flag(player)
+	_announce_left = maxf(_announce_left - delta, 0.0)
+	_announce.visible = _announce_left > 0.0
+	_announce.modulate.a = clampf(_announce_left / 1.5, 0.0, 1.0)
+	_notice.modulate.a = clampf(_notice_left / notice_fade, 0.0, 1.0)
 	var pulse := 0.0
 	if _hp_fraction > 0.0 and _hp_fraction < low_hp_fraction:
 		pulse = (0.25 + 0.15 * sin(Time.get_ticks_msec() * 0.006)) * (1.0 - _hp_fraction / low_hp_fraction)
@@ -65,6 +104,16 @@ func _bind(player: Player) -> void:
 	stamina.changed.connect(_on_stamina_changed)
 	combat.clinch_progress_changed.connect(_on_clinch_progress)
 	combat.state_changed.connect(_on_combat_state)
+	var inventory := player.get_inventory()
+	_backpack.bind(inventory)
+	inventory.notice.connect(show_notice)
+	var loadout := player.get_loadout()
+	loadout.oil_changed.connect(_on_oil_changed)
+	loadout.notice.connect(show_notice)
+	_on_oil_changed(loadout.get_oil_fraction())
+	combat.died.connect(func() -> void: _respawn_left = combat.rules.respawn_delay)
+	combat.respawned.connect(func() -> void: _respawn_left = -1.0)
+	inventory.item_added.connect(func(item: ItemData) -> void: show_notice("+ %s" % item.display_name))
 	_on_hp_changed(health.hp, health.max_hp)
 	_hp_trail.value = health.hp
 	_on_stamina_changed(stamina.stamina, stamina.max_stamina)
@@ -96,3 +145,59 @@ func _on_combat_state(state: int) -> void:
 	_clinch_bar.visible = clinch
 	_clinch_label.visible = clinch
 	_death_label.visible = state == PlayerCombat.State.DEAD
+	_respawn_label.visible = state == PlayerCombat.State.DEAD
+
+
+func show_notice(text: String) -> void:
+	_notice.text = text
+	_notice_left = notice_time
+
+
+func _on_oil_changed(fraction: float) -> void:
+	_oil_fraction = fraction
+	_oil_bar.value = fraction * _oil_bar.max_value
+
+
+## Подсказка у полоски масла: кончается — долить флягой (F), кончилось — тьма.
+func _update_oil_hint(player: Player) -> void:
+	if player == null or _oil_fraction >= low_oil_fraction:
+		_oil_hint.text = ""
+		return
+	var loadout := player.get_loadout()
+	var has_flask := player.get_inventory().find_item(loadout.oil_flask) >= 0
+	if has_flask:
+		_oil_hint.text = "[F] долить масло"
+	else:
+		_oil_hint.text = "Масло кончилось" if _oil_fraction <= 0.0 else "Масло на исходе"
+
+
+## Полоска подъёма флага, пока рядом идёт захват.
+func _update_flag(player: Player) -> void:
+	var flag := _capture_near(player)
+	_flag_bar.visible = flag != null
+	_flag_label.visible = flag != null
+	if flag == null:
+		return
+	_flag_bar.value = flag.progress
+	var text := "Флаг: %d%%" % floori(flag.progress * 100.0)
+	if not flag.turning:
+		text += " — ворот никто не крутит"
+	if flag.wave_in >= 0:
+		text += "   ·   волна через %d с" % flag.wave_in
+	_flag_label.text = text
+
+
+func _capture_near(player: Player) -> Flagpole:
+	if player == null:
+		return null
+	for node in get_tree().get_nodes_in_group("flagpoles"):
+		var flag := node as Flagpole
+		if flag.state == Flagpole.State.CAPTURING \
+				and flag.global_position.distance_to(player.global_position) <= flag_hud_range:
+			return flag
+	return null
+
+
+func _on_part_liberated(_part_id: StringName, part_name: String) -> void:
+	_announce.text = "Флаг поднят!\n%s — часть освобождена" % part_name
+	_announce_left = announce_time

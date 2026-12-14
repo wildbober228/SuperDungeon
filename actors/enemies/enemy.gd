@@ -1,11 +1,16 @@
 class_name Enemy
 extends CharacterBody3D
-## Враг ближнего боя (зомби, потом скелет-воин). ИИ считает хост: ищет игрока, идёт по навмешу,
-## замахивается, бьёт, держит в клинче. Остальные пиры видят синхронизированные позицию,
+## Враг ближнего боя (зомби, скелет-воин); стрелки (лучник, маг) — RangedEnemy поверх него.
+## ИИ считает хост: ищет игрока, идёт по навмешу, замахивается, бьёт, держит в клинче,
+## воин иногда поднимает щит. Остальные пиры видят синхронизированные позицию,
 ## поворот и анимацию (enemy_sync.tres). Числа — в EnemyData, правила — в CombatRules.
 ## Перед модели — −Z (модель KayKit в префабе повёрнута на 180°).
 
-enum State { SPAWNING, IDLE, CHASE, WINDUP, RECOVER, CLINCH, STUNNED, DEAD }
+## Удар игрока пришёлся в щит (у всех пиров).
+signal hit_blocked
+
+## Новые состояния — только в конец: anim_state уходит по сети числом.
+enum State { SPAWNING, IDLE, CHASE, WINDUP, RECOVER, CLINCH, STUNNED, DEAD, BLOCK, RETREAT, HOLD }
 
 ## Скорость отброса при проигранном клинче гаснет до нуля за это время, с.
 const KNOCKBACK_TIME: float = 0.35
@@ -18,6 +23,10 @@ const KNOCKBACK_TIME: float = 0.35
 @export var general_library: AnimationLibrary
 @export var combat_library: AnimationLibrary
 @export var special_library: AnimationLibrary
+## Бег (Rig_Medium_MovementBasic) — для быстрых скелетов. Можно пусто.
+@export var movement_library: AnimationLibrary
+## Лук и магия (Rig_Medium_CombatRanged). Можно пусто.
+@export var ranged_library: AnimationLibrary
 @export var spawn_animation: StringName = &"special/Skeletons_Spawn_Ground"
 @export var idle_animation: StringName = &"special/Skeletons_Idle"
 @export var walk_animation: StringName = &"special/Skeletons_Walking"
@@ -26,11 +35,15 @@ const KNOCKBACK_TIME: float = 0.35
 @export var attack_animation: StringName = &"combat/Melee_2H_Attack_Chop"
 ## Момент удара в анимации атаки, с: под него подгоняется замах data.windup.
 @export var attack_impact_time: float = 0.8
+## Анимация сразу после удара (выстрел, бросок заклинания). Пусто — доигрывается атака.
+@export var release_animation: StringName = &""
 @export var grab_animation: StringName = &"combat/Melee_Unarmed_Attack_Punch_A"
 ## Кадр хватки (руки вытянуты), с.
 @export var grab_pose_time: float = 0.52
 @export var stun_animation: StringName = &"general/Hit_B"
 @export var death_animation: StringName = &"special/Skeletons_Death"
+@export var block_animation: StringName = &"combat/Melee_Blocking"
+@export var block_hit_animation: StringName = &"combat/Melee_Block_Hit"
 
 @export_group("Внешний вид")
 ## Материал на все меши модели (перекраска KayKit). Пусто — родной.
@@ -58,6 +71,13 @@ var _knockback_decel: float = 0.0
 var _anim_started: bool = false
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _flinch: float = 0.0
+## Время в текущей анимации-состоянии у каждого пира (для свечения мага и т. п.).
+var _anim_time: float = 0.0
+var _block_ready_in: float = 0.0
+var _seen_swing: int = -1
+## Сколько секунд назад цель начала текущий удар (как увидел хост) и решал ли моб уже, блокировать ли его.
+var _swing_age: float = 0.0
+var _swing_rolled: bool = true
 
 @onready var _model: Node3D = %Model
 @onready var _anim: AnimationPlayer = %AnimationPlayer
@@ -69,19 +89,30 @@ var _flinch: float = 0.0
 @onready var _hit_sound: AudioStreamPlayer3D = %HitSound
 @onready var _pain_sound: AudioStreamPlayer3D = %PainSound
 @onready var _death_sound: AudioStreamPlayer3D = %DeathSound
+## Звон щита — только у тех, кто блокирует.
+@onready var _block_sound: AudioStreamPlayer3D = get_node_or_null("%BlockSound")
 
 ## Пауза между стонами, с (случайная в этих пределах).
 @export var groan_interval := Vector2(4.0, 9.0)
 var _groan_timer: float = 0.0
+## Хост не думает за моба, если ни одного игрока ближе этого, м (экономия на большом мире).
+@export var sleep_range: float = 45.0
+var _asleep: bool = false
+var _sleep_check: float = 0.0
+## Моб из волны захвата флага: сразу идёт на ближайшего игрока не дальше этого (стены не мешают).
+## 0 — обычный поиск цели по виду и aggro_range.
+var hunt_range: float = 0.0
 
 
 func _ready() -> void:
 	add_to_group("enemies")
-	_anim.add_animation_library("general", general_library)
-	_anim.add_animation_library("combat", combat_library)
-	_anim.add_animation_library("special", special_library)
-	for anim_name in [idle_animation, walk_animation]:
-		_anim.get_animation(anim_name).loop_mode = Animation.LOOP_LINEAR
+	for pair in [["general", general_library], ["combat", combat_library], ["special", special_library],
+			["movement", movement_library], ["ranged", ranged_library]]:
+		if pair[1] != null:
+			_anim.add_animation_library(pair[0], pair[1])
+	for anim_name in [idle_animation, walk_animation, block_animation]:
+		if _anim.has_animation(anim_name):
+			_anim.get_animation(anim_name).loop_mode = Animation.LOOP_LINEAR
 	_anim.animation_finished.connect(_on_animation_finished)
 	_dress_model()
 	_health.setup(data.max_hp)
@@ -109,6 +140,7 @@ func is_dead() -> bool:
 	return _state == State.DEAD
 
 
+## Занимает ли этот моб место в очереди ударов по игроку (EnemyCombat.can_engage).
 func is_winding_up_at(player: Player) -> bool:
 	return _target == player and (_state == State.WINDUP or _state == State.CLINCH)
 
@@ -118,6 +150,10 @@ func is_winding_up_at(player: Player) -> bool:
 ## Хост: попадание мечом игрока.
 func receive_hit(damage: float, attacker: Node3D) -> void:
 	if _state == State.DEAD:
+		return
+	# Щит спереди гасит удар целиком; сбоку и сзади — проходит.
+	if _state == State.BLOCK and attacker != null and _angle_to(attacker.global_position) <= data.block_angle * 0.5:
+		_play_block_hit.rpc()
 		return
 	_health.apply_damage(damage)
 	if _health.is_dead():
@@ -168,7 +204,15 @@ func knock_back(from: Vector3, distance: float, stun: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not multiplayer.is_server():
 		return
+	_sleep_check -= delta
+	if _sleep_check <= 0.0:
+		_sleep_check = 0.5
+		_asleep = _state != State.DEAD and _state != State.SPAWNING and not _player_within(sleep_range)
+	if _asleep:
+		return
 	_timer += delta
+	_block_ready_in -= delta
+	_watch_swing(delta)
 	var move := Vector3.ZERO
 	match _state:
 		State.SPAWNING:
@@ -178,28 +222,31 @@ func _physics_process(delta: float) -> void:
 			_think_timer -= delta
 			if _think_timer <= 0.0:
 				_think_timer = 0.4
-				_target = EnemyCombat.find_target(self, data.aggro_range)
+				_target = EnemyCombat.find_target(self, hunt_range, false) if hunt_range > 0.0 \
+					else EnemyCombat.find_target(self, data.aggro_range)
 				if _target:
 					_set_state(State.CHASE)
-		State.CHASE:
+		State.CHASE, State.RETREAT, State.HOLD:
 			move = _chase(delta)
+			if _state == State.CHASE:
+				_consider_block()
 		State.WINDUP:
-			if _target_valid():
-				_turn_towards(_target.global_position, delta * 0.4)
-			if _timer >= data.windup:
-				# Фаза до удара: ответ игрока (клинч) может прийти сразу же, в этом вызове.
-				_set_state(State.RECOVER)
-				# Игрока в клинче с другим мобом не добиваем: замах уходит в пустоту.
-				if _target_valid() and _target.get_combat().state != PlayerCombat.State.CLINCH \
-						and EnemyCombat.can_hit(self, _target, data.hit_range, data.hit_angle, -global_basis.z):
-					EnemyCombat.attack(self, _target, data)
+			_update_windup(delta)
 		State.RECOVER:
 			if _timer >= data.recovery:
 				_set_state(State.CHASE if _target_valid() else State.IDLE)
+			else:
+				_consider_block()
 		State.CLINCH:
 			move = _hold_clinch(delta)
 		State.STUNNED:
 			if _timer >= _stun_time:
+				_set_state(State.CHASE if _target_valid() else State.IDLE)
+		State.BLOCK:
+			if _target_valid():
+				_turn_towards(_target.global_position, delta * 2.0)
+			if _timer >= data.block_time:
+				_block_ready_in = data.block_cooldown
 				_set_state(State.CHASE if _target_valid() else State.IDLE)
 		State.DEAD:
 			if _timer >= data.corpse_time:
@@ -215,10 +262,9 @@ func _physics_process(delta: float) -> void:
 	sync_yaw = rotation.y
 
 
+## Ход в погоне. Возвращает скорость по горизонтали.
 func _chase(delta: float) -> Vector3:
-	if not _target_valid() or global_position.distance_to(_target.global_position) > data.lose_range:
-		_target = null
-		_set_state(State.IDLE)
+	if not _keep_target():
 		return Vector3.ZERO
 	var dist := global_position.distance_to(_target.global_position)
 	if dist <= data.attack_range:
@@ -227,21 +273,72 @@ func _chase(delta: float) -> Vector3:
 		if _angle_to(_target.global_position) < 40.0 and EnemyCombat.can_engage(self, _target):
 			_set_state(State.WINDUP)
 		return Vector3.ZERO
+	return _navigate_to(_target.global_position, delta)
+
+
+## Цель жива и не убежала; иначе моб забывает её и стоит.
+func _keep_target() -> bool:
+	if _target_valid() and global_position.distance_to(_target.global_position) <= maxf(data.lose_range, hunt_range):
+		return true
+	_target = null
+	_set_state(State.IDLE)
+	return false
+
+
+## Шаг по навмешу к точке: моб разворачивается и идёт, куда смотрит, а не скользит боком.
+func _navigate_to(point: Vector3, delta: float) -> Vector3:
 	_think_timer -= delta
 	if _think_timer <= 0.0:
 		_think_timer = 0.3
-		_agent.target_position = _target.global_position
+		_agent.target_position = point
 	var next := _agent.get_next_path_position()
 	var dir := next - global_position
 	dir.y = 0.0
 	if dir.length_squared() < 0.0001 or _agent.is_navigation_finished():
-		dir = _target.global_position - global_position
+		dir = point - global_position
 		dir.y = 0.0
 	dir = dir.normalized()
 	_turn_towards(global_position + dir, delta)
-	# Идёт туда, куда смотрит: разворачивается, а не скользит боком.
 	var facing := -global_basis.z
 	return facing * data.move_speed * clampf(facing.dot(dir), 0.0, 1.0)
+
+
+## Замах: по его окончании удар (стрелки переопределяют — выстрел).
+func _update_windup(delta: float) -> void:
+	if _target_valid():
+		_turn_towards(_target.global_position, delta * 0.4)
+	if _timer >= data.windup:
+		# Фаза до удара: ответ игрока (клинч) может прийти сразу же, в этом вызове.
+		_set_state(State.RECOVER)
+		# Игрока в клинче с другим мобом не добиваем: замах уходит в пустоту.
+		if _target_valid() and _target.get_combat().state != PlayerCombat.State.CLINCH \
+				and EnemyCombat.can_hit(self, _target, data.hit_range, data.hit_angle, -global_basis.z):
+			EnemyCombat.attack(self, _target, data)
+
+
+## Следим за ударами цели: новый удар — новый номер swing_count.
+func _watch_swing(delta: float) -> void:
+	if data.block_chance <= 0.0 or not _target_valid():
+		return
+	var combat := _target.get_combat()
+	if combat.swing_count != _seen_swing:
+		_seen_swing = combat.swing_count
+		_swing_age = 0.0
+		_swing_rolled = combat.state != PlayerCombat.State.ATTACK
+	else:
+		_swing_age += delta
+
+
+## Воин видит, что цель рядом только что начала удар, и иногда поднимает щит (раз на удар).
+## Решает в погоне и в восстановлении после своего удара; поздно (удар уже идёт) — не решает.
+func _consider_block() -> void:
+	if _swing_rolled or _swing_age > 0.15 or _block_ready_in > 0.0 or not _target_valid():
+		return
+	_swing_rolled = true
+	if global_position.distance_to(_target.global_position) > data.block_react_range:
+		return
+	if randf() < data.block_chance:
+		_set_state(State.BLOCK)
 
 
 func _hold_clinch(delta: float) -> Vector3:
@@ -254,6 +351,13 @@ func _hold_clinch(delta: float) -> Vector3:
 	to.y = 0.0
 	# Держится вплотную к игроку.
 	return to.normalized() * clampf((to.length() - 1.15) * 4.0, -2.0, 2.0)
+
+
+func _player_within(distance: float) -> bool:
+	for node in get_tree().get_nodes_in_group("players"):
+		if (node as Node3D).global_position.distance_to(global_position) <= distance:
+			return true
+	return false
 
 
 func _stun(seconds: float) -> void:
@@ -294,6 +398,7 @@ func _angle_to(point: Vector3) -> float:
 # --- Все пиры: картинка ---
 
 func _process(delta: float) -> void:
+	_anim_time += delta
 	if not multiplayer.is_server():
 		var weight := 1.0 - exp(-interpolation_speed * delta)
 		global_position = global_position.lerp(sync_position, weight)
@@ -320,25 +425,44 @@ func _on_damaged(_amount: float) -> void:
 		_pain_sound.play()
 
 
+## Хост → все: удар пришёлся в щит.
+@rpc("authority", "call_local", "reliable")
+func _play_block_hit() -> void:
+	hit_blocked.emit()
+	if _block_sound:
+		_block_sound.play()
+	if _anim.has_animation(block_hit_animation):
+		_anim.play(block_hit_animation, 0.05)
+
+
 func _apply_animation() -> void:
 	_anim_started = true
+	_anim_time = 0.0
 	match anim_state:
 		State.SPAWNING:
 			_anim.play(spawn_animation)
-		State.IDLE:
+		State.IDLE, State.HOLD:
 			_anim.play(idle_animation, 0.3)
 		State.CHASE:
 			_anim.play(walk_animation, 0.3, data.move_speed / walk_animation_speed)
+		State.RETREAT:
+			var speed := data.move_speed * data.retreat_speed_multiplier / walk_animation_speed
+			_anim.play(walk_animation, 0.3, -speed, true)
 		State.WINDUP:
 			_anim.play(attack_animation, 0.15, attack_impact_time / data.windup)
 			_voice_sound.stop()
 			_attack_sound.play()
+		State.RECOVER:
+			if release_animation != &"":
+				_anim.play(release_animation, 0.05)
 		State.CLINCH:
 			_anim.play(grab_animation, 0.1)
 			_anim.seek(grab_pose_time, true)
 			_anim.pause()
 		State.STUNNED:
 			_anim.play(stun_animation, 0.1)
+		State.BLOCK:
+			_anim.play(block_animation, 0.1)
 		State.DEAD:
 			_anim.play(death_animation, 0.15)
 			_voice_sound.stop()
@@ -348,7 +472,9 @@ func _apply_animation() -> void:
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
-	if anim_name == attack_animation or anim_name == stun_animation:
+	if anim_name == block_hit_animation and anim_state == State.BLOCK:
+		_anim.play(block_animation, 0.1)
+	elif anim_name in [attack_animation, stun_animation, release_animation, block_hit_animation]:
 		if anim_state != State.CLINCH and anim_state != State.DEAD:
 			_anim.play(idle_animation, 0.3)
 

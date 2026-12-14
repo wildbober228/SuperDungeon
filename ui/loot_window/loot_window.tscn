@@ -1,0 +1,80 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/loot_window/loot_window.gd" id="1_uvkwl"]
+[ext_resource type="PackedScene" path="res://ui/common/entry_row.tscn" id="2_vy5ka"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_pickup.tres" id="3_sp47e"]
+
+[node name="LootWindow" type="PanelContainer"]
+custom_minimum_size = Vector2(720, 0)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -200.0
+offset_right = 360.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uvkwl")
+row_scene = ExtResource("2_vy5ka")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 38
+text = "Останки"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Снаряжение надевается сразу; надетое ложится сюда."
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Empty" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Пусто."
+horizontal_alignment = 1
+
+[node name="Line" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Spacer" type="Control" parent="Box/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TakeAll" type="Button" parent="Box/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Взять всё"
+
+[node name="Close" type="Button" parent="Box/Bottom"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Уйти"
+
+[node name="TakeSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_sp47e")
+bus = &"SFX"
+
+[connection signal="pressed" from="Box/Bottom/TakeAll" to="." method="_on_take_all_pressed"]
+[connection signal="pressed" from="Box/Bottom/Close" to="." method="_on_close_pressed"]

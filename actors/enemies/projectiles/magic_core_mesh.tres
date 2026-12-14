@@ -1,0 +1,10 @@
+[gd_resource type="SphereMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://actors/enemies/projectiles/magic_material.tres" id="1_vyw5u"]
+
+[resource]
+material = ExtResource("1_vyw5u")
+radius = 0.11
+height = 0.22
+radial_segments = 8
+rings = 4

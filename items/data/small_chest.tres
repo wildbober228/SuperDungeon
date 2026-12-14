@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_2j3we"]
+[ext_resource type="Texture2D" path="res://items/icons/small_chest.png" id="1_j6pub"]
+[ext_resource type="PackedScene" path="res://items/models/small_chest/small_chest.tscn" id="2_qbhot"]
+[ext_resource type="Shape3D" path="res://items/models/small_chest/small_chest_shape.tres" id="4_gksql"]
+
+[resource]
+script = ExtResource("1_2j3we")
+id = &"small_chest"
+display_name = "Сундучок"
+icon = ExtResource("1_j6pub")
+kind = 1
+price = 110
+model_scene = ExtResource("2_qbhot")
+shape = ExtResource("4_gksql")
+shape_offset_y = 0.205
+mass = 6.0

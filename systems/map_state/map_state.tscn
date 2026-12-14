@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://systems/map_state/map_state.gd" id="1_xv4xj"]
+[ext_resource type="SceneReplicationConfig" path="res://systems/map_state/map_state_sync.tres" id="2_abcqh"]
+
+[node name="MapState" type="Node"]
+script = ExtResource("1_xv4xj")
+revealed = PackedByteArray()
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("2_abcqh")

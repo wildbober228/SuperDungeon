@@ -1,0 +1,131 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/merchant/merchant_window.gd" id="1_xqv4l"]
+[ext_resource type="PackedScene" path="res://ui/merchant/sell_row.tscn" id="2_1u4dn"]
+[ext_resource type="PackedScene" path="res://ui/common/entry_row.tscn" id="3_x8r1c"]
+[ext_resource type="Texture2D" path="res://items/icons/coins.png" id="4_mwa51"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_coins.tres" id="5_6ijj6"]
+
+[node name="MerchantWindow" type="PanelContainer"]
+custom_minimum_size = Vector2(1320, 0)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -660.0
+offset_top = -280.0
+offset_right = 660.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqv4l")
+sell_row_scene = ExtResource("2_1u4dn")
+buy_row_scene = ExtResource("3_x8r1c")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Торговец"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Box"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "«Беру всё, что блестит. Продаю то, что спасёт шкуру». Деньги — из общего кошелька отряда."
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Sell" type="VBoxContainer" parent="Box/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SellTitle" type="Label" parent="Box/Columns/Sell"]
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Продать"
+
+[node name="SellRows" type="VBoxContainer" parent="Box/Columns/Sell"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Empty" type="Label" parent="Box/Columns/Sell"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Продавать нечего."
+
+[node name="SellAll" type="Button" parent="Box/Columns/Sell"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Продать всё"
+
+[node name="Divider" type="VSeparator" parent="Box/Columns"]
+layout_mode = 2
+
+[node name="Buy" type="VBoxContainer" parent="Box/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BuyTitle" type="Label" parent="Box/Columns/Buy"]
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "Купить"
+
+[node name="BuyRows" type="VBoxContainer" parent="Box/Columns/Buy"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Line" type="HSeparator" parent="Box"]
+layout_mode = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MoneyTitle" type="Label" parent="Box/Bottom"]
+layout_mode = 2
+text = "Кошелёк отряда"
+
+[node name="Coin" type="TextureRect" parent="Box/Bottom"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_mwa51")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Money" type="Label" parent="Box/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+text = "0"
+
+[node name="Spacer" type="Control" parent="Box/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="Box/Bottom"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Уйти"
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_6ijj6")
+bus = &"SFX"
+
+[connection signal="pressed" from="Box/Columns/Sell/SellAll" to="." method="_on_sell_all_pressed"]
+[connection signal="pressed" from="Box/Bottom/Close" to="." method="_on_close_pressed"]

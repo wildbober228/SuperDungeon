@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TrapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/traps/trap_data.gd" id="1_pyxkx"]
+
+[resource]
+script = ExtResource("1_pyxkx")
+period = 2.4
+amplitude = 42.0

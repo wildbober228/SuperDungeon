@@ -8,3 +8,6 @@
 
 # Исходники Mixamo: по условиям Adobe не распространяем отдельными файлами (репозиторий публичный)
 /assets/originals/mixamo/*.fbx
+
+# Кеш Python (скрипты tools/)
+__pycache__/

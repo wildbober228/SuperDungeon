@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/projectiles/projectile.gd" id="1_i0m71"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_skeletons/items/Skeleton_Arrow.gltf" id="2_tofh5"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_arrow_impact.tres" id="3_7l58f"]
+[ext_resource type="Material" path="res://actors/enemies/projectiles/magic_trail_process.tres" id="4_qq5bx"]
+[ext_resource type="SphereMesh" path="res://actors/enemies/projectiles/arrow_spark_mesh.tres" id="5_6xshq"]
+
+[node name="Arrow" type="Node3D"]
+script = ExtResource("1_i0m71")
+gravity_scale = 0.35
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_tofh5")]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0)
+
+[node name="ImpactSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_7l58f")
+volume_db = -4.0
+unit_size = 3.0
+bus = &"SFX"
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 24
+lifetime = 0.3
+process_material = ExtResource("4_qq5bx")
+draw_pass_1 = ExtResource("5_6xshq")

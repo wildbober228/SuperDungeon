@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_aou75"]
+[ext_resource type="Texture2D" path="res://items/icons/keyring.png" id="1_dpbgo"]
+[ext_resource type="PackedScene" path="res://items/models/keyring/keyring.tscn" id="2_tccda"]
+[ext_resource type="Shape3D" path="res://items/models/keyring/keyring_shape.tres" id="4_5btnh"]
+
+[resource]
+script = ExtResource("1_aou75")
+id = &"keyring"
+display_name = "Связка ключей"
+icon = ExtResource("1_dpbgo")
+price = 8
+model_scene = ExtResource("2_tccda")
+shape = ExtResource("4_5btnh")
+shape_offset_y = 0.025
+mass = 0.3

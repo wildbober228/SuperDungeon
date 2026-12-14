@@ -1,0 +1,129 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://traps/portcullis/portcullis.gd" id="1_buprb"]
+[ext_resource type="Resource" path="res://resources/traps/portcullis.tres" id="2_xpp3h"]
+[ext_resource type="Shape3D" path="res://traps/portcullis/gate_shape.tres" id="3_c6kn1"]
+[ext_resource type="BoxMesh" path="res://traps/portcullis/bar_mesh.tres" id="4_7my7p"]
+[ext_resource type="PrismMesh" path="res://traps/portcullis/tip_mesh.tres" id="5_vjnr8"]
+[ext_resource type="BoxMesh" path="res://traps/portcullis/rail_mesh.tres" id="6_u5qs7"]
+[ext_resource type="Shape3D" path="res://traps/portcullis/trigger_shape.tres" id="7_ibyrj"]
+[ext_resource type="Shape3D" path="res://traps/portcullis/crush_shape.tres" id="8_pxf0t"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/chain_03.ogg" id="9_sikgj"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/impactMetal_heavy_001.ogg" id="10_mgw8w"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/chain_01.ogg" id="11_131gu"]
+[ext_resource type="SceneReplicationConfig" path="res://traps/portcullis/portcullis_sync.tres" id="12_02bfk"]
+
+[node name="Portcullis" type="Node3D"]
+script = ExtResource("1_buprb")
+data = ExtResource("2_xpp3h")
+
+[node name="Gate" type="AnimatableBody3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = ExtResource("3_c6kn1")
+
+[node name="Bar1" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.4, 0)
+mesh = ExtResource("4_7my7p")
+
+[node name="Tip1" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.25, -0.1, 0)
+mesh = ExtResource("5_vjnr8")
+
+[node name="Bar2" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.4, 0)
+mesh = ExtResource("4_7my7p")
+
+[node name="Tip2" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.75, -0.1, 0)
+mesh = ExtResource("5_vjnr8")
+
+[node name="Bar3" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 1.4, 0)
+mesh = ExtResource("4_7my7p")
+
+[node name="Tip3" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.25, -0.1, 0)
+mesh = ExtResource("5_vjnr8")
+
+[node name="Bar4" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.4, 0)
+mesh = ExtResource("4_7my7p")
+
+[node name="Tip4" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0.25, -0.1, 0)
+mesh = ExtResource("5_vjnr8")
+
+[node name="Bar5" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.4, 0)
+mesh = ExtResource("4_7my7p")
+
+[node name="Tip5" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0.75, -0.1, 0)
+mesh = ExtResource("5_vjnr8")
+
+[node name="Bar6" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.4, 0)
+mesh = ExtResource("4_7my7p")
+
+[node name="Tip6" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 1.25, -0.1, 0)
+mesh = ExtResource("5_vjnr8")
+
+[node name="Rail1" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = ExtResource("6_u5qs7")
+
+[node name="Rail2" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = ExtResource("6_u5qs7")
+
+[node name="Rail3" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = ExtResource("6_u5qs7")
+
+[node name="Trigger" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Trigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+shape = ExtResource("7_ibyrj")
+
+[node name="Crush" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 128
+collision_mask = 6
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Crush"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = ExtResource("8_pxf0t")
+
+[node name="FallSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+stream = ExtResource("9_sikgj")
+bus = &"SFX"
+
+[node name="SlamSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+stream = ExtResource("10_mgw8w")
+bus = &"SFX"
+
+[node name="RiseSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+stream = ExtResource("11_131gu")
+bus = &"SFX"
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("12_02bfk")

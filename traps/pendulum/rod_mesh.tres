@@ -1,0 +1,10 @@
+[gd_resource type="CylinderMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://traps/iron_mat.tres" id="1_4rjew"]
+
+[resource]
+material = ExtResource("1_4rjew")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.55
+radial_segments = 6

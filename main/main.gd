@@ -3,15 +3,32 @@ extends Node
 ## раздаёт их клиентам. При выходе из сессии мир очищается и открывается меню.
 ## Игроков создаёт spawn_function из данных хоста (id, имя, место): свойства
 ## синхронизатора игрока при спавне не приходят, ведь его authority — клиент.
+## Вылазка (хост): когда все живые вернулись на опушку (HubArea) и кто-то снова прошёл
+## ворота (SortieGate), лут и враги в замке расставляются заново. Освобождённые части
+## (поднят флаг, GameState.liberated_parts) враги не заселяют, лута там почти нет.
+
+## FRESH — замок только что заселён; IN_CASTLE — вылазка идёт; ARMED — все на опушке.
+enum Sortie { FRESH, IN_CASTLE, ARMED }
 
 @export var player_scene: PackedScene
 @export var start_level: PackedScene
 ## Хост расставляет врагов по EnemySpawnPoint уровня (DevCli --no-enemies выключает).
 @export var spawn_enemies: bool = true
+## Только точки, чей враг содержит в пути одно из этих слов (DevCli --enemies). Пусто — все.
+var enemy_filter: PackedStringArray = []
+## Как часто хост проверяет, все ли на опушке, с.
+@export var sortie_check_interval: float = 0.5
+
+var _sortie: Sortie = Sortie.FRESH
+var _sortie_timer: float = 0.0
 
 @onready var _level_root: Node3D = %Level
 @onready var _players: Node3D = %Players
 @onready var _enemies: Node3D = %Enemies
+@onready var _items: Node3D = %Items
+@onready var _corpses: Node3D = %Corpses
+@onready var _projectiles: Node3D = %Projectiles
+@onready var _item_spawner: ItemSpawner = %ItemSpawner
 @onready var _player_spawner: MultiplayerSpawner = %PlayerSpawner
 @onready var _main_menu: CanvasLayer = %MainMenu
 @onready var _pause_menu: CanvasLayer = %PauseMenu
@@ -20,22 +37,30 @@ extends Node
 
 func _ready() -> void:
 	GameSettings.load_and_apply()
+	_enemies.add_to_group("enemies_root")
 	_player_spawner.spawn_function = _create_player
 	Net.hosted.connect(_on_hosted)
 	Net.joined.connect(_on_joined)
 	Net.player_registered.connect(_spawn_player)
 	Net.player_left.connect(_despawn_player)
 	Net.session_ended.connect(_return_to_menu)
+	Events.sortie_gate_entered.connect(_on_sortie_gate_entered)
 	_pause_menu.disconnect_requested.connect(_return_to_menu.bind(""))
 	_hud.visible = false
 
 
 func _on_hosted() -> void:
 	_clear_world()
+	GameState.reset()
+	MapState.reset()
+	GameState.sortie = 1
+	_sortie = Sortie.FRESH
 	var level := start_level.instantiate() as Level
 	_level_root.add_child(level, true)
 	_spawn_player(1)
 	_hud.visible = true
+	# Лут ждёт кадр: точки лута регистрируются в группе в своём _ready.
+	_spawn_loot.call_deferred()
 	if spawn_enemies:
 		# Враги ходят по навмешу: ждём, пока хост его испечёт.
 		if level.get_node_or_null("%Nav") and not level.navigation_baked:
@@ -46,7 +71,57 @@ func _on_hosted() -> void:
 
 func _spawn_enemies() -> void:
 	for point: EnemySpawnPoint in get_tree().get_nodes_in_group("enemy_spawn_points"):
-		point.spawn_into(_enemies)
+		var part := CastlePart.part_of(point)
+		if part and part.is_liberated():
+			continue
+		if enemy_filter.is_empty() or Array(enemy_filter).any(
+				func(word: String) -> bool: return word in point.enemy_scene.resource_path):
+			point.spawn_into(_enemies)
+
+
+func _spawn_loot() -> void:
+	for point: LootSpawnPoint in get_tree().get_nodes_in_group("loot_spawn_points"):
+		var part := CastlePart.part_of(point)
+		point.spawn_loot(_item_spawner, part.liberated_loot_factor if part and part.is_liberated() else 1.0)
+
+
+func _physics_process(delta: float) -> void:
+	if _sortie != Sortie.IN_CASTLE or not multiplayer.is_server():
+		return
+	_sortie_timer -= delta
+	if _sortie_timer > 0.0:
+		return
+	_sortie_timer = sortie_check_interval
+	var players := _players.get_children()
+	for player: Player in players:
+		if player.is_alive() and not HubArea.contains(get_tree(), player):
+			return
+	if not players.is_empty():
+		_sortie = Sortie.ARMED
+
+
+func _on_sortie_gate_entered(_peer_id: int) -> void:
+	match _sortie:
+		Sortie.FRESH:
+			_sortie = Sortie.IN_CASTLE
+		Sortie.ARMED:
+			_restock_castle()
+			_sortie = Sortie.IN_CASTLE
+
+
+## Новая вылазка: убрать врагов и лут, оставшийся в замке (вынесенное на опушку остаётся),
+## и расставить заново по точкам.
+func _restock_castle() -> void:
+	for item: Node3D in _items.get_children():
+		if not HubArea.contains(get_tree(), item):
+			item.queue_free()
+	for enemy in _enemies.get_children():
+		enemy.queue_free()
+	if spawn_enemies:
+		_spawn_enemies()
+	_spawn_loot()
+	GameState.sortie += 1
+	print("Вылазка %d: замок заселён заново" % GameState.sortie)
 
 
 func _on_joined() -> void:
@@ -93,7 +168,7 @@ func _return_to_menu(reason: String) -> void:
 
 
 func _clear_world() -> void:
-	for container: Node in [_enemies, _players, _level_root]:
+	for container: Node in [_projectiles, _corpses, _items, _enemies, _players, _level_root]:
 		for child in container.get_children():
 			container.remove_child(child)
 			child.queue_free()

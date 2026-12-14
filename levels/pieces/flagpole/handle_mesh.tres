@@ -1,0 +1,7 @@
+[gd_resource type="BoxMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://levels/pieces/flagpole/iron_mat.tres" id="1_77ah3"]
+
+[resource]
+material = ExtResource("1_77ah3")
+size = Vector3(0.3, 0.06, 0.06)

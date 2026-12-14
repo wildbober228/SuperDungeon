@@ -1,0 +1,7 @@
+[gd_resource type="PrismMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://levels/pieces/torch_wall/flame_mat.tres" id="1_e5n2b"]
+
+[resource]
+material = ExtResource("1_e5n2b")
+size = Vector3(0.3, 0.55, 0.3)

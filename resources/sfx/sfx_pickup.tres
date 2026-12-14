@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=5 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/handleCoins.ogg" id="1_ob05m"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/handleCoins2.ogg" id="2_tcqro"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/handleSmallLeather.ogg" id="3_lp3s2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/handleSmallLeather2.ogg" id="4_6u8s2"]
+
+[resource]
+random_pitch = 1.1
+streams_count = 4
+stream_0/stream = ExtResource("1_ob05m")
+stream_1/stream = ExtResource("2_tcqro")
+stream_2/stream = ExtResource("3_lp3s2")
+stream_3/stream = ExtResource("4_6u8s2")

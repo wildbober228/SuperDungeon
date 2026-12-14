@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AmuletData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/gear/amulet_data.gd" id="1_7mqnw"]
+[ext_resource type="Resource" path="res://resources/gear/amulet_2.tres" id="1_b3eq1"]
+[ext_resource type="Texture2D" path="res://resources/gear/icons/amulet.png" id="1_fmr54"]
+
+[resource]
+script = ExtResource("1_7mqnw")
+slot = 2
+display_name = "Медный оберег"
+icon = ExtResource("1_fmr54")
+next = ExtResource("1_b3eq1")
+summary = "выносливость 100, +20/с"

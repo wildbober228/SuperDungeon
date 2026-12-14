@@ -2,7 +2,8 @@ class_name CombatRules
 extends Resource
 ## Общие правила боя: блок, отбив, клинч, оглушения. Числа — из таблицы docs/GameDesign.md.
 
-enum AttackKind { MELEE, ARROW, MAGIC }
+## TRAP — ловушка (шипы, решётка, маятник): блоком не закрыть.
+enum AttackKind { MELEE, ARROW, MAGIC, TRAP }
 
 @export_group("Блок")
 ## Удар в блок стоит урон × это выносливости.

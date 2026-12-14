@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/barrel_small_stack.gltf" id="1_3lunu"]
+[ext_resource type="Shape3D" path="res://levels/pieces/barrel_stack/barrel_stack_shape1.tres" id="2_7snjt"]
+
+[node name="BarrelStack" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_3lunu")]
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.665, 0)
+shape = ExtResource("2_7snjt")

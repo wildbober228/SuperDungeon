@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=16 format=3]
+[gd_resource type="Theme" load_steps=17 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/AlegreyaSans-Regular.ttf" id="font_sans"]
 [ext_resource type="FontFile" path="res://assets/fonts/AlegreyaSC-Regular.ttf" id="font_sc"]
@@ -15,6 +15,7 @@
 [ext_resource type="StyleBox" path="res://ui/theme/bar_stamina_style.tres" id="bar_stamina"]
 [ext_resource type="StyleBox" path="res://ui/theme/bar_clinch_style.tres" id="bar_clinch"]
 [ext_resource type="StyleBox" path="res://ui/theme/bar_trail_style.tres" id="bar_trail"]
+[ext_resource type="StyleBox" path="res://ui/theme/bar_oil_style.tres" id="bar_oil"]
 
 [resource]
 default_font = ExtResource("font_sans")
@@ -61,6 +62,9 @@ PromptLabel/colors/font_color = Color(0.96, 0.9, 0.8, 1)
 PromptLabel/colors/font_outline_color = Color(0, 0, 0, 1)
 PromptLabel/constants/outline_size = 8
 PromptLabel/font_sizes/font_size = 28
+OilBar/base_type = &"ProgressBar"
+OilBar/styles/background = ExtResource("bar_bg")
+OilBar/styles/fill = ExtResource("bar_oil")
 StaminaBar/base_type = &"ProgressBar"
 StaminaBar/styles/background = ExtResource("bar_bg")
 StaminaBar/styles/fill = ExtResource("bar_stamina")

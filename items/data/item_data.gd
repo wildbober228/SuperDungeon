@@ -18,3 +18,12 @@ enum Kind { SMALL, LARGE, CONSUMABLE }
 @export var shape: Shape3D
 @export var shape_offset_y: float = 0.05
 @export var mass: float = 1.0
+## Крупный лут: насколько поднять предмет в руках (высокие иначе уходят под край кадра), м.
+@export var hold_lift: float = 0.0
+
+const DATA_DIR: String = "res://items/data/%s.tres"
+
+
+## Предмет по id: данные лежат в items/data/<id>.tres (по id предметы ходят по сети).
+static func find(item_id: StringName) -> ItemData:
+	return load(DATA_DIR % item_id) as ItemData if item_id else null

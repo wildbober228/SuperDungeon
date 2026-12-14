@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BackpackData" load_steps=4 format=3]
+
+[ext_resource type="Resource" path="res://resources/gear/backpack_3.tres" id="1_04cl0"]
+[ext_resource type="Texture2D" path="res://resources/gear/icons/backpack.png" id="1_iodio"]
+[ext_resource type="Script" path="res://resources/gear/backpack_data.gd" id="1_whvrm"]
+
+[resource]
+script = ExtResource("1_whvrm")
+slots = 8
+slot = 4
+display_name = "Рюкзак"
+icon = ExtResource("1_iodio")
+level = 2
+price = 180
+next = ExtResource("1_04cl0")
+summary = "8 мест"

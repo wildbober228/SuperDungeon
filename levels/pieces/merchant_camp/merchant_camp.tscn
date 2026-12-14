@@ -1,0 +1,63 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/table_long_tablecloth_decorated_A.gltf" id="1_3vktk"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/crates_stacked.gltf" id="2_o03dc"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/barrel_large.gltf" id="3_mr158"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/box_small_decorated.gltf" id="4_ofige"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/keg_decorated.gltf" id="5_jslhu"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/torch_lit.gltf" id="6_gm6ev"]
+[ext_resource type="Shape3D" path="res://levels/pieces/merchant_camp/camp_shape_1.tres" id="7_4hd1b"]
+[ext_resource type="Shape3D" path="res://levels/pieces/merchant_camp/camp_shape_2.tres" id="8_vn3r3"]
+[ext_resource type="Shape3D" path="res://levels/pieces/merchant_camp/camp_shape_3.tres" id="9_o8puj"]
+[ext_resource type="Shape3D" path="res://levels/pieces/merchant_camp/camp_shape_4.tres" id="10_m55xp"]
+[ext_resource type="Shape3D" path="res://levels/pieces/merchant_camp/camp_shape_5.tres" id="11_fx5j2"]
+[ext_resource type="Script" path="res://levels/pieces/torch_wall/torch_flicker.gd" id="12_hhqwo"]
+
+[node name="MerchantCamp" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="TableLong1" type="Node3D" parent="." instance=ExtResource("1_3vktk")]
+transform = Transform3D(-0.00020365318, 0, 1, 0, 1, 0, -1, 0, -0.00020365318, 0, 0, 0)
+
+[node name="CratesStacked1" type="Node3D" parent="." instance=ExtResource("2_o03dc")]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -2.4, 0, -0.9)
+
+[node name="BarrelLarge1" type="Node3D" parent="." instance=ExtResource("3_mr158")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -0.7)
+
+[node name="BoxSmall1" type="Node3D" parent="." instance=ExtResource("4_ofige")]
+transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 2.2, 0, 0.9)
+
+[node name="KegDecorated1" type="Node3D" parent="." instance=ExtResource("5_jslhu")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -0.3, 0, -2.6)
+
+[node name="TorchLit1" type="Node3D" parent="." instance=ExtResource("6_gm6ev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.75, -0.7)
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = ExtResource("7_4hd1b")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.8, -0.9)
+shape = ExtResource("8_vn3r3")
+
+[node name="Shape3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.75, -0.7)
+shape = ExtResource("9_o8puj")
+
+[node name="Shape4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.75, -2.6)
+shape = ExtResource("10_m55xp")
+
+[node name="Shape5" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.55, 0.9)
+shape = ExtResource("11_fx5j2")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 2.5, -0.7)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 7.0
+script = ExtResource("12_hhqwo")

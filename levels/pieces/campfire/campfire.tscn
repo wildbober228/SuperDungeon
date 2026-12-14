@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/campfire/campfire.glb" id="1_jauqu"]
+[ext_resource type="Shape3D" path="res://levels/pieces/campfire/campfire_shape.tres" id="2_y74k2"]
+[ext_resource type="Script" path="res://levels/pieces/campfire/flame_flicker.gd" id="3_vruwt"]
+[ext_resource type="PrismMesh" path="res://levels/pieces/campfire/campfire_flame_mesh.tres" id="4_0c4wp"]
+[ext_resource type="Script" path="res://levels/pieces/torch_wall/torch_flicker.gd" id="5_0tn5v"]
+
+[node name="Campfire" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_jauqu")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = ExtResource("2_y74k2")
+
+[node name="Flames" type="Node3D" parent="."]
+script = ExtResource("3_vruwt")
+
+[node name="Flame1" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+cast_shadow = 0
+mesh = ExtResource("4_0c4wp")
+
+[node name="Flame2" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(0.48769468, 0, 0.5021492, 0, 0.7, 0, -0.5021492, 0, 0.48769468, 0.09, 0.24, 0.05)
+cast_shadow = 0
+mesh = ExtResource("4_0c4wp")
+
+[node name="Flame3" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(-0.3281499, 0, 0.5610861, 0, 0.65, 0, -0.5610861, 0, -0.3281499, -0.08, 0.22, -0.06)
+cast_shadow = 0
+mesh = ExtResource("4_0c4wp")
+
+[node name="Flame4" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(-0.531739, 0, -0.1405477, 0, 0.55, 0, 0.1405477, 0, -0.531739, 0.02, 0.2, -0.1)
+cast_shadow = 0
+mesh = ExtResource("4_0c4wp")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 4.0
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 25.0
+distance_fade_length = 8.0
+omni_range = 13.0
+script = ExtResource("5_0tn5v")
+amplitude = 0.22

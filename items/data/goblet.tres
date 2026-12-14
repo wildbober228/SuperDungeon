@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_68rru"]
+[ext_resource type="Texture2D" path="res://items/icons/goblet.png" id="1_q4evv"]
+[ext_resource type="PackedScene" path="res://items/models/goblet/goblet.tscn" id="2_8ikry"]
+[ext_resource type="Shape3D" path="res://items/models/goblet/goblet_shape.tres" id="4_uphjy"]
+
+[resource]
+script = ExtResource("1_68rru")
+id = &"goblet"
+display_name = "Кубок"
+icon = ExtResource("1_q4evv")
+price = 20
+model_scene = ExtResource("2_8ikry")
+shape = ExtResource("4_uphjy")
+shape_offset_y = 0.1
+mass = 0.4

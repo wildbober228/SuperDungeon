@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://items/icons/statuette.png" id="1_23mva"]
+[ext_resource type="Script" path="res://items/data/item_data.gd" id="1_lymgh"]
+[ext_resource type="PackedScene" path="res://items/models/statuette/statuette.tscn" id="2_eh8pk"]
+[ext_resource type="Shape3D" path="res://items/models/statuette/statuette_shape.tres" id="4_a4vio"]
+
+[resource]
+script = ExtResource("1_lymgh")
+id = &"statuette"
+display_name = "Статуэтка"
+icon = ExtResource("1_23mva")
+kind = 1
+price = 80
+model_scene = ExtResource("2_eh8pk")
+shape = ExtResource("4_a4vio")
+shape_offset_y = 0.26
+mass = 4.0
+hold_lift = 0.2

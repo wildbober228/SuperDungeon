@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/stairs_long.gltf" id="1_o2csb"]
+[ext_resource type="Shape3D" path="res://levels/pieces/stairs_long/ramp_long_shape.tres" id="2_ik62g"]
+[ext_resource type="Shape3D" path="res://levels/pieces/stairs_long/rail_left_shape.tres" id="3_qhr3d"]
+[ext_resource type="Shape3D" path="res://levels/pieces/stairs_long/rail_right_shape.tres" id="4_qx0q8"]
+
+[node name="StairsLong" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_o2csb")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8944276, -0.4472128, 0, 0.4472128, 0.8944276, 0, 1.4506, 2.995)
+shape = ExtResource("2_ik62g")
+
+[node name="RailLeft" type="CollisionShape3D" parent="."]
+shape = ExtResource("3_qhr3d")
+
+[node name="RailRight" type="CollisionShape3D" parent="."]
+shape = ExtResource("4_qx0q8")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://levels/level.gd" id="1_26qb5"]
 [ext_resource type="Environment" path="res://resources/env/world_env.tres" id="2_uxoxa"]
@@ -19,6 +19,18 @@
 [ext_resource type="PackedScene" path="res://actors/enemies/enemy_spawn_point.tscn" id="17_e1pru"]
 [ext_resource type="Script" path="res://actors/enemies/enemy_spawn_point.gd" id="18_a5iu2"]
 [ext_resource type="PackedScene" path="res://actors/enemies/zombie/zombie.tscn" id="19_d8tnl"]
+[ext_resource type="PackedScene" path="res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn" id="20_gwmrk"]
+[ext_resource type="PackedScene" path="res://levels/pieces/loot_spawn/loot_spawn_small.tscn" id="20_y1bij"]
+[ext_resource type="PackedScene" path="res://actors/enemies/skeleton_archer/skeleton_archer.tscn" id="21_jdl70"]
+[ext_resource type="Script" path="res://levels/pieces/loot_spawn/loot_spawn_point.gd" id="21_r7g45"]
+[ext_resource type="Resource" path="res://items/loot_tables/loot_small.tres" id="22_cgv7i"]
+[ext_resource type="PackedScene" path="res://actors/enemies/skeleton_mage/skeleton_mage.tscn" id="22_ec4mw"]
+[ext_resource type="PackedScene" path="res://levels/pieces/loot_spawn/loot_spawn_large.tscn" id="23_cgv7i"]
+[ext_resource type="Resource" path="res://items/loot_tables/loot_large.tres" id="24_h4psj"]
+[ext_resource type="PackedScene" path="res://actors/merchant/merchant.tscn" id="25_r531y"]
+[ext_resource type="Script" path="res://actors/merchant/merchant.gd" id="26_s46r5"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="27_gwmrk"]
+[ext_resource type="Resource" path="res://actors/merchant/merchant_stock.tres" id="28_s46r5"]
 
 [node name="Arena" type="Node3D"]
 script = ExtResource("1_26qb5")
@@ -684,3 +696,65 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.05, -7)
 script = ExtResource("18_a5iu2")
 enemy_scene = ExtResource("19_d8tnl")
 respawn_delay = 8.0
+
+[node name="WarriorSpawn" type="Marker3D" parent="EnemySpawns" instance=ExtResource("17_e1pru")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 0.05, -5)
+script = ExtResource("18_a5iu2")
+enemy_scene = ExtResource("20_gwmrk")
+respawn_delay = 8.0
+
+[node name="ArcherSpawn" type="Marker3D" parent="EnemySpawns" instance=ExtResource("17_e1pru")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0.05, -8.2)
+script = ExtResource("18_a5iu2")
+enemy_scene = ExtResource("21_jdl70")
+respawn_delay = 8.0
+
+[node name="MageSpawn" type="Marker3D" parent="EnemySpawns" instance=ExtResource("17_e1pru")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0.05, -8.2)
+script = ExtResource("18_a5iu2")
+enemy_scene = ExtResource("22_ec4mw")
+respawn_delay = 8.0
+
+[node name="Loot" type="Node3D" parent="."]
+
+[node name="Small1" type="Marker3D" parent="Loot" instance=ExtResource("20_y1bij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 4.2)
+gizmo_extents = 0.15
+script = ExtResource("21_r7g45")
+table = ExtResource("22_cgv7i")
+
+[node name="Small2" type="Marker3D" parent="Loot" instance=ExtResource("20_y1bij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 4)
+gizmo_extents = 0.15
+script = ExtResource("21_r7g45")
+table = ExtResource("22_cgv7i")
+
+[node name="Small3" type="Marker3D" parent="Loot" instance=ExtResource("20_y1bij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 4)
+gizmo_extents = 0.15
+script = ExtResource("21_r7g45")
+table = ExtResource("22_cgv7i")
+
+[node name="Small4" type="Marker3D" parent="Loot" instance=ExtResource("20_y1bij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 4.2)
+gizmo_extents = 0.15
+script = ExtResource("21_r7g45")
+table = ExtResource("22_cgv7i")
+
+[node name="Large1" type="Marker3D" parent="Loot" instance=ExtResource("23_cgv7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 3.6)
+gizmo_extents = 0.35
+script = ExtResource("21_r7g45")
+table = ExtResource("24_h4psj")
+
+[node name="Large2" type="Marker3D" parent="Loot" instance=ExtResource("23_cgv7i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 3.6)
+gizmo_extents = 0.35
+script = ExtResource("21_r7g45")
+table = ExtResource("24_h4psj")
+
+[node name="Merchant" type="Node3D" parent="." instance=ExtResource("25_r531y")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 5, 0, 6)
+script = ExtResource("26_s46r5")
+general_library = ExtResource("27_gwmrk")
+stock = ExtResource("28_s46r5")

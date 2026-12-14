@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/chest_gold.gltf" id="1_am1o8"]
+
+[node name="SmallChest" type="Node3D"]
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_am1o8")]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, 0, 0, 0)

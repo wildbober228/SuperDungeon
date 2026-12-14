@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="BoxMesh" path="res://levels/pieces/bow_rack/plank_mesh.tres" id="1_5u4fr"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/items/bow_withString.gltf" id="2_7uiym"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_adventurers/items/quiver.gltf" id="3_un63f"]
+
+[node name="BowRack" type="Node3D"]
+
+[node name="Plank" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.06)
+mesh = ExtResource("1_5u4fr")
+
+[node name="BowLeft" type="Node3D" parent="." instance=ExtResource("2_7uiym")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.25, 0, 0.14)
+
+[node name="BowRight" type="Node3D" parent="." instance=ExtResource("2_7uiym")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.45, 0, 0.14)
+
+[node name="Quiver" type="Node3D" parent="." instance=ExtResource("3_un63f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.1, 0.12)
