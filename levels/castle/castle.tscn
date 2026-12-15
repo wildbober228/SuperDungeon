@@ -1,5 +1,9 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=31 format=3]
 
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/north_15.tres" id="north15"]
+[ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/north_8.tres" id="north8"]
+[ext_resource type="PackedScene" path="res://levels/castle/catacombs.tscn" id="cat"]
+[ext_resource type="PackedScene" path="res://levels/castle/donjon.tscn" id="keep"]
 [ext_resource type="PackedScene" path="res://levels/castle/part_1/part_1.tscn" id="1_angy0"]
 [ext_resource type="Script" path="res://levels/castle/castle_part.gd" id="2_r641w"]
 [ext_resource type="PackedScene" path="res://levels/castle/cellars/cellars.tscn" id="3_r641w"]
@@ -73,7 +77,7 @@ cast_shadow = 0
 mesh = ExtResource("10_1rvay")
 
 [node name="Piece8" type="MeshInstance3D" parent="OuterGround"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.06, -103)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.06, -88.5)
 cast_shadow = 0
 mesh = ExtResource("11_0kumu")
 
@@ -108,7 +112,7 @@ cast_shadow = 0
 mesh = ExtResource("17_46gwo")
 
 [node name="Piece15" type="MeshInstance3D" parent="OuterGround"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, -0.06, -101.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, -0.06, -73.5)
 cast_shadow = 0
 mesh = ExtResource("18_fqqh1")
 
@@ -132,3 +136,22 @@ script = ExtResource("23_xjntj")
 data = ExtResource("24_2fv8l")
 horror_scene = ExtResource("25_hetsl")
 voice_config = ExtResource("26_l00lo")
+
+[node name="North8" type="MeshInstance3D" parent="OuterGround"]
+position = Vector3(12, -0.06, -128.5)
+cast_shadow = 0
+mesh = ExtResource("north8")
+
+[node name="North15" type="MeshInstance3D" parent="OuterGround"]
+position = Vector3(45, -0.06, -115.0)
+cast_shadow = 0
+mesh = ExtResource("north15")
+
+[node name="Part3" type="Node3D" parent="."]
+script = ExtResource("2_r641w")
+part_id = &"part_3"
+display_name = "Донжон"
+
+[node name="Catacombs" parent="." instance=ExtResource("cat")]
+
+[node name="Donjon" parent="Part3" instance=ExtResource("keep")]

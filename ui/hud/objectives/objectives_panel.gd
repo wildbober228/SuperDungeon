@@ -28,5 +28,5 @@ func _refresh() -> void:
 	_hint.text = current.hint if current else ""
 	_hint.visible = not _hint.text.is_empty()
 	_progress.text = "%s · флаги %d из %d" % [objectives.goal, objectives.done_count(), objectives.objectives.size()]
-	_side.text = objectives.side_hint
+	_side.text = objectives.side_hint if current else "Можно вернуться на опушку с добычей."
 	_side.visible = not _side.text.is_empty()

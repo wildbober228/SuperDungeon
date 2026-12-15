@@ -161,7 +161,15 @@ func _register(player_name: String) -> void:
 	if not multiplayer.is_server():
 		return
 	var peer_id := multiplayer.get_remote_sender_id()
-	players[peer_id] = _clean_name(player_name, peer_id)
+	if players.has(peer_id):
+		return
+	var base := _clean_name(player_name, peer_id) if not player_name.strip_edges().is_empty() else "Гость"
+	var unique := base
+	var suffix := 2
+	while unique in players.values():
+		unique = "%s #%d" % [base, suffix]
+		suffix += 1
+	players[peer_id] = unique
 	_sync_players.rpc(players)
 	players_changed.emit()
 	player_registered.emit(peer_id)

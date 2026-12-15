@@ -14,6 +14,9 @@ signal skills_changed
 ## Опыт, уровни и список навыков.
 @export var progression: ProgressionData
 
+## Только хост. Стабильный путь точки и номер врага внутри неё.
+var defeated: Dictionary = {}
+
 var money: int = 0:
 	set(value):
 		money = value
@@ -39,6 +42,7 @@ var skill_ranks: Dictionary = {}:
 
 ## Хост: новая игра.
 func reset() -> void:
+	defeated.clear()
 	money = 0
 	sortie = 0
 	liberated_parts = PackedStringArray()
@@ -135,11 +139,12 @@ func request_skill(skill_id: StringName) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"money": money, "sortie": sortie, "liberated_parts": Array(liberated_parts), "xp": xp,
+	return {"defeated": defeated.duplicate(), "money": money, "sortie": sortie, "liberated_parts": Array(liberated_parts), "xp": xp,
 		"skill_ranks": skill_ranks.duplicate(true)}
 
 
 func from_dict(data: Dictionary) -> void:
+	defeated = data.get("defeated", {}).duplicate()
 	money = int(data.get("money", 0))
 	sortie = int(data.get("sortie", 0))
 	liberated_parts = PackedStringArray(data.get("liberated_parts", []))

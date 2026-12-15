@@ -1,0 +1,1200 @@
+[gd_scene load_steps=34 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/pieces/floor/floor.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://levels/pieces/wall/wall.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://levels/pieces/parapet/parapet.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://levels/pieces/torch_wall/torch_wall.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://levels/pieces/pillar/pillar.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://levels/pieces/banner/banner_red.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://levels/pieces/barrel_stack/barrel_stack.tscn" id="7"]
+[ext_resource type="Resource" path="res://items/loot_tables/loot_small_rich.tres" id="8"]
+[ext_resource type="PackedScene" path="res://levels/pieces/loot_spawn/loot_spawn_small.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy_spawn_point.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://actors/enemies/skeleton_archer/skeleton_archer.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://levels/pieces/location_area/location_area.tscn" id="13"]
+[ext_resource type="Shape3D" path="res://levels/castle/vol_24_6_9.tres" id="14"]
+[ext_resource type="Shape3D" path="res://levels/castle/vol_12_3_12.tres" id="15"]
+[ext_resource type="PackedScene" path="res://levels/pieces/wall_doorway/wall_doorway.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://levels/pieces/stairs_long/stairs_long.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://levels/pieces/crate_pile/crate_pile.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://levels/pieces/candles/candles.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://levels/pieces/ceiling/ceiling.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://levels/pieces/wall_window/wall_window.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://levels/pieces/weapon_rack/weapon_rack.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://levels/pieces/shelves/shelves.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://actors/enemies/skeleton_mage/skeleton_mage.tscn" id="24"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/chain_02.ogg" id="25"]
+[ext_resource type="Script" path="res://levels/pieces/location_area/room_sound.gd" id="26"]
+[ext_resource type="PackedScene" path="res://levels/pieces/banner/banner_blue.tscn" id="27"]
+[ext_resource type="PackedScene" path="res://levels/pieces/chair/chair.tscn" id="28"]
+[ext_resource type="PackedScene" path="res://levels/pieces/merlon/merlon.tscn" id="29"]
+[ext_resource type="Resource" path="res://resources/flags/part_3_flag.tres" id="30"]
+[ext_resource type="PackedScene" path="res://levels/pieces/flagpole/flagpole.tscn" id="31"]
+[ext_resource type="PackedScene" path="res://levels/pieces/map_reveal_area/map_reveal_area.tscn" id="32"]
+[ext_resource type="Shape3D" path="res://levels/castle/part_1/tower_view_shape.tres" id="33"]
+
+[node name="Donjon" type="Node3D"]
+
+[node name="Floor1" parent="." instance=ExtResource("1")]
+position = Vector3(3, 0, -118.5)
+
+[node name="Floor2" parent="." instance=ExtResource("1")]
+position = Vector3(3, 0, -121.5)
+
+[node name="Floor3" parent="." instance=ExtResource("1")]
+position = Vector3(3, 0, -124.5)
+
+[node name="Wall1" parent="." instance=ExtResource("2")]
+position = Vector3(3, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall2" parent="." instance=ExtResource("2")]
+position = Vector3(3, 0, -126)
+
+[node name="Floor4" parent="." instance=ExtResource("1")]
+position = Vector3(6, 0, -118.5)
+
+[node name="Floor5" parent="." instance=ExtResource("1")]
+position = Vector3(6, 0, -121.5)
+
+[node name="Floor6" parent="." instance=ExtResource("1")]
+position = Vector3(6, 0, -124.5)
+
+[node name="Wall3" parent="." instance=ExtResource("2")]
+position = Vector3(6, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall4" parent="." instance=ExtResource("2")]
+position = Vector3(6, 0, -126)
+
+[node name="Floor7" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -118.5)
+
+[node name="Floor8" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -121.5)
+
+[node name="Floor9" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -124.5)
+
+[node name="Wall5" parent="." instance=ExtResource("2")]
+position = Vector3(9, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Floor10" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -118.5)
+
+[node name="Floor11" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -121.5)
+
+[node name="Floor12" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -124.5)
+
+[node name="Floor13" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -118.5)
+
+[node name="Floor14" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -121.5)
+
+[node name="Floor15" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -124.5)
+
+[node name="Wall6" parent="." instance=ExtResource("2")]
+position = Vector3(15, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Floor16" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -118.5)
+
+[node name="Floor17" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -121.5)
+
+[node name="Floor18" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -124.5)
+
+[node name="Wall7" parent="." instance=ExtResource("2")]
+position = Vector3(18, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Floor19" parent="." instance=ExtResource("1")]
+position = Vector3(21, 0, -118.5)
+
+[node name="Floor20" parent="." instance=ExtResource("1")]
+position = Vector3(21, 0, -121.5)
+
+[node name="Floor21" parent="." instance=ExtResource("1")]
+position = Vector3(21, 0, -124.5)
+
+[node name="Wall8" parent="." instance=ExtResource("2")]
+position = Vector3(21, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall9" parent="." instance=ExtResource("2")]
+position = Vector3(21, 0, -126)
+
+[node name="Floor22" parent="." instance=ExtResource("1")]
+position = Vector3(24, 0, -118.5)
+
+[node name="Floor23" parent="." instance=ExtResource("1")]
+position = Vector3(24, 0, -121.5)
+
+[node name="Floor24" parent="." instance=ExtResource("1")]
+position = Vector3(24, 0, -124.5)
+
+[node name="Wall10" parent="." instance=ExtResource("2")]
+position = Vector3(24, 0, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall11" parent="." instance=ExtResource("2")]
+position = Vector3(24, 0, -126)
+
+[node name="Wall12" parent="." instance=ExtResource("2")]
+position = Vector3(1.5, 0, -118.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet1" parent="." instance=ExtResource("3")]
+position = Vector3(1.5, 3, -118.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall13" parent="." instance=ExtResource("2")]
+position = Vector3(1.5, 0, -121.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet2" parent="." instance=ExtResource("3")]
+position = Vector3(1.5, 3, -121.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall14" parent="." instance=ExtResource("2")]
+position = Vector3(1.5, 0, -124.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet3" parent="." instance=ExtResource("3")]
+position = Vector3(1.5, 3, -124.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall15" parent="." instance=ExtResource("2")]
+position = Vector3(25.5, 0, -118.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Parapet4" parent="." instance=ExtResource("3")]
+position = Vector3(25.5, 3, -118.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Wall16" parent="." instance=ExtResource("2")]
+position = Vector3(25.5, 0, -121.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Parapet5" parent="." instance=ExtResource("3")]
+position = Vector3(25.5, 3, -121.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Wall17" parent="." instance=ExtResource("2")]
+position = Vector3(25.5, 0, -124.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Parapet6" parent="." instance=ExtResource("3")]
+position = Vector3(25.5, 3, -124.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="TorchWall1" parent="." instance=ExtResource("4")]
+position = Vector3(6, 2, -125.6)
+
+[node name="Pillar1" parent="." instance=ExtResource("5")]
+position = Vector3(6, 0, -120)
+
+[node name="Banner1" parent="." instance=ExtResource("6")]
+position = Vector3(6, 0.6, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="TorchWall2" parent="." instance=ExtResource("4")]
+position = Vector3(21, 2, -125.6)
+
+[node name="Pillar2" parent="." instance=ExtResource("5")]
+position = Vector3(21, 0, -120)
+
+[node name="Banner2" parent="." instance=ExtResource("6")]
+position = Vector3(21, 0.6, -117)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="BarrelStack1" parent="." instance=ExtResource("7")]
+position = Vector3(3, 0, -118.5)
+
+[node name="Cache1" parent="." instance=ExtResource("9")]
+position = Vector3(3, 0, -124)
+table = ExtResource("8")
+
+[node name="BarrelStack2" parent="." instance=ExtResource("7")]
+position = Vector3(24, 0, -118.5)
+
+[node name="Cache2" parent="." instance=ExtResource("9")]
+position = Vector3(24, 0, -124)
+table = ExtResource("8")
+
+[node name="Guard1" parent="." instance=ExtResource("11")]
+position = Vector3(9, 0.08, -123)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("10")
+
+[node name="Guard2" parent="." instance=ExtResource("11")]
+position = Vector3(22, 0.08, -122)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("12")
+
+[node name="Guard3" parent="." instance=ExtResource("11")]
+position = Vector3(16, 0.08, -120)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("10")
+
+[node name="LocationArea1" parent="." instance=ExtResource("13")]
+position = Vector3(13.5, 2, -121.5)
+region = "Донжон"
+display_name = "Двор последней стражи"
+hunting = false
+part_id = &"part_3"
+
+[node name="Volume" type="CollisionShape3D" parent="LocationArea1"]
+shape = ExtResource("14")
+
+[node name="LocationArea2" parent="." instance=ExtResource("13")]
+position = Vector3(13.5, 1.5, -132)
+region = "Донжон"
+display_name = "Караульная"
+hunting = false
+part_id = &"part_3"
+
+[node name="Volume" type="CollisionShape3D" parent="LocationArea2"]
+shape = ExtResource("15")
+
+[node name="Floor25" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -127.5)
+
+[node name="Floor26" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -130.5)
+
+[node name="Floor27" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -133.5)
+
+[node name="Floor28" parent="." instance=ExtResource("1")]
+position = Vector3(9, 0, -136.5)
+
+[node name="Wall18" parent="." instance=ExtResource("2")]
+position = Vector3(9, 0, -138)
+
+[node name="Wall19" parent="." instance=ExtResource("2")]
+position = Vector3(9, 0, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall20" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 0, -127.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall21" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 0, -127.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor29" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -127.5)
+
+[node name="Floor30" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -130.5)
+
+[node name="Floor31" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -133.5)
+
+[node name="Floor32" parent="." instance=ExtResource("1")]
+position = Vector3(12, 0, -136.5)
+
+[node name="Wall22" parent="." instance=ExtResource("2")]
+position = Vector3(12, 0, -138)
+
+[node name="WallDoorway1" parent="." instance=ExtResource("16")]
+position = Vector3(12, 0, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall23" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 0, -130.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall24" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 0, -130.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor33" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -127.5)
+
+[node name="Floor34" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -130.5)
+
+[node name="Floor35" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -133.5)
+
+[node name="Floor36" parent="." instance=ExtResource("1")]
+position = Vector3(15, 0, -136.5)
+
+[node name="Wall25" parent="." instance=ExtResource("2")]
+position = Vector3(15, 0, -138)
+
+[node name="Wall26" parent="." instance=ExtResource("2")]
+position = Vector3(15, 0, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall27" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 0, -133.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall28" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 0, -133.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor37" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -127.5)
+
+[node name="Floor38" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -130.5)
+
+[node name="Floor39" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -133.5)
+
+[node name="Floor40" parent="." instance=ExtResource("1")]
+position = Vector3(18, 0, -136.5)
+
+[node name="Wall29" parent="." instance=ExtResource("2")]
+position = Vector3(18, 0, -138)
+
+[node name="Wall30" parent="." instance=ExtResource("2")]
+position = Vector3(18, 0, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall31" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 0, -136.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall32" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 0, -136.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Pillar3" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 0, -126)
+
+[node name="Pillar4" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 0, -138)
+
+[node name="Pillar5" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 0, -126)
+
+[node name="Pillar6" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 0, -138)
+
+[node name="StairsLong1" parent="." instance=ExtResource("17")]
+position = Vector3(18, 0, -135)
+
+[node name="Pillar7" parent="." instance=ExtResource("5")]
+position = Vector3(13.5, 0, -132)
+
+[node name="TorchWall3" parent="." instance=ExtResource("4")]
+position = Vector3(12, 1.9, -137.6)
+
+[node name="Banner3" parent="." instance=ExtResource("6")]
+position = Vector3(15, 0.5, -138)
+
+[node name="CratePile1" parent="." instance=ExtResource("18")]
+position = Vector3(15, 0, -136.6)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Candles1" parent="." instance=ExtResource("19")]
+position = Vector3(14.4, 0, -131.6)
+
+[node name="Cache3" parent="." instance=ExtResource("9")]
+position = Vector3(15, 0, -128)
+table = ExtResource("8")
+
+[node name="Guard4" parent="." instance=ExtResource("11")]
+position = Vector3(12, 0.08, -133)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("10")
+
+[node name="LocationArea3" parent="." instance=ExtResource("13")]
+position = Vector3(13.5, 4.5, -132)
+region = "Донжон"
+display_name = "Арсенал"
+hunting = false
+part_id = &"part_3"
+
+[node name="Volume" type="CollisionShape3D" parent="LocationArea3"]
+shape = ExtResource("15")
+
+[node name="Floor41" parent="." instance=ExtResource("1")]
+position = Vector3(9, 3, -127.5)
+
+[node name="Ceiling1" parent="." instance=ExtResource("20")]
+position = Vector3(9, 2.84, -127.5)
+
+[node name="Floor42" parent="." instance=ExtResource("1")]
+position = Vector3(9, 3, -130.5)
+
+[node name="Ceiling2" parent="." instance=ExtResource("20")]
+position = Vector3(9, 2.84, -130.5)
+
+[node name="Floor43" parent="." instance=ExtResource("1")]
+position = Vector3(9, 3, -133.5)
+
+[node name="Ceiling3" parent="." instance=ExtResource("20")]
+position = Vector3(9, 2.84, -133.5)
+
+[node name="Floor44" parent="." instance=ExtResource("1")]
+position = Vector3(9, 3, -136.5)
+
+[node name="Ceiling4" parent="." instance=ExtResource("20")]
+position = Vector3(9, 2.84, -136.5)
+
+[node name="Wall33" parent="." instance=ExtResource("2")]
+position = Vector3(9, 3, -138)
+
+[node name="Wall34" parent="." instance=ExtResource("2")]
+position = Vector3(9, 3, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall35" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 3, -127.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall36" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 3, -127.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor45" parent="." instance=ExtResource("1")]
+position = Vector3(12, 3, -127.5)
+
+[node name="Ceiling5" parent="." instance=ExtResource("20")]
+position = Vector3(12, 2.84, -127.5)
+
+[node name="Floor46" parent="." instance=ExtResource("1")]
+position = Vector3(12, 3, -130.5)
+
+[node name="Ceiling6" parent="." instance=ExtResource("20")]
+position = Vector3(12, 2.84, -130.5)
+
+[node name="Floor47" parent="." instance=ExtResource("1")]
+position = Vector3(12, 3, -133.5)
+
+[node name="Ceiling7" parent="." instance=ExtResource("20")]
+position = Vector3(12, 2.84, -133.5)
+
+[node name="Floor48" parent="." instance=ExtResource("1")]
+position = Vector3(12, 3, -136.5)
+
+[node name="Ceiling8" parent="." instance=ExtResource("20")]
+position = Vector3(12, 2.84, -136.5)
+
+[node name="WallWindow1" parent="." instance=ExtResource("21")]
+position = Vector3(12, 3, -138)
+
+[node name="WallWindow2" parent="." instance=ExtResource("21")]
+position = Vector3(12, 3, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="WallWindow3" parent="." instance=ExtResource("21")]
+position = Vector3(7.5, 3, -130.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="WallWindow4" parent="." instance=ExtResource("21")]
+position = Vector3(19.5, 3, -130.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor49" parent="." instance=ExtResource("1")]
+position = Vector3(15, 3, -127.5)
+
+[node name="Ceiling9" parent="." instance=ExtResource("20")]
+position = Vector3(15, 2.84, -127.5)
+
+[node name="Floor50" parent="." instance=ExtResource("1")]
+position = Vector3(15, 3, -130.5)
+
+[node name="Ceiling10" parent="." instance=ExtResource("20")]
+position = Vector3(15, 2.84, -130.5)
+
+[node name="Floor51" parent="." instance=ExtResource("1")]
+position = Vector3(15, 3, -133.5)
+
+[node name="Ceiling11" parent="." instance=ExtResource("20")]
+position = Vector3(15, 2.84, -133.5)
+
+[node name="Floor52" parent="." instance=ExtResource("1")]
+position = Vector3(15, 3, -136.5)
+
+[node name="Ceiling12" parent="." instance=ExtResource("20")]
+position = Vector3(15, 2.84, -136.5)
+
+[node name="WallWindow5" parent="." instance=ExtResource("21")]
+position = Vector3(15, 3, -138)
+
+[node name="WallWindow6" parent="." instance=ExtResource("21")]
+position = Vector3(15, 3, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="WallWindow7" parent="." instance=ExtResource("21")]
+position = Vector3(7.5, 3, -133.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="WallWindow8" parent="." instance=ExtResource("21")]
+position = Vector3(19.5, 3, -133.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor53" parent="." instance=ExtResource("1")]
+position = Vector3(18, 3, -127.5)
+
+[node name="Ceiling13" parent="." instance=ExtResource("20")]
+position = Vector3(18, 2.84, -127.5)
+
+[node name="Floor54" parent="." instance=ExtResource("1")]
+position = Vector3(18, 3, -136.5)
+
+[node name="Ceiling14" parent="." instance=ExtResource("20")]
+position = Vector3(18, 2.84, -136.5)
+
+[node name="Wall37" parent="." instance=ExtResource("2")]
+position = Vector3(18, 3, -138)
+
+[node name="Wall38" parent="." instance=ExtResource("2")]
+position = Vector3(18, 3, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall39" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 3, -136.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall40" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 3, -136.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Pillar8" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 3, -126)
+
+[node name="Pillar9" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 3, -138)
+
+[node name="Pillar10" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 3, -126)
+
+[node name="Pillar11" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 3, -138)
+
+[node name="StairsLong2" parent="." instance=ExtResource("17")]
+position = Vector3(9, 3, -129)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Pillar12" parent="." instance=ExtResource("5")]
+position = Vector3(13.5, 3, -132)
+
+[node name="TorchWall4" parent="." instance=ExtResource("4")]
+position = Vector3(12, 4.9, -137.6)
+
+[node name="Banner4" parent="." instance=ExtResource("6")]
+position = Vector3(15, 3.5, -138)
+
+[node name="WeaponRack1" parent="." instance=ExtResource("22")]
+position = Vector3(15, 3, -136.6)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Candles2" parent="." instance=ExtResource("19")]
+position = Vector3(14.4, 3, -131.6)
+
+[node name="Cache4" parent="." instance=ExtResource("9")]
+position = Vector3(15, 3, -128)
+table = ExtResource("8")
+
+[node name="Guard5" parent="." instance=ExtResource("11")]
+position = Vector3(12, 3.08, -133)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("12")
+
+[node name="LocationArea4" parent="." instance=ExtResource("13")]
+position = Vector3(13.5, 7.5, -132)
+region = "Донжон"
+display_name = "Зал совета"
+hunting = false
+part_id = &"part_3"
+
+[node name="Volume" type="CollisionShape3D" parent="LocationArea4"]
+shape = ExtResource("15")
+
+[node name="Floor55" parent="." instance=ExtResource("1")]
+position = Vector3(9, 6, -127.5)
+
+[node name="Ceiling15" parent="." instance=ExtResource("20")]
+position = Vector3(9, 5.84, -127.5)
+
+[node name="Floor56" parent="." instance=ExtResource("1")]
+position = Vector3(9, 6, -136.5)
+
+[node name="Ceiling16" parent="." instance=ExtResource("20")]
+position = Vector3(9, 5.84, -136.5)
+
+[node name="Wall41" parent="." instance=ExtResource("2")]
+position = Vector3(9, 6, -138)
+
+[node name="Wall42" parent="." instance=ExtResource("2")]
+position = Vector3(9, 6, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall43" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 6, -127.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall44" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 6, -127.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor57" parent="." instance=ExtResource("1")]
+position = Vector3(12, 6, -127.5)
+
+[node name="Ceiling17" parent="." instance=ExtResource("20")]
+position = Vector3(12, 5.84, -127.5)
+
+[node name="Floor58" parent="." instance=ExtResource("1")]
+position = Vector3(12, 6, -130.5)
+
+[node name="Ceiling18" parent="." instance=ExtResource("20")]
+position = Vector3(12, 5.84, -130.5)
+
+[node name="Floor59" parent="." instance=ExtResource("1")]
+position = Vector3(12, 6, -133.5)
+
+[node name="Ceiling19" parent="." instance=ExtResource("20")]
+position = Vector3(12, 5.84, -133.5)
+
+[node name="Floor60" parent="." instance=ExtResource("1")]
+position = Vector3(12, 6, -136.5)
+
+[node name="Ceiling20" parent="." instance=ExtResource("20")]
+position = Vector3(12, 5.84, -136.5)
+
+[node name="WallWindow9" parent="." instance=ExtResource("21")]
+position = Vector3(12, 6, -138)
+
+[node name="WallWindow10" parent="." instance=ExtResource("21")]
+position = Vector3(12, 6, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="WallWindow11" parent="." instance=ExtResource("21")]
+position = Vector3(7.5, 6, -130.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="WallWindow12" parent="." instance=ExtResource("21")]
+position = Vector3(19.5, 6, -130.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor61" parent="." instance=ExtResource("1")]
+position = Vector3(15, 6, -127.5)
+
+[node name="Ceiling21" parent="." instance=ExtResource("20")]
+position = Vector3(15, 5.84, -127.5)
+
+[node name="Floor62" parent="." instance=ExtResource("1")]
+position = Vector3(15, 6, -130.5)
+
+[node name="Ceiling22" parent="." instance=ExtResource("20")]
+position = Vector3(15, 5.84, -130.5)
+
+[node name="Floor63" parent="." instance=ExtResource("1")]
+position = Vector3(15, 6, -133.5)
+
+[node name="Ceiling23" parent="." instance=ExtResource("20")]
+position = Vector3(15, 5.84, -133.5)
+
+[node name="Floor64" parent="." instance=ExtResource("1")]
+position = Vector3(15, 6, -136.5)
+
+[node name="Ceiling24" parent="." instance=ExtResource("20")]
+position = Vector3(15, 5.84, -136.5)
+
+[node name="WallWindow13" parent="." instance=ExtResource("21")]
+position = Vector3(15, 6, -138)
+
+[node name="WallWindow14" parent="." instance=ExtResource("21")]
+position = Vector3(15, 6, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="WallWindow15" parent="." instance=ExtResource("21")]
+position = Vector3(7.5, 6, -133.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="WallWindow16" parent="." instance=ExtResource("21")]
+position = Vector3(19.5, 6, -133.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor65" parent="." instance=ExtResource("1")]
+position = Vector3(18, 6, -127.5)
+
+[node name="Ceiling25" parent="." instance=ExtResource("20")]
+position = Vector3(18, 5.84, -127.5)
+
+[node name="Floor66" parent="." instance=ExtResource("1")]
+position = Vector3(18, 6, -130.5)
+
+[node name="Ceiling26" parent="." instance=ExtResource("20")]
+position = Vector3(18, 5.84, -130.5)
+
+[node name="Floor67" parent="." instance=ExtResource("1")]
+position = Vector3(18, 6, -133.5)
+
+[node name="Ceiling27" parent="." instance=ExtResource("20")]
+position = Vector3(18, 5.84, -133.5)
+
+[node name="Floor68" parent="." instance=ExtResource("1")]
+position = Vector3(18, 6, -136.5)
+
+[node name="Ceiling28" parent="." instance=ExtResource("20")]
+position = Vector3(18, 5.84, -136.5)
+
+[node name="Wall45" parent="." instance=ExtResource("2")]
+position = Vector3(18, 6, -138)
+
+[node name="Wall46" parent="." instance=ExtResource("2")]
+position = Vector3(18, 6, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall47" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 6, -136.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall48" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 6, -136.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Pillar13" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 6, -126)
+
+[node name="Pillar14" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 6, -138)
+
+[node name="Pillar15" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 6, -126)
+
+[node name="Pillar16" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 6, -138)
+
+[node name="StairsLong3" parent="." instance=ExtResource("17")]
+position = Vector3(18, 6, -135)
+
+[node name="Pillar17" parent="." instance=ExtResource("5")]
+position = Vector3(13.5, 6, -132)
+
+[node name="TorchWall5" parent="." instance=ExtResource("4")]
+position = Vector3(12, 7.9, -137.6)
+
+[node name="Banner5" parent="." instance=ExtResource("6")]
+position = Vector3(15, 6.5, -138)
+
+[node name="Shelves1" parent="." instance=ExtResource("23")]
+position = Vector3(15, 6, -136.6)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Candles3" parent="." instance=ExtResource("19")]
+position = Vector3(14.4, 6, -131.6)
+
+[node name="Cache5" parent="." instance=ExtResource("9")]
+position = Vector3(15, 6, -128)
+table = ExtResource("8")
+
+[node name="Guard6" parent="." instance=ExtResource("11")]
+position = Vector3(12, 6.08, -133)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("24")
+
+[node name="LocationArea5" parent="." instance=ExtResource("13")]
+position = Vector3(13.5, 10.5, -132)
+region = "Донжон"
+display_name = "Тронный зал"
+hunting = false
+part_id = &"part_3"
+
+[node name="Echo" type="AudioStreamPlayer3D" parent="LocationArea5"]
+position = Vector3(3,0,1)
+stream = ExtResource("25")
+bus = &"Ambient"
+unit_size = 4.0
+volume_db = -14.0
+max_distance = 15.0
+script = ExtResource("26")
+base_pitch = 0.73
+
+[node name="Volume" type="CollisionShape3D" parent="LocationArea5"]
+shape = ExtResource("15")
+
+[node name="Floor69" parent="." instance=ExtResource("1")]
+position = Vector3(9, 9, -127.5)
+
+[node name="Ceiling29" parent="." instance=ExtResource("20")]
+position = Vector3(9, 8.84, -127.5)
+
+[node name="Floor70" parent="." instance=ExtResource("1")]
+position = Vector3(9, 9, -130.5)
+
+[node name="Ceiling30" parent="." instance=ExtResource("20")]
+position = Vector3(9, 8.84, -130.5)
+
+[node name="Floor71" parent="." instance=ExtResource("1")]
+position = Vector3(9, 9, -133.5)
+
+[node name="Ceiling31" parent="." instance=ExtResource("20")]
+position = Vector3(9, 8.84, -133.5)
+
+[node name="Floor72" parent="." instance=ExtResource("1")]
+position = Vector3(9, 9, -136.5)
+
+[node name="Ceiling32" parent="." instance=ExtResource("20")]
+position = Vector3(9, 8.84, -136.5)
+
+[node name="Wall49" parent="." instance=ExtResource("2")]
+position = Vector3(9, 9, -138)
+
+[node name="Wall50" parent="." instance=ExtResource("2")]
+position = Vector3(9, 9, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall51" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 9, -127.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall52" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 9, -127.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor73" parent="." instance=ExtResource("1")]
+position = Vector3(12, 9, -127.5)
+
+[node name="Ceiling33" parent="." instance=ExtResource("20")]
+position = Vector3(12, 8.84, -127.5)
+
+[node name="Floor74" parent="." instance=ExtResource("1")]
+position = Vector3(12, 9, -130.5)
+
+[node name="Ceiling34" parent="." instance=ExtResource("20")]
+position = Vector3(12, 8.84, -130.5)
+
+[node name="Floor75" parent="." instance=ExtResource("1")]
+position = Vector3(12, 9, -133.5)
+
+[node name="Ceiling35" parent="." instance=ExtResource("20")]
+position = Vector3(12, 8.84, -133.5)
+
+[node name="Floor76" parent="." instance=ExtResource("1")]
+position = Vector3(12, 9, -136.5)
+
+[node name="Ceiling36" parent="." instance=ExtResource("20")]
+position = Vector3(12, 8.84, -136.5)
+
+[node name="WallWindow17" parent="." instance=ExtResource("21")]
+position = Vector3(12, 9, -138)
+
+[node name="WallWindow18" parent="." instance=ExtResource("21")]
+position = Vector3(12, 9, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="WallWindow19" parent="." instance=ExtResource("21")]
+position = Vector3(7.5, 9, -130.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="WallWindow20" parent="." instance=ExtResource("21")]
+position = Vector3(19.5, 9, -130.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor77" parent="." instance=ExtResource("1")]
+position = Vector3(15, 9, -127.5)
+
+[node name="Ceiling37" parent="." instance=ExtResource("20")]
+position = Vector3(15, 8.84, -127.5)
+
+[node name="Floor78" parent="." instance=ExtResource("1")]
+position = Vector3(15, 9, -130.5)
+
+[node name="Ceiling38" parent="." instance=ExtResource("20")]
+position = Vector3(15, 8.84, -130.5)
+
+[node name="Floor79" parent="." instance=ExtResource("1")]
+position = Vector3(15, 9, -133.5)
+
+[node name="Ceiling39" parent="." instance=ExtResource("20")]
+position = Vector3(15, 8.84, -133.5)
+
+[node name="Floor80" parent="." instance=ExtResource("1")]
+position = Vector3(15, 9, -136.5)
+
+[node name="Ceiling40" parent="." instance=ExtResource("20")]
+position = Vector3(15, 8.84, -136.5)
+
+[node name="WallWindow21" parent="." instance=ExtResource("21")]
+position = Vector3(15, 9, -138)
+
+[node name="WallWindow22" parent="." instance=ExtResource("21")]
+position = Vector3(15, 9, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="WallWindow23" parent="." instance=ExtResource("21")]
+position = Vector3(7.5, 9, -133.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="WallWindow24" parent="." instance=ExtResource("21")]
+position = Vector3(19.5, 9, -133.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor81" parent="." instance=ExtResource("1")]
+position = Vector3(18, 9, -127.5)
+
+[node name="Ceiling41" parent="." instance=ExtResource("20")]
+position = Vector3(18, 8.84, -127.5)
+
+[node name="Floor82" parent="." instance=ExtResource("1")]
+position = Vector3(18, 9, -136.5)
+
+[node name="Ceiling42" parent="." instance=ExtResource("20")]
+position = Vector3(18, 8.84, -136.5)
+
+[node name="Wall53" parent="." instance=ExtResource("2")]
+position = Vector3(18, 9, -138)
+
+[node name="Wall54" parent="." instance=ExtResource("2")]
+position = Vector3(18, 9, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Wall55" parent="." instance=ExtResource("2")]
+position = Vector3(7.5, 9, -136.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Wall56" parent="." instance=ExtResource("2")]
+position = Vector3(19.5, 9, -136.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Pillar18" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 9, -126)
+
+[node name="Pillar19" parent="." instance=ExtResource("5")]
+position = Vector3(7.5, 9, -138)
+
+[node name="Pillar20" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 9, -126)
+
+[node name="Pillar21" parent="." instance=ExtResource("5")]
+position = Vector3(19.5, 9, -138)
+
+[node name="StairsLong4" parent="." instance=ExtResource("17")]
+position = Vector3(9, 9, -129)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Pillar22" parent="." instance=ExtResource("5")]
+position = Vector3(13.5, 9, -132)
+
+[node name="Banner6" parent="." instance=ExtResource("27")]
+position = Vector3(12, 9.5, -138)
+
+[node name="TorchWall6" parent="." instance=ExtResource("4")]
+position = Vector3(12, 10.9, -137.6)
+
+[node name="Banner7" parent="." instance=ExtResource("6")]
+position = Vector3(15, 9.5, -138)
+
+[node name="Chair1" parent="." instance=ExtResource("28")]
+position = Vector3(15, 9, -136.6)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Candles4" parent="." instance=ExtResource("19")]
+position = Vector3(14.4, 9, -131.6)
+
+[node name="Cache6" parent="." instance=ExtResource("9")]
+position = Vector3(15, 9, -128)
+table = ExtResource("8")
+
+[node name="Guard7" parent="." instance=ExtResource("11")]
+position = Vector3(12, 9.08, -133)
+rotation = Vector3(0, 3.14159265, 0)
+enemy_scene = ExtResource("10")
+
+[node name="LocationArea6" parent="." instance=ExtResource("13")]
+position = Vector3(13.5, 13.5, -132)
+region = "Донжон"
+display_name = "Крыша донжона"
+hunting = false
+part_id = &"part_3"
+
+[node name="Volume" type="CollisionShape3D" parent="LocationArea6"]
+shape = ExtResource("15")
+
+[node name="Floor83" parent="." instance=ExtResource("1")]
+position = Vector3(9, 12, -127.5)
+
+[node name="Ceiling43" parent="." instance=ExtResource("20")]
+position = Vector3(9, 11.84, -127.5)
+
+[node name="Floor84" parent="." instance=ExtResource("1")]
+position = Vector3(9, 12, -136.5)
+
+[node name="Ceiling44" parent="." instance=ExtResource("20")]
+position = Vector3(9, 11.84, -136.5)
+
+[node name="Parapet7" parent="." instance=ExtResource("3")]
+position = Vector3(9, 12, -138)
+
+[node name="Parapet8" parent="." instance=ExtResource("3")]
+position = Vector3(9, 12, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Parapet9" parent="." instance=ExtResource("3")]
+position = Vector3(7.5, 12, -127.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet10" parent="." instance=ExtResource("3")]
+position = Vector3(19.5, 12, -127.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor85" parent="." instance=ExtResource("1")]
+position = Vector3(12, 12, -127.5)
+
+[node name="Ceiling45" parent="." instance=ExtResource("20")]
+position = Vector3(12, 11.84, -127.5)
+
+[node name="Floor86" parent="." instance=ExtResource("1")]
+position = Vector3(12, 12, -130.5)
+
+[node name="Ceiling46" parent="." instance=ExtResource("20")]
+position = Vector3(12, 11.84, -130.5)
+
+[node name="Floor87" parent="." instance=ExtResource("1")]
+position = Vector3(12, 12, -133.5)
+
+[node name="Ceiling47" parent="." instance=ExtResource("20")]
+position = Vector3(12, 11.84, -133.5)
+
+[node name="Floor88" parent="." instance=ExtResource("1")]
+position = Vector3(12, 12, -136.5)
+
+[node name="Ceiling48" parent="." instance=ExtResource("20")]
+position = Vector3(12, 11.84, -136.5)
+
+[node name="Parapet11" parent="." instance=ExtResource("3")]
+position = Vector3(12, 12, -138)
+
+[node name="Parapet12" parent="." instance=ExtResource("3")]
+position = Vector3(12, 12, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Parapet13" parent="." instance=ExtResource("3")]
+position = Vector3(7.5, 12, -130.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet14" parent="." instance=ExtResource("3")]
+position = Vector3(19.5, 12, -130.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor89" parent="." instance=ExtResource("1")]
+position = Vector3(15, 12, -127.5)
+
+[node name="Ceiling49" parent="." instance=ExtResource("20")]
+position = Vector3(15, 11.84, -127.5)
+
+[node name="Floor90" parent="." instance=ExtResource("1")]
+position = Vector3(15, 12, -130.5)
+
+[node name="Ceiling50" parent="." instance=ExtResource("20")]
+position = Vector3(15, 11.84, -130.5)
+
+[node name="Floor91" parent="." instance=ExtResource("1")]
+position = Vector3(15, 12, -133.5)
+
+[node name="Ceiling51" parent="." instance=ExtResource("20")]
+position = Vector3(15, 11.84, -133.5)
+
+[node name="Floor92" parent="." instance=ExtResource("1")]
+position = Vector3(15, 12, -136.5)
+
+[node name="Ceiling52" parent="." instance=ExtResource("20")]
+position = Vector3(15, 11.84, -136.5)
+
+[node name="Parapet15" parent="." instance=ExtResource("3")]
+position = Vector3(15, 12, -138)
+
+[node name="Parapet16" parent="." instance=ExtResource("3")]
+position = Vector3(15, 12, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Parapet17" parent="." instance=ExtResource("3")]
+position = Vector3(7.5, 12, -133.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet18" parent="." instance=ExtResource("3")]
+position = Vector3(19.5, 12, -133.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Floor93" parent="." instance=ExtResource("1")]
+position = Vector3(18, 12, -127.5)
+
+[node name="Ceiling53" parent="." instance=ExtResource("20")]
+position = Vector3(18, 11.84, -127.5)
+
+[node name="Floor94" parent="." instance=ExtResource("1")]
+position = Vector3(18, 12, -130.5)
+
+[node name="Ceiling54" parent="." instance=ExtResource("20")]
+position = Vector3(18, 11.84, -130.5)
+
+[node name="Floor95" parent="." instance=ExtResource("1")]
+position = Vector3(18, 12, -133.5)
+
+[node name="Ceiling55" parent="." instance=ExtResource("20")]
+position = Vector3(18, 11.84, -133.5)
+
+[node name="Floor96" parent="." instance=ExtResource("1")]
+position = Vector3(18, 12, -136.5)
+
+[node name="Ceiling56" parent="." instance=ExtResource("20")]
+position = Vector3(18, 11.84, -136.5)
+
+[node name="Parapet19" parent="." instance=ExtResource("3")]
+position = Vector3(18, 12, -138)
+
+[node name="Parapet20" parent="." instance=ExtResource("3")]
+position = Vector3(18, 12, -126)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Parapet21" parent="." instance=ExtResource("3")]
+position = Vector3(7.5, 12, -136.5)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="Parapet22" parent="." instance=ExtResource("3")]
+position = Vector3(19.5, 12, -136.5)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="Merlon1" parent="." instance=ExtResource("29")]
+position = Vector3(7.5, 12, -126)
+
+[node name="Merlon2" parent="." instance=ExtResource("29")]
+position = Vector3(7.5, 12, -138)
+
+[node name="Merlon3" parent="." instance=ExtResource("29")]
+position = Vector3(19.5, 12, -126)
+
+[node name="Merlon4" parent="." instance=ExtResource("29")]
+position = Vector3(19.5, 12, -138)
+
+[node name="Flagpole1" parent="." instance=ExtResource("31")]
+position = Vector3(13.5, 12, -132)
+data = ExtResource("30")
+
+[node name="WavePoint0" type="Marker3D" parent="Flagpole1"]
+position = Vector3(1.5, -3, 4)
+
+[node name="WavePoint1" type="Marker3D" parent="Flagpole1"]
+position = Vector3(-1.5, -3, 4.5)
+
+[node name="WavePoint2" type="Marker3D" parent="Flagpole1"]
+position = Vector3(0, -6, 4)
+
+[node name="WavePoint3" type="Marker3D" parent="Flagpole1"]
+position = Vector3(1, -9, 4)
+
+[node name="MapRevealArea1" parent="." instance=ExtResource("32")]
+position = Vector3(13.5, 13.5, -132)
+reveal_size = Vector2(36, 36)
+
+[node name="Shape" type="CollisionShape3D" parent="MapRevealArea1"]
+shape = ExtResource("33")

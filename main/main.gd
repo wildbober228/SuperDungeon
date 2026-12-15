@@ -26,6 +26,8 @@ var enemy_filter: PackedStringArray = []
 var _sortie: Sortie = Sortie.FRESH
 var _sortie_timer: float = 0.0
 var _quitting := false
+var _campaign := preload("res://systems/game_state/campaign.gd").new()
+var _save_in := 20.0
 
 @onready var _level_root: Node3D = %Level
 @onready var _players: Node3D = %Players
@@ -54,10 +56,17 @@ func request_quit() -> void:
 
 func _finish_quit() -> void:
 	# Убираем источники звука до остановки микшера, включая сетевые голоса.
-	Net.leave()
+	_close_campaign()
 	_hud.visible = false
+	for sound in _hud.find_children("*", "AudioStreamPlayer", true, false):
+		sound.stop()
+	# Снимаем пробы с очереди рендера до удаления их 3D-сценария.
+	for probe in _level_root.find_children("*", "ReflectionProbe", true, false):
+		probe.visible = false
+	await get_tree().process_frame
+	Net.leave()
 	_clear_world()
-	await get_tree().create_timer(0.15).timeout
+	await get_tree().create_timer(0.25, true, false, true).timeout
 	get_tree().quit()
 
 
@@ -68,6 +77,7 @@ func _ready() -> void:
 	_enemies.add_to_group("enemies_root")
 	_player_spawner.spawn_function = _create_player
 	Net.hosted.connect(_on_hosted)
+	GameState.liberated_changed.connect(_save_after_flag)
 	Net.joined.connect(_on_joined)
 	Net.player_registered.connect(_spawn_player)
 	Net.player_left.connect(_despawn_player)
@@ -82,6 +92,12 @@ func _on_hosted() -> void:
 	GameState.reset()
 	MapState.reset()
 	GameState.sortie = 1
+	# Автотесты --host не должны перезаписывать реальную кампанию.
+	var args := OS.get_cmdline_user_args()
+	if start_level.resource_path == "res://levels/world/world.tscn" and (not args.has("--host") or args.has("--campaign")):
+		_campaign.start(_main_menu.pending_campaign)
+		_main_menu.pending_campaign = {}
+		_save_in = 20.0
 	_sortie = Sortie.FRESH
 	var level := start_level.instantiate() as Level
 	_level_root.add_child(level, true)
@@ -113,7 +129,31 @@ func _spawn_loot() -> void:
 		point.spawn_loot(_item_spawner, part.liberated_loot_factor if part and part.is_liberated() else 1.0)
 
 
+func _save_after_flag() -> void:
+	if _campaign.active:
+		_save_in = 0.0
+
+
+func _save_campaign() -> void:
+	var err := _campaign.save(_players)
+	if err != OK:
+		push_error("Сохранение: " + error_string(err))
+		_hud.show_notice("Не удалось сохранить кампанию")
+
+
+func _close_campaign() -> void:
+	if _campaign.active:
+		_save_campaign()
+		_campaign.active = false
+		_campaign.party.clear()
+
+
 func _physics_process(delta: float) -> void:
+	if _campaign.active:
+		_save_in -= delta
+		if _save_in <= 0.0:
+			_save_campaign()
+			_save_in = 20.0
 	if _sortie != Sortie.IN_CASTLE or not multiplayer.is_server():
 		return
 	_sortie_timer -= delta
@@ -144,6 +184,7 @@ func _restock_castle() -> void:
 		if not HubArea.contains(get_tree(), item):
 			item.queue_free()
 	if restock_enemies:
+		GameState.defeated.clear()
 		for enemy in _enemies.get_children():
 			enemy.queue_free()
 		if spawn_enemies:
@@ -162,8 +203,10 @@ func _spawn_player(peer_id: int) -> void:
 	if not multiplayer.is_server() or _players.has_node(str(peer_id)):
 		return
 	var spawn := _spawn_transform(_players.get_child_count())
-	_player_spawner.spawn({"id": peer_id, "name": Net.players.get(peer_id, "Игрок"),
-		"position": spawn.origin, "yaw": spawn.basis.get_euler().y})
+	var spawned := _player_spawner.spawn({"id": peer_id, "name": Net.players.get(peer_id, "Игрок"),
+		"position": spawn.origin, "yaw": spawn.basis.get_euler().y}) as Player
+	if spawned:
+		_campaign.restore(spawned)
 
 
 ## Вызывается у всех пиров с одинаковыми данными от хоста.
@@ -181,6 +224,7 @@ func _create_player(data: Dictionary) -> Node:
 func _despawn_player(peer_id: int) -> void:
 	var player := _players.get_node_or_null(str(peer_id))
 	if player:
+		_campaign.remember(player)
 		player.queue_free()
 
 
@@ -190,6 +234,7 @@ func _spawn_transform(index: int) -> Transform3D:
 
 
 func _return_to_menu(reason: String) -> void:
+	_close_campaign()
 	_clear_world()
 	_hud.visible = false
 	_pause_menu.visible = false
@@ -199,5 +244,6 @@ func _return_to_menu(reason: String) -> void:
 func _clear_world() -> void:
 	for container: Node in [_projectiles, _corpses, _items, _enemies, _players, _level_root]:
 		for child in container.get_children():
-			container.remove_child(child)
+			if not _quitting:
+				container.remove_child(child)
 			child.queue_free()

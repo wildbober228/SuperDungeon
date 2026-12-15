@@ -10,8 +10,8 @@ enum Layer { SURFACE, UNDERGROUND }
 
 ## Мировые x, z левого верхнего (северо-западного) угла карты и её размер, м.
 ## Должны совпадать с подложками ui/map/map_*.png (tools/map_bake.gd).
-@export var origin := Vector2(-45.0, -100.0)
-@export var size := Vector2(120.0, 140.0)
+@export var origin := Vector2(-57.0, -142.0)
+@export var size := Vector2(156.0, 182.0)
 ## Сторона клетки, м.
 @export var cell: float = 2.0
 ## Игрок открывает карту вокруг себя на столько метров.

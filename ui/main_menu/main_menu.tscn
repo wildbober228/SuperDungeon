@@ -107,6 +107,13 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 12
 
+[node name="ContinueButton" type="Button" parent="Root/Margin/VBox/Panel/Form/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 64)
+size_flags_horizontal = 3
+text = "Продолжить"
+
 [node name="HostButton" type="Button" parent="Root/Margin/VBox/Panel/Form/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
@@ -152,6 +159,12 @@ visible = false
 custom_minimum_size = Vector2(760, 0)
 layout_mode = 2
 script = ExtResource("4_3c04x")
+
+[node name="ConfirmNew" type="ConfirmationDialog" parent="."]
+title = "Новая кампания"
+dialog_text = "Начать заново? Текущая кампания будет заменена."
+ok_button_text = "Начать заново"
+cancel_button_text = "Отмена"
 
 [connection signal="pressed" from="Root/Margin/VBox/Panel/Form/Buttons/HostButton" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="Root/Margin/VBox/Panel/Form/Buttons/JoinButton" to="." method="_on_join_pressed"]

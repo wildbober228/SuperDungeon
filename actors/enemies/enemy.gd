@@ -382,6 +382,8 @@ func _stun(seconds: float) -> void:
 
 
 func _die() -> void:
+	if has_meta("spawn_key"):
+		GameState.defeated[get_meta("spawn_key")] = true
 	if _state == State.CLINCH:
 		EnemyCombat.release_clinch(self, _target)
 	_set_state(State.DEAD)

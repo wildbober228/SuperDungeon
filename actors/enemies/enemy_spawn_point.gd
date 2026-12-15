@@ -17,8 +17,16 @@ func _ready() -> void:
 
 
 func spawn_into(container: Node) -> void:
+	var level := get_tree().get_first_node_in_group("level")
 	for i in count:
+		var key := ""
+		if level and respawn_delay <= 0.0:
+			key = "%s/%d" % [level.get_path_to(self), i]
+			if GameState.defeated.has(key):
+				continue
 		var enemy := enemy_scene.instantiate() as Node3D
+		if not key.is_empty():
+			enemy.set_meta("spawn_key", key)
 		var angle := TAU * i / maxf(count, 1) + randf() * 0.5
 		var offset := Vector3(cos(angle), 0.0, sin(angle)) * (radius * sqrt(randf()) if count > 1 else 0.0)
 		enemy.position = global_position + offset

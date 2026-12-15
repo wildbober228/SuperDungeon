@@ -66,7 +66,8 @@ for cz in (-55.5, -64.5):
     g.edge((42, cz), (39, cz), "window")
 for cx in (42, 54, 60):
     g.edge((cx, -70.5), (cx, -73.5), "arched")
-for cx in (39, 45, 51, 57):
+g.edge((45, -82.5), (45, -85.5), "door")  # северный спуск в катакомбы
+for cx in (39, 51, 57):
     g.edge((cx, -82.5), (cx, -85.5), "arched")
 for cz in (-76.5, -79.5):
     g.edge((63, cz), (66, cz), "arched")

@@ -11,7 +11,7 @@ extends Control
 @export var surface_texture: Texture2D
 @export var underground_texture: Texture2D
 @export var surface_title: String = "Карта замка — поверхность"
-@export var underground_title: String = "Карта замка — погреба"
+@export var underground_title: String = "Погреба и катакомбы"
 
 var _layer: MapState.Layer = MapState.Layer.SURFACE
 var _masks: Dictionary[int, ImageTexture] = {}

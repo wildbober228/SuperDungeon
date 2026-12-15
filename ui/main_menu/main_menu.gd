@@ -2,6 +2,10 @@ extends CanvasLayer
 ## Главное меню: имя, IP хоста, порт, «Создать игру» / «Подключиться».
 ## Имя, IP и порт запоминаются в user://settings.cfg.
 
+const Campaign := preload("res://systems/game_state/campaign.gd")
+var pending_campaign := {}
+@onready var _continue: Button = %ContinueButton
+
 const SETTINGS_PATH: String = "user://settings.cfg"
 
 @onready var _name_edit: LineEdit = %NameEdit
@@ -15,6 +19,8 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 
 
 func _ready() -> void:
+	_continue.pressed.connect(_continue_game)
+	$ConfirmNew.confirmed.connect(_host_new)
 	_load_settings()
 	Net.hosted.connect(_on_session_started)
 	Net.joined.connect(_on_session_started)
@@ -25,6 +31,8 @@ func _ready() -> void:
 
 func show_menu(message: String) -> void:
 	visible = true
+	_continue.visible = Campaign.exists()
+	_host_button.text = "Новая игра" if _continue.visible else "Создать игру"
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_set_busy(false)
 	if message.is_empty():
@@ -34,6 +42,26 @@ func show_menu(message: String) -> void:
 
 
 func _on_host_pressed() -> void:
+	if Campaign.exists():
+		$ConfirmNew.popup_centered()
+	else:
+		_host_new()
+
+
+func _host_new() -> void:
+	pending_campaign = {}
+	_start_host()
+
+
+func _continue_game() -> void:
+	pending_campaign = Campaign.read_campaign()
+	if pending_campaign.is_empty():
+		_status.text = "Сохранение не читается. Файлы оставлены без изменений."
+		return
+	_start_host()
+
+
+func _start_host() -> void:
 	_save_settings()
 	if Net.host(_name_edit.text, _port()) != OK:
 		_status.text = "Не удалось создать игру: порт %d занят?" % _port()
@@ -71,6 +99,7 @@ func _on_join_failed(reason: String) -> void:
 
 
 func _set_busy(busy: bool) -> void:
+	_continue.disabled = busy
 	_host_button.disabled = busy
 	_join_button.disabled = busy
 

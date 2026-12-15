@@ -51,8 +51,20 @@ func _ready() -> void:
 	if multiplayer.is_server() and _part and _part.is_liberated():
 		progress = 1.0
 		state = State.RAISED
+	if _part and _part.part_id == &"part_3":
+		GameState.liberated_changed.connect(_update_final_prompt)
+		_update_final_prompt()
 	_update_banner()
 	_update_state(state)
+
+
+func _locked() -> bool:
+	return _part != null and _part.part_id == &"part_3" and not (
+		"part_1" in GameState.liberated_parts and "part_2" in GameState.liberated_parts)
+
+
+func _update_final_prompt() -> void:
+	_interactable.prompt = "Сначала поднимите оба флага замка" if _locked() else "Держать — поднять последнее знамя"
 
 
 func get_part_name() -> String:
@@ -60,7 +72,7 @@ func get_part_name() -> String:
 
 
 func _on_hold_changed(peer_id: int, holding: bool) -> void:
-	if holding and state != State.RAISED:
+	if holding and state != State.RAISED and not _locked():
 		_holders[peer_id] = true
 	else:
 		_holders.erase(peer_id)
@@ -166,8 +178,20 @@ func _raise() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _announce(part_id: StringName, part_name: String) -> void:
-	_bell_sound.play()
 	Events.part_liberated.emit(part_id, part_name)
+	if part_id == &"part_3":
+		# Три удара за три знамени. Звучат локально на каждом пире.
+		var chime := create_tween()
+		for pitch in [0.75, 0.94, 1.12]:
+			chime.tween_callback(_ring.bind(pitch))
+			chime.tween_interval(0.85)
+	else:
+		_ring(1.0)
+
+
+func _ring(pitch: float) -> void:
+	_bell_sound.pitch_scale = pitch
+	_bell_sound.play()
 
 
 func _update_banner() -> void:

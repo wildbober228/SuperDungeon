@@ -1,9 +1,9 @@
 extends SceneTree
 # Подложка карты: вид сверху ортокамерой на world.tscn без потолков, крыш и верхних этажей.
-# Прямоугольник — как в MapState (origin, size), 8 пикселей на метр. Свет ровный сверху, без теней.
+# Прямоугольник — как в MapState (origin, size), пропорции 6:7. Свет ровный сверху, без теней.
 # redot --path . --resolution 960x1120 -s /home/wildbober/ForDanikProd/tools/map_bake.gd -- \
 #   --out=/home/wildbober/ForDanikProd/ui/map/map_surface.png
-# Слой подземелий: --layer=under --out=…/ui/map/map_under.png (видны только погреба, узел Cellars).
+# Слой подземелий: --layer=under --out=…/ui/map/map_under.png (погреба и катакомбы).
 # Потом: redot --headless --path . --import
 
 ## Узлы с такими началами имён прячем: сверху они закрывают комнаты.
@@ -31,16 +31,21 @@ func _run() -> void:
 	await process_frame
 	var under: bool = args.get("layer", "") == "under"
 	var cellars := world.find_child("Cellars", true, false) as Node3D
+	var cat := world.find_child("Catacombs", true, false) as Node3D
+	var keep := world.find_child("Donjon", true, false) as Node3D
 	var hidden := 0
 	for node in world.find_children("*", "Node3D", true, false):
 		var n := String(node.name)
 		var in_cellars := cellars != null and (node == cellars or cellars.is_ancestor_of(node))
+		in_cellars = in_cellars or (cat != null and (node == cat or cat.is_ancestor_of(node)))
 		var hide: bool = node is Light3D or node is WorldEnvironment or node is ReflectionProbe or node is FogVolume \
 			or HIDE_PREFIXES.any(func(p: String) -> bool: return n.begins_with(p))
-		# Поверхность — без погребов (провалы видны тёмными), подземелья — только погреба.
+		# Поверхность — без погребов (провалы видны тёмными), подземелья — погреба и катакомбы.
 		if under and node is VisualInstance3D and not in_cellars:
 			hide = true
-		if not under and node == cellars:
+		if keep and keep.is_ancestor_of(node) and node.global_position.y >= 2.95:
+			hide = true
+		if not under and (node == cellars or node == cat):
 			hide = true
 		if hide:
 			node.visible = false

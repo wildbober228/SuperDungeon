@@ -233,6 +233,9 @@ func _capture_near(player: Player) -> Flagpole:
 func _on_part_liberated(_part_id: StringName, part_name: String) -> void:
 	_announce.text = "Флаг поднят!\n%s — часть освобождена" % part_name
 	_announce_left = announce_time
+	if _part_id == &"part_3":
+		_announce.text = "Победа! Замок отбит\nТри знамени подняты"
+		_announce_left = 12.0
 
 
 ## Кто сейчас говорит: свой микрофон и имена остальных.
