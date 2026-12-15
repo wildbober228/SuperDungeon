@@ -6,7 +6,7 @@
 
 [node name="TorchWall" type="Node3D"]
 
-[node name="Light" type="OmniLight3D" parent="."]
+[node name="Light" type="OmniLight3D" parent="." node_paths=PackedStringArray("flame")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.32)
 light_color = Color(1, 0.6, 0.3, 1)
 light_energy = 2.5
@@ -17,6 +17,7 @@ distance_fade_shadow = 14.0
 distance_fade_length = 8.0
 omni_range = 6.0
 script = ExtResource("2_1rq37")
+flame = NodePath("../Flame")
 
 [node name="Flame" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.28)

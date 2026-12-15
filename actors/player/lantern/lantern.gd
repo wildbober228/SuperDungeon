@@ -17,6 +17,7 @@ extends Node3D
 var _energy: float = 3.0
 var _fraction: float = 1.0
 var _time: float = 0.0
+var _base_color: Color
 var _noise := FastNoiseLite.new()
 var _horror_near: float = 0.0
 var _horror_check: float = 0.0
@@ -26,6 +27,7 @@ var _horror_check: float = 0.0
 
 func _ready() -> void:
 	_energy = _light.light_energy
+	_base_color = _light.light_color
 	_noise.frequency = 1.0
 	_time = randf() * 100.0
 
@@ -45,13 +47,17 @@ func _process(delta: float) -> void:
 	_light.visible = _fraction > 0.0
 	if _fraction <= 0.0:
 		return
-	var energy := _energy
-	if _fraction < low_fraction:
-		_time += delta * flicker_speed
-		var dim := _fraction / low_fraction
-		var flicker := 1.0 + _noise.get_noise_1d(_time) * flicker_amplitude * (1.0 - dim)
-		energy *= lerpf(min_dim, 1.0, dim) * maxf(flicker, 0.1)
-	_light.light_energy = energy * _horror_dim(delta)
+	# Один ход времени: нехватка масла не ускоряет сигнал опасности.
+	_time += delta
+	var low := 1.0 - clampf(_fraction / maxf(low_fraction, 0.001), 0.0, 1.0)
+	var flutter := _noise.get_noise_1d(_time * 1.8) * 0.035
+	if low > 0.0:
+		flutter += _noise.get_noise_1d(_time * flicker_speed) * flicker_amplitude * low
+	var danger := _horror_dim(delta)
+	# Догорающий фитиль краснеет, близость существа обесцвечивает свет.
+	var fire := _base_color.lerp(Color(1.0, 0.39, 0.13), low)
+	_light.light_color = fire.lerp(Color(0.65, 0.78, 1.0), (1.0 - danger) * 0.55)
+	_light.light_energy = _energy * lerpf(1.0, min_dim, low) * maxf(1.0 + flutter, 0.1) * danger
 
 
 ## Множитель яркости от близости хоррор-моба: пламя вздрагивает и проседает.
@@ -63,6 +69,5 @@ func _horror_dim(delta: float) -> float:
 		_horror_near = clampf(1.0 - distance / horror_range, 0.0, 1.0)
 	if _horror_near <= 0.0:
 		return 1.0
-	_time += delta * horror_flicker_speed
-	var dip := maxf(_noise.get_noise_1d(_time * 1.7 + 50.0), 0.0) * 2.0
+	var dip := maxf(_noise.get_noise_1d(_time * horror_flicker_speed * 1.7 + 50.0), 0.0) * 2.0
 	return 1.0 - clampf(dip, 0.0, 1.0) * horror_flicker * sqrt(_horror_near)
