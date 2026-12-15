@@ -49,6 +49,9 @@ func _exit_tree() -> void:
 	if _peer_id == 0:
 		return
 	Voice.unregister_speaker(_peer_id, self)
+	stop()
+	_playback = null
+	bus = &"Voice"
 	var index := AudioServer.get_bus_index(_bus_name)
 	if index >= 0:
 		AudioServer.remove_bus(index)

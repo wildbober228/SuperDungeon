@@ -30,6 +30,8 @@ func _on_interacted(_peer_id: int) -> void:
 
 
 func _animate() -> void:
+	$Creak.pitch_scale = 0.9 if is_open else 0.75
+	$Creak.play()
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

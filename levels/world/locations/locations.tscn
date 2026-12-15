@@ -1,5 +1,11 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=43 format=3]
 
+[ext_resource type="Script" path="res://levels/pieces/location_area/room_sound.gd" id="room_fx"]
+[ext_resource type="AudioStream" path="res://assets/sounds/castle/drop.wav" id="drop"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/creak3.ogg" id="beam"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_impact/Audio/footstep_concrete_003.ogg" id="steps"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/chain_02.ogg" id="chain"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/book_02.ogg" id="book"]
 [ext_resource type="PackedScene" path="res://levels/pieces/location_area/location_area.tscn" id="1_haxta"]
 [ext_resource type="Script" path="res://levels/pieces/location_area/location_area.gd" id="2_88ynl"]
 [ext_resource type="Shape3D" path="res://levels/world/locations/box_100x36x69.tres" id="3_88ynl"]
@@ -748,3 +754,123 @@ part_id = &"part_2"
 [node name="Box1" type="CollisionShape3D" parent="Belfry5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 19.7, -60)
 shape = ExtResource("16_b5g33")
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Cistern"]
+position = Vector3(42, -2.5, -59)
+stream = ExtResource("drop")
+volume_db = -10.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(2.5, 6)
+beats = 1
+base_pitch = 1
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Crypt"]
+position = Vector3(-12, -2.7, -65)
+stream = ExtResource("steps")
+volume_db = -13.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(14, 26)
+beats = 3
+base_pitch = 0.82
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Wine"]
+position = Vector3(6, -2, -62)
+stream = ExtResource("drop")
+volume_db = -10.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(2.5, 6)
+beats = 1
+base_pitch = 1
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Dungeon"]
+position = Vector3(-4, -2, -88)
+stream = ExtResource("chain")
+volume_db = -19.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(12, 24)
+beats = 1
+base_pitch = 0.67
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Hall"]
+position = Vector3(-3, 3, -58)
+stream = ExtResource("beam")
+volume_db = -16.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(9, 17)
+beats = 1
+base_pitch = 0.72
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Kitchen"]
+position = Vector3(-19, 2, -56)
+stream = ExtResource("beam")
+volume_db = -16.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(9, 17)
+beats = 1
+base_pitch = 0.72
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Barracks"]
+position = Vector3(51, 0.3, -46)
+stream = ExtResource("steps")
+volume_db = -13.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(14, 26)
+beats = 3
+base_pitch = 0.82
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Chapel"]
+position = Vector3(49, 3, -77)
+stream = ExtResource("chain")
+volume_db = -19.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(12, 24)
+beats = 1
+base_pitch = 0.67
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Library"]
+position = Vector3(68, 1, -78)
+stream = ExtResource("book")
+volume_db = -16.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(12, 20)
+beats = 1
+base_pitch = 0.88
+
+[node name="Ambience" type="AudioStreamPlayer3D" parent="Infirmary"]
+position = Vector3(69, 2, -45)
+stream = ExtResource("beam")
+volume_db = -16.0
+unit_size = 4.5
+max_distance = 18.0
+bus = &"Ambient"
+script = ExtResource("room_fx")
+interval = Vector2(9, 17)
+beats = 1
+base_pitch = 0.72

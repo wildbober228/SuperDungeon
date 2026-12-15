@@ -10,7 +10,7 @@ extends CharacterBody3D
 signal left(reason: Leave)
 
 ## Новые состояния — только в конец: anim_state уходит по сети числом.
-enum State { EMERGE, STALK, FREEZE, RETREAT, SCREAM, CHARGE, GRAB, FLEE, DRAG, ENTER }
+enum State { EMERGE, STALK, FREEZE, RETREAT, SCREAM, CHARGE, GRAB, FLEE, DRAG, ENTER, LISTEN }
 enum Leave { RETREATED, FLED, DRAGGED, LOST }
 
 const GROUP := &"horrors"
@@ -91,6 +91,7 @@ var _anim_started: bool = false
 var _anim_time: float = 0.0
 var _flinch: float = 0.0
 var _last_position: Vector3
+var _listened := false
 var _step_left: float = 0.0
 var _model_lift: float = 0.0
 var _skeleton: Skeleton3D
@@ -194,7 +195,7 @@ static func nearest_distance(tree: SceneTree, point: Vector3) -> float:
 
 ## Хост: охота кончилась — уйти в нору и не возвращаться (если никого не держит).
 func give_up() -> void:
-	if _state == State.STALK or _state == State.FREEZE or _state == State.RETREAT:
+	if _state in [State.STALK, State.LISTEN, State.FREEZE, State.RETREAT]:
 		_go_home(Leave.LOST)
 
 
@@ -242,8 +243,21 @@ func _physics_process(delta: float) -> void:
 				_set_state(State.FREEZE)
 			elif _distance_to_target() <= data.grab_range:
 				_grab()
+			elif not _listened and _distance_to_target() <= 5.5 and absf(target.global_position.y - global_position.y) < 1.5:
+				# Один раз за охоту шаги обрываются и слышен вдох за спиной.
+				_listened = true
+				_set_state(State.LISTEN)
 			else:
 				move = _navigate(target.global_position, data.stalk_speed, delta)
+		State.LISTEN:
+			if not _target_ok():
+				_go_home(Leave.LOST)
+			elif seen:
+				_set_state(State.FREEZE)
+			elif _timer >= 0.65:
+				_set_state(State.STALK)
+			else:
+				_turn_towards(target.global_position, delta)
 		State.FREEZE:
 			_update_anger(seen, delta)
 			if not _target_ok():
@@ -478,7 +492,7 @@ func _process(delta: float) -> void:
 func _update_steps() -> void:
 	var moved := global_position.distance_to(_last_position)
 	_last_position = global_position
-	if anim_state == State.EMERGE or anim_state == State.ENTER or moved > 2.0:
+	if anim_state in [State.EMERGE, State.ENTER, State.LISTEN, State.FREEZE] or moved > 2.0:
 		return
 	_step_left -= moved
 	if _step_left <= 0.0:
@@ -504,6 +518,10 @@ func _apply_animation() -> void:
 			_crawl_sound.play()
 		State.STALK:
 			_anim.play(stalk_animation, 0.3, data.stalk_speed / stalk_animation_speed)
+		State.LISTEN:
+			_anim.pause()
+			_step_sound.stop()
+			$Breath.play()
 		State.FREEZE:
 			# Замер посреди шага.
 			_anim.pause()

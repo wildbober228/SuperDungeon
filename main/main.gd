@@ -25,6 +25,7 @@ var enemy_filter: PackedStringArray = []
 
 var _sortie: Sortie = Sortie.FRESH
 var _sortie_timer: float = 0.0
+var _quitting := false
 
 @onready var _level_root: Node3D = %Level
 @onready var _players: Node3D = %Players
@@ -39,7 +40,30 @@ var _sortie_timer: float = 0.0
 @onready var _hud: CanvasLayer = %Hud
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
+		request_quit()
+
+
+func request_quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	_finish_quit.call_deferred()
+
+
+func _finish_quit() -> void:
+	# Убираем источники звука до остановки микшера, включая сетевые голоса.
+	Net.leave()
+	_hud.visible = false
+	_clear_world()
+	await get_tree().create_timer(0.15).timeout
+	get_tree().quit()
+
+
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
+	_pause_menu.quit_requested.connect(request_quit)
 	GameSettings.load_and_apply()
 	_enemies.add_to_group("enemies_root")
 	_player_spawner.spawn_function = _create_player

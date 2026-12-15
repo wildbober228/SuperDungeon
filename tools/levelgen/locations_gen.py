@@ -114,6 +114,27 @@ for region, node, title, boxes, (y0, y1) in LOCS:
         b.add(S, node, "CollisionShape3D", f"Box{k + 1}",
               pos=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), shape=shapes[key])
 
+# Источники звука остаются детьми локаций при пересборке мира.
+sounds = {
+    "drop": ("castle/drop.wav", -10, 1.0, 2.5, 6, 1),
+    "step": ("kenney_impact/Audio/footstep_concrete_003.ogg", -13, 0.82, 14, 26, 3),
+    "chain": ("oga_80_rpg/chain_02.ogg", -19, 0.67, 12, 24, 1),
+    "beam": ("kenney_rpg/Audio/creak3.ogg", -16, 0.72, 9, 17, 1),
+    "book": ("oga_80_rpg/book_02.ogg", -16, 0.88, 12, 20, 1),
+}
+for room, cue, pos in [
+    ("Cistern", "drop", (42, -2.5, -59)), ("Crypt", "step", (-12, -2.7, -65)),
+    ("Wine", "drop", (6, -2, -62)), ("Dungeon", "chain", (-4, -2, -88)),
+    ("Hall", "beam", (-3, 3, -58)), ("Kitchen", "beam", (-19, 2, -56)),
+    ("Barracks", "step", (51, 0.3, -46)), ("Chapel", "chain", (49, 3, -77)),
+    ("Library", "book", (68, 1, -78)), ("Infirmary", "beam", (69, 2, -45)),
+]:
+    path, db, pitch, low, high, beats = sounds[cue]
+    b.add(S, room, "AudioStreamPlayer3D", "Ambience", pos=pos, stream="res://assets/sounds/" + path,
+          volume_db=db, unit_size=4.5, max_distance=18.0, bus="Ambient",
+          script="res://levels/pieces/location_area/room_sound.gd",
+          interval={"x":low, "y":high}, beats=beats, base_pitch=pitch)
+
 print("локаций:", len(LOCS), "форм:", len(shapes))
 if __name__ == "__main__" and "--dry" not in sys.argv:
     b.run("locations.json", "--batch")

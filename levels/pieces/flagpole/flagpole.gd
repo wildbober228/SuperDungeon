@@ -97,7 +97,12 @@ func _physics_process(delta: float) -> void:
 		if _wave_timer <= 0.0:
 			_wave_timer = data.wave_interval
 			_spawn_wave()
-	wave_in = ceili(maxf(_wave_timer, 0.0))
+	# При полном отряде не обещаем игроку волну, которой не будет.
+	var full := _wave_spawned.size() >= data.max_wave_alive
+	if full:
+		_prune_wave()
+		full = _wave_spawned.size() >= data.max_wave_alive
+	wave_in = -1 if full else ceili(maxf(_wave_timer, 0.0))
 
 
 func _players_near() -> bool:
@@ -109,8 +114,17 @@ func _players_near() -> bool:
 
 
 ## Хост: волна нежити у точек WavePoint*, мобы сразу идут на ближайшего игрока.
+func _prune_wave() -> void:
+	for i in range(_wave_spawned.size() - 1, -1, -1):
+		var enemy := _wave_spawned[i]
+		if not is_instance_valid(enemy) or enemy.is_dead():
+			_wave_spawned.remove_at(i)
+
+
 func _spawn_wave() -> void:
-	_wave_spawned = _wave_spawned.filter(func(e: Node) -> bool: return is_instance_valid(e) and not e.is_dead())
+	_prune_wave()
+	if _wave_spawned.size() >= data.max_wave_alive:
+		return
 	var points: Array[Node3D] = []
 	for child in get_children():
 		if child is Marker3D:

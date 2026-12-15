@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Пауза по Esc: освобождает мышь. Игра не останавливается — она сетевая.
 
 signal disconnect_requested
+signal quit_requested
 
 @onready var _address: Label = %Address
 @onready var _panel: Control = %Panel
@@ -45,4 +46,4 @@ func _on_disconnect_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	quit_requested.emit()

@@ -1,5 +1,6 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sounds/mixkit/single_zombie_breath.mp3" id="cue"]
 [ext_resource type="Script" path="res://actors/enemies/horror/horror.gd" id="1_4hw15"]
 [ext_resource type="Resource" path="res://resources/enemies/horror.tres" id="2_nxjy8"]
 [ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="3_mxd0c"]
@@ -118,3 +119,12 @@ bus = &"SFX"
 [node name="HitFx" type="Node" parent="." instance=ExtResource("21_rxq6a")]
 script = ExtResource("22_54f18")
 burst_scene = ExtResource("23_54f18")
+
+[node name="Breath" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.65, 0)
+stream = ExtResource("cue")
+volume_db = -13.0
+pitch_scale = 0.8
+unit_size = 3.0
+max_distance = 11.0
+bus = &"SFX"

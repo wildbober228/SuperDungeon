@@ -1,5 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_rpg/Audio/creak1.ogg" id="cue"]
 [ext_resource type="Script" path="res://levels/pieces/door/door.gd" id="1_xvgaa"]
 [ext_resource type="ArrayMesh" path="res://levels/pieces/wall_doorway/wall_doorway_mesh.res" id="2_fjk8a"]
 [ext_resource type="Shape3D" path="res://levels/pieces/wall_doorway/side_shape.tres" id="3_fuq2v"]
@@ -58,3 +59,12 @@ mesh = ExtResource("5_atau2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.615, 1.03, 0)
 shape = ExtResource("6_5m715")
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.6, 1.3, 0)
+stream = ExtResource("cue")
+volume_db = -12.0
+pitch_scale = 0.8
+unit_size = 3.0
+max_distance = 11.0
+bus = &"SFX"

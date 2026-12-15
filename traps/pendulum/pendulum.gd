@@ -30,7 +30,9 @@ func _physics_process(delta: float) -> void:
 	_pivot.rotation.x = deg_to_rad(data.amplitude) * side
 	# Свист — когда лезвие проходит низ.
 	if signf(side) != signf(_last_side):
-		_swing_sound.play()
+		var camera := get_viewport().get_camera_3d()
+		if camera and camera.global_position.distance_to(_swing_sound.global_position) < _swing_sound.max_distance:
+			_swing_sound.play()
 	_last_side = side
 	if not multiplayer.is_server():
 		return

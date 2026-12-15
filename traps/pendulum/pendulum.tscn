@@ -36,4 +36,5 @@ shape = ExtResource("5_h74tb")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 stream = ExtResource("6_rbp3w")
+max_distance = 15.0
 bus = &"SFX"

@@ -150,7 +150,8 @@ for name, y in BELL:
 
 
 def fur(floor, name, x, y, z, ry=0.0):
-    return put(f"{T}/{floor}", f"{P}{name}/{name}.tscn", name.title().replace("_", ""), TX + x, y, TZ + z, ry)
+    prefab = "banner_blue" if name == "banner" else name
+    return put(f"{T}/{floor}", f"{P}{name}/{prefab}.tscn", name.title().replace("_", ""), TX + x, y, TZ + z, ry)
 
 
 fur("Bell0", "banner", -3, 0.6, -6)
@@ -227,7 +228,7 @@ prop("table_cloth", 62.5, -78.0)
 for z in (-75.6, -80.4):
     prop("candles", 62.6, z)
 for z in (-76.5, -79.5):
-    prop("banner", 64.5, z, -90, 0.6)
+    put("Props", f"{P}banner/banner_red.tscn", "Banner", 64.5, 0.6, z, -90)
 prop("candle_shelf", 64.1, -73.6, -90, 1.5)
 prop("candle_shelf", 64.1, -82.4, -90, 1.5)
 prop("candles", 34.0, -73.8)

@@ -194,7 +194,7 @@ func _start() -> void:
 			_after(t, _trace.bind(t))
 			t += 0.1
 	if _args.has("quit"):
-		_after(float(_args["quit"]), get_tree().quit)
+		_after(float(_args["quit"]), Callable(get_parent(), "request_quit"))
 
 
 func _process(_delta: float) -> void:
@@ -316,7 +316,8 @@ func _warp(spec: String) -> void:
 	var v := spec.split(",")
 	for node in get_tree().get_nodes_in_group("players"):
 		if node.is_multiplayer_authority():
-			var player := node as Node3D
+			var player := node as Player
+			player.velocity = Vector3.ZERO
 			player.global_position = Vector3(float(v[0]), float(v[1]), float(v[2]))
 			if v.size() > 3:
 				player.rotation.y = deg_to_rad(float(v[3]))
