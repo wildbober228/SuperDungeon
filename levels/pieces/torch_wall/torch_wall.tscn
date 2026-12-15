@@ -1,5 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
+[ext_resource type="PackedScene" path="res://levels/pieces/torch_wall/embers.tscn" id="4_embers"]
 [ext_resource type="Script" path="res://levels/pieces/torch_wall/torch_flicker.gd" id="2_1rq37"]
 [ext_resource type="PrismMesh" path="res://levels/pieces/torch_wall/flame_mesh.tres" id="3_tofaq"]
 [ext_resource type="ArrayMesh" path="res://levels/pieces/torch_wall/torch_mesh.res" id="3_twi75"]
@@ -27,3 +28,6 @@ mesh = ExtResource("3_tofaq")
 [node name="Model" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 mesh = ExtResource("3_twi75")
+
+[node name="Embers" parent="." instance=ExtResource("4_embers")]
+position = Vector3(0, 0.62, 0.28)

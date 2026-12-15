@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="Gradient" id="Gradient_ember"]
+offsets = PackedFloat32Array(0, 0.12, 0.55, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 0, 1, 0.8, 0.32, 1, 1, 0.35, 0.06, 0.9, 0.8, 0.09, 0.01, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_ember"]
+gradient = SubResource("Gradient_ember")
+
+[sub_resource type="ParticleProcessMaterial" id="Motion_ember"]
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.32
+initial_velocity_max = 0.62
+gravity = Vector3(0.08, 0.04, 0)
+scale_min = 0.55
+scale_max = 1.25
+color_ramp = SubResource("Ramp_ember")
+
+[sub_resource type="StandardMaterial3D" id="Glow_ember"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Quad_ember"]
+material = SubResource("Glow_ember")
+size = Vector2(0.014, 0.027)
+
+[node name="Embers" type="GPUParticles3D"]
+cast_shadow = 0
+visibility_range_end = 13.0
+visibility_range_end_margin = 2.0
+amount = 5
+lifetime = 0.62
+randomness = 0.8
+visibility_aabb = AABB(-0.5, -0.1, -0.5, 1, 1.2, 1)
+local_coords = true
+process_material = SubResource("Motion_ember")
+draw_pass_1 = SubResource("Quad_ember")
