@@ -10,6 +10,7 @@ damage = 25.0
 move_speed = 2.5
 clinch_strength = 0.0
 attack_kind = 2
+xp_reward = 20
 aggro_range = 16.0
 lose_range = 24.0
 keep_range = Vector2(8, 13)

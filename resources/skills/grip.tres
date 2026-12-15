@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="1_urfl8"]
+
+[resource]
+script = ExtResource("1_urfl8")
+id = &"grip"
+title = "Мёртвая хватка"
+description = "Клинч побеждаешь на {v} быстрее"
+stat = 8
+per_rank = 0.12

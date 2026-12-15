@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="1_ju062"]
+
+[resource]
+script = ExtResource("1_ju062")
+id = &"thrift"
+title = "Бережливость"
+description = "Масло в фонаре горит на {v} медленнее"
+stat = 9

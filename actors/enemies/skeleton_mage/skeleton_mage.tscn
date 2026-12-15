@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://actors/enemies/ranged_enemy.gd" id="1_kprcm"]
 [ext_resource type="PackedScene" path="res://actors/enemies/projectiles/magic_bolt.tscn" id="2_0n1m5"]
@@ -25,6 +25,10 @@
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_bone_hit.tres" id="23_6mfxn"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_skeleton_death.tres" id="24_7ljtk"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_magic_cast.tres" id="25_djgly"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/hit_fx.tscn" id="26_hh26b"]
+[ext_resource type="Script" path="res://components/hit_fx/hit_fx.gd" id="27_m0vgp"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/fx/bone_burst.tscn" id="28_m0vgp"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/fx/bone_cracks.tscn" id="29_aahdo"]
 
 [node name="SkeletonMage" type="CharacterBody3D"]
 collision_layer = 4
@@ -161,3 +165,8 @@ stream = ExtResource("25_djgly")
 volume_db = -4.0
 unit_size = 4.0
 bus = &"SFX"
+
+[node name="HitFx" type="Node" parent="." instance=ExtResource("26_hh26b")]
+script = ExtResource("27_m0vgp")
+burst_scene = ExtResource("28_m0vgp")
+wound_scene = ExtResource("29_aahdo")

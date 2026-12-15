@@ -1,0 +1,4881 @@
+[
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_type": "Node3D",
+"node_name": "Locations"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Forest"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Forest",
+"property": "region",
+"value": "Опушка"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Forest",
+"property": "display_name",
+"value": ""
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Forest",
+"property": "hunting",
+"value": false
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_100x36x69.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_100x36x69.tres",
+"property": "size",
+"value": {
+"x": 100.0,
+"y": 36.0,
+"z": 69.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Forest",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Forest/Box1",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 12.0,
+"z": 10.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Forest/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_100x36x69.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Gate"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate",
+"property": "display_name",
+"value": "Ворота"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_3x20_6x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_3x20_6x6.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 20.6,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate/Box1",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 9.7,
+"z": -27.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gate/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x20_6x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Guardhouse"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse",
+"property": "display_name",
+"value": "Кордегардия"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_12x20_6x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_12x20_6x6.tres",
+"property": "size",
+"value": {
+"x": 12.0,
+"y": 20.6,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse/Box1",
+"property": "position",
+"value": {
+"x": -7.5,
+"y": 9.7,
+"z": -27.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Guardhouse/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x20_6x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Stash"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash",
+"property": "display_name",
+"value": "Тайник"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x20_6x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x20_6x6.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 20.6,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash/Box1",
+"property": "position",
+"value": {
+"x": -18.0,
+"y": 9.7,
+"z": -27.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Stash/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Armory"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory",
+"property": "display_name",
+"value": "Оружейная"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_21x20_6x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_21x20_6x6.tres",
+"property": "size",
+"value": {
+"x": 21.0,
+"y": 20.6,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory/Box1",
+"property": "position",
+"value": {
+"x": 12.0,
+"y": 9.7,
+"z": -27.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Armory/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_21x20_6x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Courtyard"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard",
+"property": "display_name",
+"value": "Внешний двор"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_45x20_6x21.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_45x20_6x21.tres",
+"property": "size",
+"value": {
+"x": 45.0,
+"y": 20.6,
+"z": 21.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard/Box1",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 9.7,
+"z": -40.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Courtyard/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_45x20_6x21.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Hall"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall",
+"property": "display_name",
+"value": "Главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_27x20_6x18.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_27x20_6x18.tres",
+"property": "size",
+"value": {
+"x": 27.0,
+"y": 20.6,
+"z": 18.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall/Box1",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 9.7,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Hall/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_27x20_6x18.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Corridor"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor",
+"property": "display_name",
+"value": "Узкий коридор"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_3x20_6x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_3x20_6x12.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 20.6,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor/Box1",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 9.7,
+"z": -75.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Corridor/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x20_6x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Kitchen"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen",
+"property": "display_name",
+"value": "Кухня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x20_6x9.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x20_6x9.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 20.6,
+"z": 9.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen/Box1",
+"property": "position",
+"value": {
+"x": -18.0,
+"y": 9.7,
+"z": -55.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Kitchen/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x9.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Bakery"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery",
+"property": "display_name",
+"value": "Пекарня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery/Box1",
+"property": "position",
+"value": {
+"x": -18.0,
+"y": 9.7,
+"z": -64.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Bakery/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x9.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Servants"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants",
+"property": "display_name",
+"value": "Людская"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x20_6x18.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x20_6x18.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 20.6,
+"z": 18.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants/Box1",
+"property": "position",
+"value": {
+"x": 18.0,
+"y": 9.7,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Servants/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x18.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "NorthGallery"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery",
+"property": "display_name",
+"value": "Северная галерея"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_3x20_6x15.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_3x20_6x15.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 20.6,
+"z": 15.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery/Box1",
+"property": "position",
+"value": {
+"x": 15.0,
+"y": 9.7,
+"z": -76.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x20_6x15.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_6x20_6x3.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_6x20_6x3.tres",
+"property": "size",
+"value": {
+"x": 6.0,
+"y": 20.6,
+"z": 3.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery/Box2",
+"property": "position",
+"value": {
+"x": 10.5,
+"y": 9.7,
+"z": -82.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "NorthGallery/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_6x20_6x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tower0"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0",
+"property": "display_name",
+"value": "Башня — караульня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_12x3x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_12x3x12.tres",
+"property": "size",
+"value": {
+"x": 12.0,
+"y": 3.0,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0/Box1",
+"property": "position",
+"value": {
+"x": 1.5,
+"y": 0.8999999999999999,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower0/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tower1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1",
+"property": "display_name",
+"value": "Башня — кладовая"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1/Box1",
+"property": "position",
+"value": {
+"x": 1.5,
+"y": 3.9000000000000004,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower1/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tower2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2",
+"property": "display_name",
+"value": "Башня — казарма"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2/Box1",
+"property": "position",
+"value": {
+"x": 1.5,
+"y": 6.9,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower2/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tower3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3",
+"property": "display_name",
+"value": "Башня — стрелковая"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3/Box1",
+"property": "position",
+"value": {
+"x": 1.5,
+"y": 9.9,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower3/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tower4"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4",
+"property": "display_name",
+"value": "Башня — покои коменданта"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4/Box1",
+"property": "position",
+"value": {
+"x": 1.5,
+"y": 12.9,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower4/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tower5"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5",
+"property": "region",
+"value": "Внешний двор и главный зал"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5",
+"property": "display_name",
+"value": "Крыша башни"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_12x10_6x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_12x10_6x12.tres",
+"property": "size",
+"value": {
+"x": 12.0,
+"y": 10.6,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5/Box1",
+"property": "position",
+"value": {
+"x": 1.5,
+"y": 19.7,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tower5/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x10_6x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Store"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store",
+"property": "display_name",
+"value": "Кладовые"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_15x3x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_15x3x12.tres",
+"property": "size",
+"value": {
+"x": 15.0,
+"y": 3.0,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store/Box1",
+"property": "position",
+"value": {
+"x": -6.0,
+"y": -2.1,
+"z": -42.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_15x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Passage"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Passage",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Passage",
+"property": "display_name",
+"value": "Главный ход"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Passage",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_6x3x33.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_6x3x33.tres",
+"property": "size",
+"value": {
+"x": 6.0,
+"y": 3.0,
+"z": 33.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Passage",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Passage/Box1",
+"property": "position",
+"value": {
+"x": -1.5,
+"y": -2.1,
+"z": -64.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Passage/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_6x3x33.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Crypt"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Crypt",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Crypt",
+"property": "display_name",
+"value": "Склеп"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Crypt",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Crypt",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Crypt/Box1",
+"property": "position",
+"value": {
+"x": -10.5,
+"y": -2.1,
+"z": -63.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Crypt/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Wine"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Wine",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Wine",
+"property": "display_name",
+"value": "Винный погреб"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Wine",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Wine",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Wine/Box1",
+"property": "position",
+"value": {
+"x": 7.5,
+"y": -2.1,
+"z": -63.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Wine/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Dungeon"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Dungeon",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Dungeon",
+"property": "display_name",
+"value": "Темница"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Dungeon",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Dungeon",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Dungeon/Box1",
+"property": "position",
+"value": {
+"x": -1.5,
+"y": -2.1,
+"z": -87.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Dungeon/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Gallery"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery",
+"property": "display_name",
+"value": "Западная галерея"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_3x3x33.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_3x3x33.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 3.0,
+"z": 33.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery/Box1",
+"property": "position",
+"value": {
+"x": -18.0,
+"y": -2.1,
+"z": -61.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x33.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_3x3x3.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_3x3x3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 3.0,
+"z": 3.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery/Box2",
+"property": "position",
+"value": {
+"x": -15.0,
+"y": -2.1,
+"z": -46.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_12x3x3.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_12x3x3.tres",
+"property": "size",
+"value": {
+"x": 12.0,
+"y": 3.0,
+"z": 3.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery",
+"node_type": "CollisionShape3D",
+"node_name": "Box3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery/Box3",
+"property": "position",
+"value": {
+"x": -10.5,
+"y": -2.1,
+"z": -76.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Gallery/Box3",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Tunnel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tunnel",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tunnel",
+"property": "display_name",
+"value": "Главный туннель"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tunnel",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_15x3x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_15x3x6.tres",
+"property": "size",
+"value": {
+"x": 15.0,
+"y": 3.0,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tunnel",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tunnel/Box1",
+"property": "position",
+"value": {
+"x": 21.0,
+"y": -2.1,
+"z": -57.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Tunnel/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_15x3x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "North"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North",
+"property": "display_name",
+"value": "Северный туннель"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_39x3x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_39x3x6.tres",
+"property": "size",
+"value": {
+"x": 39.0,
+"y": 3.0,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North/Box1",
+"property": "position",
+"value": {
+"x": 21.0,
+"y": -2.1,
+"z": -75.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_39x3x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North/Box2",
+"property": "position",
+"value": {
+"x": 6.0,
+"y": -2.1,
+"z": -70.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North",
+"node_type": "CollisionShape3D",
+"node_name": "Box3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North/Box3",
+"property": "position",
+"value": {
+"x": 39.0,
+"y": -2.1,
+"z": -70.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "North/Box3",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Drain"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Drain",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Drain",
+"property": "display_name",
+"value": "Сток"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Drain",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x3x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x3x12.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 3.0,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Drain",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Drain/Box1",
+"property": "position",
+"value": {
+"x": 21.0,
+"y": -2.1,
+"z": -75.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Drain/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Lair"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Lair",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Lair",
+"property": "display_name",
+"value": "Логово"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Lair",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Lair",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Lair/Box1",
+"property": "position",
+"value": {
+"x": 46.5,
+"y": -2.1,
+"z": -78.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Lair/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "South"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South",
+"property": "display_name",
+"value": "Южный лаз"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_30x3x3.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_30x3x3.tres",
+"property": "size",
+"value": {
+"x": 30.0,
+"y": 3.0,
+"z": 3.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South/Box1",
+"property": "position",
+"value": {
+"x": 16.5,
+"y": -2.1,
+"z": -43.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_30x3x3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_3x3x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_3x3x6.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 3.0,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South/Box2",
+"property": "position",
+"value": {
+"x": 30.0,
+"y": -2.1,
+"z": -48.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South",
+"node_type": "CollisionShape3D",
+"node_name": "Box3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South/Box3",
+"property": "position",
+"value": {
+"x": 15.0,
+"y": -2.1,
+"z": -52.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "South/Box3",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Ossuary"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Ossuary",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Ossuary",
+"property": "display_name",
+"value": "Костница"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Ossuary",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x3x6.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x3x6.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 3.0,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Ossuary",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Ossuary/Box1",
+"property": "position",
+"value": {
+"x": 15.0,
+"y": -2.1,
+"z": -48.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Ossuary/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x3x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Cistern"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern",
+"property": "display_name",
+"value": "Цистерна"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern",
+"property": "hunting",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_24x3x18.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_24x3x18.tres",
+"property": "size",
+"value": {
+"x": 24.0,
+"y": 3.0,
+"z": 18.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern/Box1",
+"property": "position",
+"value": {
+"x": 40.5,
+"y": -2.1,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_24x3x18.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern/Box2",
+"property": "position",
+"value": {
+"x": 36.0,
+"y": -2.1,
+"z": -48.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cistern/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Niches"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"property": "region",
+"value": "Погреба"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"property": "display_name",
+"value": "Ниша"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box1",
+"property": "position",
+"value": {
+"x": 3.0,
+"y": -2.1,
+"z": -52.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box2",
+"property": "position",
+"value": {
+"x": -21.0,
+"y": -2.1,
+"z": -52.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"node_type": "CollisionShape3D",
+"node_name": "Box3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box3",
+"property": "position",
+"value": {
+"x": 30.0,
+"y": -2.1,
+"z": -79.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box3",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches",
+"node_type": "CollisionShape3D",
+"node_name": "Box4"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box4",
+"property": "position",
+"value": {
+"x": 9.0,
+"y": -2.1,
+"z": -40.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Niches/Box4",
+"property": "shape",
+"value": "res://levels/world/locations/box_3x3x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Store2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2",
+"property": "display_name",
+"value": "Кладовая казарм"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_6x20_6x9.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_6x20_6x9.tres",
+"property": "size",
+"value": {
+"x": 6.0,
+"y": 20.6,
+"z": 9.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2/Box1",
+"property": "position",
+"value": {
+"x": 34.5,
+"y": 9.7,
+"z": -46.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Store2/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_6x20_6x9.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Barracks"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks",
+"property": "display_name",
+"value": "Казармы"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_27x20_6x9.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_27x20_6x9.tres",
+"property": "size",
+"value": {
+"x": 27.0,
+"y": 20.6,
+"z": 9.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks/Box1",
+"property": "position",
+"value": {
+"x": 51.0,
+"y": 9.7,
+"z": -46.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Barracks/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_27x20_6x9.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Mess"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess",
+"property": "display_name",
+"value": "Трапезная"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x20_6x21.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x20_6x21.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 20.6,
+"z": 21.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess/Box1",
+"property": "position",
+"value": {
+"x": 36.0,
+"y": 9.7,
+"z": -61.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Mess/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x21.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Cloister"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"property": "display_name",
+"value": "Клуатр"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_12x20_6x21.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_12x20_6x21.tres",
+"property": "size",
+"value": {
+"x": 12.0,
+"y": 20.6,
+"z": 21.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister/Box1",
+"property": "position",
+"value": {
+"x": 46.5,
+"y": 9.7,
+"z": -61.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x20_6x21.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_12x20_6x3.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_12x20_6x3.tres",
+"property": "size",
+"value": {
+"x": 12.0,
+"y": 20.6,
+"z": 3.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"node_type": "CollisionShape3D",
+"node_name": "Box2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister/Box2",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 9.7,
+"z": -52.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister/Box2",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x20_6x3.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister",
+"node_type": "CollisionShape3D",
+"node_name": "Box3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister/Box3",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 9.7,
+"z": -69.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Cloister/Box3",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x20_6x6.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Chapel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel",
+"property": "display_name",
+"value": "Часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_33x20_6x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_33x20_6x12.tres",
+"property": "size",
+"value": {
+"x": 33.0,
+"y": 20.6,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel/Box1",
+"property": "position",
+"value": {
+"x": 48.0,
+"y": 9.7,
+"z": -78.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Chapel/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_33x20_6x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Infirmary"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary",
+"property": "display_name",
+"value": "Лазарет"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary/Box1",
+"property": "position",
+"value": {
+"x": 69.0,
+"y": 9.7,
+"z": -46.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Infirmary/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x9.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "EastGallery"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery",
+"property": "display_name",
+"value": "Восточная галерея"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_6x20_6x21.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_6x20_6x21.tres",
+"property": "size",
+"value": {
+"x": 6.0,
+"y": 20.6,
+"z": 21.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery/Box1",
+"property": "position",
+"value": {
+"x": 67.5,
+"y": 9.7,
+"z": -61.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "EastGallery/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_6x20_6x21.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Library"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library",
+"property": "display_name",
+"value": "Библиотека"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library",
+"property": "hunting",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/world/locations/box_9x20_6x12.tres",
+"type": "BoxShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/world/locations/box_9x20_6x12.tres",
+"property": "size",
+"value": {
+"x": 9.0,
+"y": 20.6,
+"z": 12.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library/Box1",
+"property": "position",
+"value": {
+"x": 69.0,
+"y": 9.7,
+"z": -78.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Library/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_9x20_6x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Belfry0"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0",
+"property": "display_name",
+"value": "Колокольня — притвор"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0/Box1",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 0.8999999999999999,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry0/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Belfry1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1",
+"property": "display_name",
+"value": "Колокольня — ризница"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1/Box1",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 3.9000000000000004,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry1/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Belfry2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2",
+"property": "display_name",
+"value": "Колокольня — келья звонарей"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2/Box1",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 6.9,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry2/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Belfry3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3",
+"property": "display_name",
+"value": "Колокольня — оружейная"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3/Box1",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 9.9,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry3/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Belfry4"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4",
+"property": "display_name",
+"value": "Колокольня — палата реликвий"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4/Box1",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 12.9,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry4/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x3x12.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": ".",
+"instance_path": "res://levels/pieces/location_area/location_area.tscn",
+"node_name": "Belfry5"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5",
+"property": "region",
+"value": "Казармы и часовня"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5",
+"property": "display_name",
+"value": "Крыша колокольни"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5",
+"property": "hunting",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5",
+"node_type": "CollisionShape3D",
+"node_name": "Box1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5/Box1",
+"property": "position",
+"value": {
+"x": 58.5,
+"y": 19.7,
+"z": -60.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/world/locations/locations_new.tscn",
+"node_path": "Belfry5/Box1",
+"property": "shape",
+"value": "res://levels/world/locations/box_12x10_6x12.tres"
+}
+]
+]

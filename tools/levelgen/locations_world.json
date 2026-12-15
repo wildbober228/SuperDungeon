@@ -1,0 +1,1 @@
+[["scene_action", {"action": "instance", "scene_path": "res://levels/world/world.tscn", "node_path": ".", "instance_path": "res://levels/world/locations/locations.tscn", "node_name": "Locations"}]]

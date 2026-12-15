@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://levels/level.gd" id="1_ng6r8"]
 [ext_resource type="Environment" path="res://resources/env/world_env.tres" id="2_6rhwe"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://levels/pieces/sortie_gate/sortie_gate.tscn" id="9_4o0xk"]
 [ext_resource type="Script" path="res://levels/pieces/sortie_gate/sortie_gate.gd" id="10_olo67"]
 [ext_resource type="Shape3D" path="res://levels/world/sortie_gate_shape.tres" id="11_olo67"]
+[ext_resource type="PackedScene" path="res://levels/world/locations/locations.tscn" id="12_vvn61"]
 
 [node name="World" type="Node3D"]
 script = ExtResource("1_ng6r8")
@@ -67,3 +68,5 @@ script = ExtResource("10_olo67")
 
 [node name="Shape" type="CollisionShape3D" parent="SortieGate"]
 shape = ExtResource("11_olo67")
+
+[node name="Locations" type="Node3D" parent="." instance=ExtResource("12_vvn61")]

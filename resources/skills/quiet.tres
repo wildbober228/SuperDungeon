@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="1_koc7s"]
+
+[resource]
+script = ExtResource("1_koc7s")
+id = &"quiet"
+title = "Тихий шаг"
+description = "Тварь в стенах слышит твой бег, удары и голос на {v} хуже"
+stat = 10
+per_rank = 0.12

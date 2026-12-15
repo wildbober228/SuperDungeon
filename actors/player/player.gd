@@ -9,6 +9,11 @@ enum CombatSound { BLOCK, PARRY, GUARD_BREAK, CLINCH, HURT }
 
 @export var stats: PlayerStats
 @export var interpolation_speed: float = 15.0
+## В хвате хоррор-моба камера поворачивается к его лицу: высота лица над полом, м, и резкость поворота.
+@export var grabber_face_height: float = 1.35
+@export var grab_turn_speed: float = 7.0
+## Тряска камеры от своего попадания мечом.
+@export var hit_shake: float = 0.2
 
 # Имя и место спавна приходят в spawn_function (main.gd), остальное — через player_sync.tres.
 @export var player_name: String = "":
@@ -30,6 +35,8 @@ var _last_swing: int = 0
 var _step_distance: float = 0.0
 ## Что игрок сейчас держит на E (ворот флагштока); пока держит, драться нельзя.
 var _holding: Interactable = null
+## Множитель скорости от навыка «Лёгкий шаг».
+var _speed_multiplier: float = 1.0
 
 @onready var _head: Node3D = %Head
 @onready var _camera: CameraMotion = %Camera
@@ -68,6 +75,7 @@ func _ready() -> void:
 	_inventory.item_added.connect(func(_item: ItemData) -> void: _pickup_sound.play())
 	_on_inventory_changed()
 	_loadout.changed.connect(_on_loadout_changed)
+	GameState.skills_changed.connect(_on_loadout_changed)
 	_loadout.oil_changed.connect(_lantern.set_oil)
 	_on_loadout_changed()
 	_lantern.set_oil(_loadout.get_oil_fraction())
@@ -166,6 +174,8 @@ func _physics_process(delta: float) -> void:
 	elif controls and Input.is_action_just_pressed("jump") and _can_jump():
 		velocity.y = stats.jump_velocity
 		_stamina.spend(stats.jump_stamina_cost)
+	if _combat.state == PlayerCombat.State.GRABBED:
+		_look_at_grabber(delta)
 	var carry := stats.carry_multiplier if _inventory.is_carrying() else 1.0
 	_apply_walk(input * _combat.get_move_multiplier() * carry, sprinting, delta)
 	var fall_speed := -velocity.y
@@ -180,6 +190,18 @@ func _physics_process(delta: float) -> void:
 	sync_pitch = _head.rotation.x
 	move_speed = Vector2(velocity.x, velocity.z).length()
 	grounded = is_on_floor()
+
+
+## В хвате хоррор-моба голову силой поворачивает к его лицу: схватили со спины — всё равно увидишь.
+func _look_at_grabber(delta: float) -> void:
+	var grabber := _combat.get_grabber()
+	if grabber == null:
+		return
+	var to := grabber.global_position + Vector3.UP * grabber_face_height - _head.global_position
+	var weight := 1.0 - exp(-grab_turn_speed * delta)
+	rotation.y = lerp_angle(rotation.y, atan2(-to.x, -to.z), weight)
+	var pitch := clampf(atan2(to.y, Vector2(to.x, to.z).length()), -LOOK_LIMIT, LOOK_LIMIT)
+	_head.rotation.x = lerpf(_head.rotation.x, pitch, weight)
 
 
 ## Бег тратит выносливость; начать его можно только с запасом sprint_min_stamina.
@@ -199,10 +221,11 @@ func _can_jump() -> bool:
 
 ## Горизонтальная скорость рыцаря: разгон медленный, торможение и гашение заноса быстрые.
 func _apply_walk(input: Vector2, sprinting: bool, delta: float) -> void:
-	var forward_speed := stats.sprint_speed if sprinting else stats.walk_speed
-	var back_speed := stats.walk_speed * stats.back_multiplier
+	var walk := stats.walk_speed * _speed_multiplier
+	var forward_speed := stats.sprint_speed * _speed_multiplier if sprinting else walk
+	var back_speed := walk * stats.back_multiplier
 	var local_target := Vector3(
-		input.x * stats.walk_speed * stats.strafe_multiplier,
+		input.x * walk * stats.strafe_multiplier,
 		0.0,
 		input.y * (forward_speed if input.y < 0.0 else back_speed))
 	var target := transform.basis * local_target
@@ -218,7 +241,7 @@ func _apply_walk(input: Vector2, sprinting: bool, delta: float) -> void:
 		var target_speed := target.length()
 		var rate := stats.deceleration
 		if along >= 0.0 and along < target_speed:
-			rate = stats.acceleration if along < stats.walk_speed else stats.sprint_acceleration
+			rate = stats.acceleration if along < walk else stats.sprint_acceleration
 		along = move_toward(along, target_speed, rate * delta)
 		horizontal = direction * along + side
 	velocity.x = horizontal.x
@@ -240,15 +263,16 @@ func _on_landed(fall_speed: float) -> void:
 func _connect_feedback() -> void:
 	var weapon := _combat.weapon
 	_view_model.set_attack_timing(weapon.attack_duration, weapon.hit_start, weapon.hit_end)
+	# Оружие меняют снаряжение и навыки — берём текущее на каждом ударе.
 	_combat.attack_started.connect(func(swing: int) -> void:
-		_camera.play_swing(1.0 if swing % 2 == 1 else -1.0, weapon.hit_start, weapon.hit_end))
+		_camera.play_swing(1.0 if swing % 2 == 1 else -1.0, _combat.weapon.hit_start, _combat.weapon.hit_end))
 	_combat.attack_started.connect(_view_model.play_attack)
 	_combat.state_changed.connect(_view_model.set_combat_state)
 	_combat.state_changed.connect(func(state: PlayerCombat.State) -> void:
 		if state != PlayerCombat.State.ATTACK:
 			_camera.cancel_swing())
 	_combat.hit_landed.connect(_view_model.hit_stop)
-	_combat.hit_landed.connect(_camera.shake.bind(0.12))
+	_combat.hit_landed.connect(_camera.shake.bind(hit_shake))
 	_combat.blocked_hit.connect(func(_cost: float) -> void:
 		_view_model.play_block_hit()
 		_camera.shake(0.35))
@@ -354,18 +378,41 @@ func _on_inventory_changed() -> void:
 	_body.set_held_item(held)
 
 
-## Снаряжение у всех пиров: оружие (урон считает хост, удар — владелец), запас HP
+## Снаряжение и навыки у всех пиров: оружие (урон считает хост, удар — владелец), запас HP
 ## и выносливости (их считает владелец), фонарь. Рюкзак меняет LoadoutComponent на хосте.
 func _on_loadout_changed() -> void:
 	var weapon := _loadout.get_weapon()
 	if weapon:
-		_combat.weapon = weapon
+		_combat.weapon = _skilled_weapon(weapon)
 		if is_multiplayer_authority():
-			_view_model.set_attack_timing(weapon.attack_duration, weapon.hit_start, weapon.hit_end)
+			_view_model.set_attack_timing(_combat.weapon.attack_duration, _combat.weapon.hit_start, _combat.weapon.hit_end)
 	var armor := _loadout.get_armor()
 	if armor:
-		get_health().set_max_hp(armor.max_hp)
+		get_health().set_max_hp(armor.max_hp + get_skill_bonus(SkillData.Stat.MAX_HP))
 	var amulet := _loadout.get_amulet()
 	if amulet:
-		_stamina.configure(amulet.max_stamina, amulet.stamina_regen)
+		_stamina.configure(amulet.max_stamina + get_skill_bonus(SkillData.Stat.MAX_STAMINA),
+			amulet.stamina_regen * (1.0 + get_skill_bonus(SkillData.Stat.STAMINA_REGEN)))
+	_speed_multiplier = 1.0 + get_skill_bonus(SkillData.Stat.MOVE_SPEED)
 	_lantern.setup(_loadout.get_lantern())
+
+
+## Прибавка от навыков этого игрока (GameState, у всех пиров одинаковая).
+func get_skill_bonus(stat: SkillData.Stat) -> float:
+	return GameState.get_bonus(player_name, stat)
+
+
+## Копия оружия с навыками: урон выше, удар быстрее (вся раскладка удара сжимается).
+func _skilled_weapon(weapon: WeaponData) -> WeaponData:
+	var damage := get_skill_bonus(SkillData.Stat.DAMAGE)
+	var haste := clampf(get_skill_bonus(SkillData.Stat.ATTACK_SPEED), 0.0, 0.5)
+	if damage <= 0.0 and haste <= 0.0:
+		return weapon
+	var skilled := weapon.duplicate() as WeaponData
+	skilled.damage = weapon.damage * (1.0 + damage)
+	var time := 1.0 - haste
+	skilled.attack_duration = weapon.attack_duration * time
+	skilled.hit_start = weapon.hit_start * time
+	skilled.hit_end = weapon.hit_end * time
+	skilled.queue_window = weapon.queue_window * time
+	return skilled

@@ -7,7 +7,7 @@ extends SceneTree
 # Потом: redot --headless --path . --import
 
 ## Узлы с такими началами имён прячем: сверху они закрывают комнаты.
-const HIDE_PREFIXES := ["Ceiling", "Roof", "Merlon", "Parapet", "Flagpole", "Floor3_", "Floor6_", "Floor9_",
+const HIDE_PREFIXES := ["Ceiling", "Void", "Roof", "Merlon", "Parapet", "Flagpole", "Floor3_", "Floor6_", "Floor9_",
 	"Floor12_", "Floor15_", "Beacon", "Pendulum", "Portcullis", "Storeroom", "Barracks", "Archery", "Quarters",
 	"Bell1", "Bell2", "Bell3", "Bell4"]
 

@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=4 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_roar_01.ogg" id="1_23s57"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_roar_02.ogg" id="2_s1kyy"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_roar_03.ogg" id="3_64yaf"]
+
+[resource]
+random_pitch = 1.08
+random_volume_offset_db = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("1_23s57")
+stream_1/stream = ExtResource("2_s1kyy")
+stream_2/stream = ExtResource("3_64yaf")

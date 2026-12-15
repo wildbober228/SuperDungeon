@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="1_ms13e"]
+
+[resource]
+script = ExtResource("1_ms13e")
+id = &"haste"
+title = "Быстрый клинок"
+description = "Удар на {v} быстрее"
+stat = 2
+per_rank = 0.05

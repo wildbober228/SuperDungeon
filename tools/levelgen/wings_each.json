@@ -1,0 +1,1106 @@
+[
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Courtyard/WallTall46"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Courtyard/WallTall49"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/WallTall70"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/WallTall67"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Tower/Wall21"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/Occluder3"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/Occluder14"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/Occluder8"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/Occluder19"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/Occluder27"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 6.0,
+"z": 0.3
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderWW1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWW1",
+"property": "position",
+"value": {
+"x": -21.0,
+"y": 3.0,
+"z": -51.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWW1",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 6.0,
+"z": 0.3
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderWW2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWW2",
+"property": "position",
+"value": {
+"x": -15.0,
+"y": 3.0,
+"z": -51.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWW2",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_3x3x0_3.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_3x3x0_3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 3.0,
+"z": 0.3
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderWW3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWW3",
+"property": "position",
+"value": {
+"x": -18.0,
+"y": 4.5,
+"z": -51.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWW3",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_3x3x0_3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 6.0,
+"z": 0.3
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderWE1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWE1",
+"property": "position",
+"value": {
+"x": 21.0,
+"y": 3.0,
+"z": -51.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWE1",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 6.0,
+"z": 0.3
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderWE2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWE2",
+"property": "position",
+"value": {
+"x": 15.0,
+"y": 3.0,
+"z": -51.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWE2",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_3x6x0_3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_3x3x0_3.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_3x3x0_3.tres",
+"property": "size",
+"value": {
+"x": 3.0,
+"y": 3.0,
+"z": 0.3
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderWE3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWE3",
+"property": "position",
+"value": {
+"x": 18.0,
+"y": 4.5,
+"z": -51.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderWE3",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_3x3x0_3.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x9.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x9.tres",
+"property": "size",
+"value": {
+"x": 0.3,
+"y": 3.0,
+"z": 9.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderHallW1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderHallW1",
+"property": "position",
+"value": {
+"x": -13.5,
+"y": 1.5,
+"z": -64.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderHallW1",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_0_3x3x9.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x6.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x6.tres",
+"property": "size",
+"value": {
+"x": 0.3,
+"y": 3.0,
+"z": 6.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderHallW2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderHallW2",
+"property": "position",
+"value": {
+"x": -13.5,
+"y": 1.5,
+"z": -54.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderHallW2",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_0_3x3x6.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x15.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x15.tres",
+"property": "size",
+"value": {
+"x": 0.3,
+"y": 3.0,
+"z": 15.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderHallE1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderHallE1",
+"property": "position",
+"value": {
+"x": 13.5,
+"y": 1.5,
+"z": -61.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderHallE1",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_0_3x3x15.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x9.tres",
+"type": "BoxOccluder3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://levels/castle/part_1/occluders/box_0_3x3x9.tres",
+"property": "size",
+"value": {
+"x": 0.3,
+"y": 3.0,
+"z": 9.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders",
+"node_type": "OccluderInstance3D",
+"node_name": "OccluderTowerE"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderTowerE",
+"property": "position",
+"value": {
+"x": 7.5,
+"y": 1.5,
+"z": -88.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Occluders/OccluderTowerE",
+"property": "occluder",
+"value": "res://levels/castle/part_1/occluders/box_0_3x3x9.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/WallTall53"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleW"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/HorrorHoleW",
+"property": "position",
+"value": {
+"x": -9.0,
+"y": 0.0,
+"z": -69.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall",
+"instance_path": "res://levels/pieces/wall/wall.tscn",
+"node_name": "HorrorHoleWTop"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/HorrorHoleWTop",
+"property": "position",
+"value": {
+"x": -9.0,
+"y": 3.0,
+"z": -69.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/WallTall63"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleE"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/HorrorHoleE",
+"property": "position",
+"value": {
+"x": 9.0,
+"y": 0.0,
+"z": -69.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall",
+"instance_path": "res://levels/pieces/wall/wall.tscn",
+"node_name": "HorrorHoleETop"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Hall/HorrorHoleETop",
+"property": "position",
+"value": {
+"x": 9.0,
+"y": 3.0,
+"z": -69.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Front/Inner10"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Front",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleArmory"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Front/HorrorHoleArmory",
+"property": "position",
+"value": {
+"x": 10.5,
+"y": 0.0,
+"z": -28.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Front/HorrorHoleArmory",
+"property": "rotation",
+"value": {
+"x": 0.0,
+"y": -1.5707963267948966,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": ".",
+"instance_path": "res://levels/castle/part_1/part_1_wings.tscn",
+"node_name": "Wings"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/Wall90"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/Wall86"
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/Wall63"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleBarracks"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleBarracks",
+"property": "position",
+"value": {
+"x": 51.0,
+"y": 0.0,
+"z": -42.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleBarracks",
+"property": "rotation",
+"value": {
+"x": 0.0,
+"y": 3.141592653589793,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/wall/wall.tscn",
+"node_name": "HorrorHoleBarracksTop"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleBarracksTop",
+"property": "position",
+"value": {
+"x": 51.0,
+"y": 3.0,
+"z": -42.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleBarracksTop",
+"property": "rotation",
+"value": {
+"x": 0.0,
+"y": 3.141592653589793,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/Wall12"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleMess"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleMess",
+"property": "position",
+"value": {
+"x": 31.5,
+"y": 0.0,
+"z": -58.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleMess",
+"property": "rotation",
+"value": {
+"x": 0.0,
+"y": 1.5707963267948966,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/wall/wall.tscn",
+"node_name": "HorrorHoleMessTop"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleMessTop",
+"property": "position",
+"value": {
+"x": 31.5,
+"y": 3.0,
+"z": -58.5
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleMessTop",
+"property": "rotation",
+"value": {
+"x": 0.0,
+"y": 1.5707963267948966,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/Wall44"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleChapelW"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleChapelW",
+"property": "position",
+"value": {
+"x": 42.0,
+"y": 0.0,
+"z": -84.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/wall/wall.tscn",
+"node_name": "HorrorHoleChapelWTop"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleChapelWTop",
+"property": "position",
+"value": {
+"x": 42.0,
+"y": 3.0,
+"z": -84.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/Wall64"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_name": "HorrorHoleChapelE"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleChapelE",
+"property": "position",
+"value": {
+"x": 54.0,
+"y": 0.0,
+"z": -84.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls",
+"instance_path": "res://levels/pieces/wall/wall.tscn",
+"node_name": "HorrorHoleChapelETop"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": "Walls/HorrorHoleChapelETop",
+"property": "position",
+"value": {
+"x": 54.0,
+"y": 3.0,
+"z": -84.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/part_2/part_2.tscn",
+"node_path": ".",
+"instance_path": "res://levels/castle/part_2/part_2_wings.tscn",
+"node_name": "Wings"
+}
+]
+]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="PackedScene" path="res://levels/castle/part_1/part_1.tscn" id="1_angy0"]
 [ext_resource type="Script" path="res://levels/castle/castle_part.gd" id="2_r641w"]
@@ -21,6 +21,11 @@
 [ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_16_mesh.tres" id="19_te8j7"]
 [ext_resource type="PlaneMesh" path="res://levels/castle/outer_ground/piece_17_mesh.tres" id="20_4dv2i"]
 [ext_resource type="PackedScene" path="res://levels/castle/part_2/part_2.tscn" id="21_fbq8t"]
+[ext_resource type="PackedScene" path="res://actors/enemies/horror/horror_director.tscn" id="22_vrscj"]
+[ext_resource type="Script" path="res://actors/enemies/horror/horror_director.gd" id="23_xjntj"]
+[ext_resource type="Resource" path="res://resources/enemies/horror.tres" id="24_2fv8l"]
+[ext_resource type="PackedScene" path="res://actors/enemies/horror/horror.tscn" id="25_hetsl"]
+[ext_resource type="Resource" path="res://systems/voice/voice_config.tres" id="26_l00lo"]
 
 [node name="Castle" type="Node3D"]
 
@@ -121,3 +126,9 @@ mesh = ExtResource("20_4dv2i")
 script = ExtResource("2_r641w")
 part_id = &"part_2"
 display_name = "Казармы и часовня"
+
+[node name="HorrorDirector" type="Node3D" parent="." instance=ExtResource("22_vrscj")]
+script = ExtResource("23_xjntj")
+data = ExtResource("24_2fv8l")
+horror_scene = ExtResource("25_hetsl")
+voice_config = ExtResource("26_l00lo")

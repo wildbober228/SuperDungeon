@@ -1,0 +1,13 @@
+[gd_resource type="ParticleProcessMaterial" format=3]
+
+[resource]
+direction = Vector3(0, 0, 1)
+spread = 60.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+damping_min = 0.5
+damping_max = 1.0
+scale_min = 0.6
+scale_max = 1.5

@@ -11,6 +11,8 @@ extends Resource
 ## Сила клинча: 0 — моб не хватает (удар в блок просто гасится).
 @export var clinch_strength: float = 1.0
 @export var attack_kind: CombatRules.AttackKind = CombatRules.AttackKind.MELEE
+## Опыт всей партии, когда моба убивает игрок (ловушки и поднятый флаг опыта не дают).
+@export var xp_reward: int = 10
 
 @export_group("Дистанции")
 ## Замечает игрока на таком расстоянии, м.

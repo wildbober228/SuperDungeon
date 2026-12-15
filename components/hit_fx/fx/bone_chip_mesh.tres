@@ -1,0 +1,7 @@
+[gd_resource type="BoxMesh" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://components/hit_fx/fx/bone_chip_material.tres" id="1_iveve"]
+
+[resource]
+material = ExtResource("1_iveve")
+size = Vector3(0.04, 0.04, 0.04)

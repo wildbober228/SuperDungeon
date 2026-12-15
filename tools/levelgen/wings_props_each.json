@@ -1,0 +1,30 @@
+[
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Props/Crates1",
+"property": "position",
+"value": {
+"x": 9.3,
+"y": 0.0,
+"z": -25.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/castle/part_1/part_1.tscn",
+"node_path": "Loot/LootSmall7",
+"property": "position",
+"value": {
+"x": 7.0,
+"y": 0.0,
+"z": -25.0
+}
+}
+]
+]

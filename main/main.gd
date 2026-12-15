@@ -4,8 +4,9 @@ extends Node
 ## Игроков создаёт spawn_function из данных хоста (id, имя, место): свойства
 ## синхронизатора игрока при спавне не приходят, ведь его authority — клиент.
 ## Вылазка (хост): когда все живые вернулись на опушку (HubArea) и кто-то снова прошёл
-## ворота (SortieGate), лут и враги в замке расставляются заново. Освобождённые части
-## (поднят флаг, GameState.liberated_parts) враги не заселяют, лута там почти нет.
+## ворота (SortieGate), лут в замке расставляется заново. Враги — один раз за игру: убитые
+## не возвращаются (restock_enemies). Освобождённые части (поднят флаг,
+## GameState.liberated_parts) враги не заселяют, лута там почти нет.
 
 ## FRESH — замок только что заселён; IN_CASTLE — вылазка идёт; ARMED — все на опушке.
 enum Sortie { FRESH, IN_CASTLE, ARMED }
@@ -18,6 +19,9 @@ enum Sortie { FRESH, IN_CASTLE, ARMED }
 var enemy_filter: PackedStringArray = []
 ## Как часто хост проверяет, все ли на опушке, с.
 @export var sortie_check_interval: float = 0.5
+## Новая вылазка заново расставляет врагов. Выключено (решение 2026-12-14): убитые мобы
+## не возвращаются, живые остаются, где были.
+@export var restock_enemies: bool = false
 
 var _sortie: Sortie = Sortie.FRESH
 var _sortie_timer: float = 0.0
@@ -109,19 +113,20 @@ func _on_sortie_gate_entered(_peer_id: int) -> void:
 			_sortie = Sortie.IN_CASTLE
 
 
-## Новая вылазка: убрать врагов и лут, оставшийся в замке (вынесенное на опушку остаётся),
-## и расставить заново по точкам.
+## Новая вылазка: убрать лут, оставшийся в замке (вынесенное на опушку остаётся), и расставить
+## заново по точкам. Враги остаются как есть, если не включён restock_enemies.
 func _restock_castle() -> void:
 	for item: Node3D in _items.get_children():
 		if not HubArea.contains(get_tree(), item):
 			item.queue_free()
-	for enemy in _enemies.get_children():
-		enemy.queue_free()
-	if spawn_enemies:
-		_spawn_enemies()
+	if restock_enemies:
+		for enemy in _enemies.get_children():
+			enemy.queue_free()
+		if spawn_enemies:
+			_spawn_enemies()
 	_spawn_loot()
 	GameState.sortie += 1
-	print("Вылазка %d: замок заселён заново" % GameState.sortie)
+	print("Вылазка %d: лут расставлен заново, врагов в замке %d" % [GameState.sortie, _enemies.get_child_count()])
 
 
 func _on_joined() -> void:

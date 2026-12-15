@@ -1,0 +1,152 @@
+[
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/zombie/zombie.tscn",
+"node_path": ".",
+"instance_path": "res://components/hit_fx/hit_fx.tscn",
+"node_name": "HitFx"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/zombie/zombie.tscn",
+"node_path": "HitFx",
+"property": "burst_scene",
+"value": "res://components/hit_fx/fx/blood_burst.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/zombie/zombie.tscn",
+"node_path": "HitFx",
+"property": "wound_scene",
+"value": "res://components/hit_fx/fx/wound_cuts.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/zombie/zombie.tscn",
+"node_path": "HitFx",
+"property": "splatter_scene",
+"value": "res://components/hit_fx/fx/blood_splatter.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn",
+"node_path": ".",
+"instance_path": "res://components/hit_fx/hit_fx.tscn",
+"node_name": "HitFx"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn",
+"node_path": "HitFx",
+"property": "burst_scene",
+"value": "res://components/hit_fx/fx/bone_burst.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn",
+"node_path": "HitFx",
+"property": "wound_scene",
+"value": "res://components/hit_fx/fx/bone_cracks.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/skeleton_archer/skeleton_archer.tscn",
+"node_path": ".",
+"instance_path": "res://components/hit_fx/hit_fx.tscn",
+"node_name": "HitFx"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/skeleton_archer/skeleton_archer.tscn",
+"node_path": "HitFx",
+"property": "burst_scene",
+"value": "res://components/hit_fx/fx/bone_burst.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/skeleton_archer/skeleton_archer.tscn",
+"node_path": "HitFx",
+"property": "wound_scene",
+"value": "res://components/hit_fx/fx/bone_cracks.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/skeleton_mage/skeleton_mage.tscn",
+"node_path": ".",
+"instance_path": "res://components/hit_fx/hit_fx.tscn",
+"node_name": "HitFx"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/skeleton_mage/skeleton_mage.tscn",
+"node_path": "HitFx",
+"property": "burst_scene",
+"value": "res://components/hit_fx/fx/bone_burst.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/skeleton_mage/skeleton_mage.tscn",
+"node_path": "HitFx",
+"property": "wound_scene",
+"value": "res://components/hit_fx/fx/bone_cracks.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"instance_path": "res://components/hit_fx/hit_fx.tscn",
+"node_name": "HitFx"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitFx",
+"property": "burst_scene",
+"value": "res://components/hit_fx/fx/ichor_burst.tscn"
+}
+]
+]

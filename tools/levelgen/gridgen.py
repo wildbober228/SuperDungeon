@@ -18,6 +18,7 @@ PIECE = {
     "tall_window": P + "wall_tall_window/wall_tall_window.tscn",
     "arched": P + "wall_tall_arched/wall_tall_arched.tscn",
     "shelves": P + "wall_shelves/wall_shelves.tscn",
+    "hole": P + "horror_hole/horror_hole.tscn",
     "pillar": P + "pillar/pillar.tscn",
     "floor": P + "floor/floor.tscn",
     "floor_dirt": P + "floor_dirt/floor_dirt.tscn",

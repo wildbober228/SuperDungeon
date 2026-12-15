@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/projectiles/one_shot_effect.gd" id="1_liiye"]
+[ext_resource type="Material" path="res://components/hit_fx/fx/ichor_drops_process.tres" id="2_a14g3"]
+[ext_resource type="BoxMesh" path="res://components/hit_fx/fx/ichor_drop_mesh.tres" id="3_qwjqf"]
+
+[node name="IchorBurst" type="Node3D"]
+script = ExtResource("1_liiye")
+lifetime = 1.2
+
+[node name="Drops" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 36
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.95
+process_material = ExtResource("2_a14g3")
+draw_pass_1 = ExtResource("3_qwjqf")

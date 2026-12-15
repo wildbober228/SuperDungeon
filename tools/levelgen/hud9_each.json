@@ -1,0 +1,105 @@
+[
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root",
+"instance_path": "res://ui/hud/location_title/location_title.tscn",
+"node_name": "LocationTitle"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root/LocationTitle",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root",
+"instance_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_name": "Objectives"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root/Objectives",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root",
+"instance_path": "res://ui/hud/skills/level_hud.tscn",
+"node_name": "LevelHud"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root/LevelHud",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://systems/game_state/game_state.tscn",
+"node_path": ".",
+"property": "progression",
+"value": "res://resources/skills/progression.tres"
+}
+],
+[
+"project_config",
+{
+"action": "add_input",
+"setting": "skill_1",
+"value": {
+"keycode": "1",
+"deadzone": 0.5
+}
+}
+],
+[
+"project_config",
+{
+"action": "add_input",
+"setting": "skill_2",
+"value": {
+"keycode": "2",
+"deadzone": 0.5
+}
+}
+],
+[
+"project_config",
+{
+"action": "add_input",
+"setting": "skill_3",
+"value": {
+"keycode": "3",
+"deadzone": 0.5
+}
+}
+]
+]

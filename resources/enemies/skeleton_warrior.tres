@@ -10,6 +10,7 @@ damage = 20.0
 move_speed = 3.5
 turn_speed = 5.0
 clinch_strength = 1.3
+xp_reward = 15
 aggro_range = 14.0
 lose_range = 22.0
 block_chance = 0.4

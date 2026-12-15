@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="1_at1k1"]
+
+[resource]
+script = ExtResource("1_at1k1")
+id = &"might"
+title = "Тяжёлая рука"
+description = "Меч бьёт на {v} сильнее"
+stat = 1
+per_rank = 0.08

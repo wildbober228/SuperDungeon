@@ -125,6 +125,50 @@ max_value = 0.2
 step = 0.001
 show_percentage = false
 
+[node name="AntialiasingLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Сглаживание"
+
+[node name="AntialiasingButton" type="Button" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "MSAA 4×"
+
+[node name="SsaoLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Затенение (SSAO)"
+
+[node name="SsaoButton" type="Button" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Вкл"
+
+[node name="FogLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Объёмный туман"
+
+[node name="FogButton" type="Button" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Вкл"
+
+[node name="GlowLabel" type="Label" parent="VBox/Grid"]
+layout_mode = 2
+text = "Свечение"
+
+[node name="GlowButton" type="Button" parent="VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Вкл"
+
 [node name="BackButton" type="Button" parent="VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 58)

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## красная виньетка при уроне, надпись смерти, отладочная строка (F3),
 ## рюкзак (Tab) и короткие сообщения («+ Кольцо», «Рюкзак полон»), масло в фонаре,
 ## отсчёт до возрождения, подъём флага рядом и объявление об освобождённой части.
+## Название локации при входе, глобальные цели справа сверху, опыт и выбор навыков.
 
 ## Как быстро светлый «след» на полоске HP догоняет здоровье, доля в секунду.
 @export var trail_speed: float = 1.5
@@ -20,6 +21,10 @@ extends CanvasLayer
 @export var flag_hud_range: float = 25.0
 ## Сколько висит объявление «часть освобождена», с.
 @export var announce_time: float = 6.0
+## Метка попадания мечом на прицеле: сколько гаснет, с, и цвета.
+@export var hit_mark_time: float = 0.25
+@export var hit_mark_color: Color = Color(0.85, 0.12, 0.08, 1.0)
+@export var crosshair_color: Color = Color(0.92, 0.86, 0.74, 0.75)
 
 var _local_player: Player
 var _flash: float = 0.0
@@ -28,6 +33,8 @@ var _notice_left: float = 0.0
 var _respawn_left: float = -1.0
 var _oil_fraction: float = 1.0
 var _announce_left: float = 0.0
+## Метка попадания: прицел вспыхивает красным и раздувается.
+var _hit_mark: float = 0.0
 
 @onready var _prompt: Label = %Prompt
 @onready var _debug: Label = %Debug
@@ -47,10 +54,16 @@ var _announce_left: float = 0.0
 @onready var _flag_bar: ProgressBar = %FlagBar
 @onready var _announce: Label = %Announce
 @onready var _voice_label: Label = %VoiceLabel
+@onready var _location_title: LocationTitle = %LocationTitle
+@onready var _objectives: ObjectivesPanel = %Objectives
+@onready var _level_hud: LevelHud = %LevelHud
+@onready var _crosshair: ColorRect = $Root/Crosshair
 
 
 func _ready() -> void:
 	Events.part_liberated.connect(_on_part_liberated)
+	_location_title.location_changed.connect(_objectives.set_location)
+	_level_hud.notice.connect(show_notice)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -64,12 +77,14 @@ func _process(delta: float) -> void:
 	var player := _find_local_player()
 	var target := player.get_interact_target() if player else null
 	_prompt.text = "[E] %s" % target.prompt if target else ""
+	_location_title.track(player)
 	_update_voice()
 	if _debug.visible:
 		_debug.text = "FPS %d   пинг %d мс   игроков %d" % [Engine.get_frames_per_second(), Net.get_ping_ms(), Net.players.size()]
 	_hp_trail.value = move_toward(_hp_trail.value, _hp_bar.value, _hp_bar.max_value * trail_speed * delta * 0.5) \
 		if _hp_trail.value > _hp_bar.value else _hp_bar.value
 	_flash = maxf(_flash - flash_decay * delta, 0.0)
+	_update_hit_mark(delta)
 	_notice_left = maxf(_notice_left - delta, 0.0)
 	if _respawn_left >= 0.0:
 		_respawn_left = maxf(_respawn_left - delta, 0.0)
@@ -86,6 +101,13 @@ func _process(delta: float) -> void:
 	_vignette.set_shader_parameter("intensity", clampf(maxf(_flash, pulse), 0.0, 1.0))
 
 
+func _update_hit_mark(delta: float) -> void:
+	_hit_mark = maxf(_hit_mark - delta / hit_mark_time, 0.0)
+	var k := _hit_mark * _hit_mark
+	_crosshair.color = crosshair_color.lerp(hit_mark_color, k)
+	_crosshair.scale = Vector2.ONE * (1.0 + 1.6 * k)
+
+
 func _find_local_player() -> Player:
 	if is_instance_valid(_local_player):
 		return _local_player
@@ -98,6 +120,7 @@ func _find_local_player() -> Player:
 
 func _bind(player: Player) -> void:
 	_local_player = player
+	_level_hud.bind(player.player_name)
 	var health := player.get_health()
 	var stamina := player.get_stamina()
 	var combat := player.get_combat()
@@ -106,6 +129,7 @@ func _bind(player: Player) -> void:
 	stamina.changed.connect(_on_stamina_changed)
 	combat.clinch_progress_changed.connect(_on_clinch_progress)
 	combat.state_changed.connect(_on_combat_state)
+	combat.hit_landed.connect(func() -> void: _hit_mark = 1.0)
 	var inventory := player.get_inventory()
 	_backpack.bind(inventory)
 	inventory.notice.connect(show_notice)
@@ -148,6 +172,8 @@ func _on_combat_state(state: int) -> void:
 	_clinch_label.visible = clinch
 	_death_label.visible = state == PlayerCombat.State.DEAD
 	_respawn_label.visible = state == PlayerCombat.State.DEAD
+	if state == PlayerCombat.State.GRABBED:
+		show_notice("Тебя держат! Зови напарника")
 
 
 func show_notice(text: String) -> void:

@@ -5,6 +5,8 @@ extends Node
 
 ## У всех, кто получил кадр, и у самого говорящего. Хук для хоррор-моба («слышит голос»).
 signal speaking(peer_id: int, loudness: float)
+## Кадр речи (PCM 16 бит) — свой отправленный или чужой принятый. Хоррор-моб запоминает фразы.
+signal frame_heard(peer_id: int, packet: PackedByteArray)
 
 const VOICE_CHANNEL: int = 2
 const MAX_PACKET_BYTES: int = 4096
@@ -166,6 +168,7 @@ func _handle_frame(samples: PackedFloat32Array) -> void:
 	_pre_roll.clear()
 	_receive.rpc(packet)
 	_mark_speaking(multiplayer.get_unique_id(), mic_level)
+	frame_heard.emit(multiplayer.get_unique_id(), packet)
 
 
 func _is_gate_open() -> bool:
@@ -200,6 +203,7 @@ func _receive(packet: PackedByteArray) -> void:
 		sum += sample * sample
 		frames[i] = Vector2(sample, sample)
 	_mark_speaking(peer_id, sqrt(sum / frames.size()))
+	frame_heard.emit(peer_id, packet)
 	var speaker: VoiceSpeaker = _speakers.get(peer_id)
 	if speaker:
 		speaker.push_frames(frames)

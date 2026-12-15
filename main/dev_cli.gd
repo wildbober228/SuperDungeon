@@ -24,6 +24,11 @@ extends Node
 ##   --voice-log                  раз в секунду: кто говорит, тембр, громкость и частота на шине Voice
 ##   --mic=off|ptt|voice[,порог]  режим микрофона на этот запуск (настройки не трогает); порог — для voice
 ##   --hurt=N@сек[,…]             ранить своего игрока на N HP
+##   --horror=сек[,…]             хост: хоррор-моб начинает охоту сейчас;  --horror-log  печатать ход охоты
+##   --mimic=сек[,…]              хост: проиграть чужой голос из норы (нужна запомненная фраза)
+##   --face-horror=сек[,…]        повернуть своего игрока лицом к хоррор-мобу (снимок моба);  --face-enemy — к ближайшему врагу
+##   --warp-horror=м@сек[,…]      встать в стольких метрах от хоррор-моба лицом к нему (спасение напарника)
+##   --xp=N@сек[,…]               хост: опыт партии;  --liberate=part_1@сек  хост: часть освобождена (цели)
 
 var _args: Dictionary = {}
 ## Снаряды, перед которыми --auto-block уже поднимал блок.
@@ -94,6 +99,42 @@ func _start() -> void:
 				if me:
 					me.get_combat().call("_take_damage", float(spec[0]))
 					print("DevCli: hurt %s → hp=%.0f" % [spec[0], me.get_health().hp]))
+	if _args.has("horror-log"):
+		HorrorDirector.log_enabled = true
+	if _args.has("horror"):
+		for t in _args["horror"].split(","):
+			_after(float(t), func() -> void:
+				var director := HorrorDirector.of(get_tree())
+				if director and multiplayer.is_server():
+					director.force_hunt()
+					print("DevCli: horror"))
+	if _args.has("xp"):
+		for item in _args["xp"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), func() -> void:
+				GameState.add_xp(int(spec[0]))
+				print("DevCli: xp=%d ур=%d навыки=%s" % [GameState.xp, GameState.get_level(), GameState.skill_ranks]))
+	if _args.has("liberate"):
+		for item in _args["liberate"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), func() -> void: GameState.liberate(StringName(spec[0])))
+	if _args.has("face-horror"):
+		for t in _args["face-horror"].split(","):
+			_after(float(t), _face_group.bind(Horror.GROUP))
+	if _args.has("warp-horror"):
+		for item in _args["warp-horror"].split(","):
+			var spec: PackedStringArray = item.split("@")
+			_after(float(spec[1]), _warp_to_horror.bind(float(spec[0])))
+	if _args.has("face-enemy"):
+		for t in _args["face-enemy"].split(","):
+			_after(float(t), _face_group.bind(&"enemies"))
+	if _args.has("mimic"):
+		for t in _args["mimic"].split(","):
+			_after(float(t), func() -> void:
+				var director := HorrorDirector.of(get_tree())
+				if director and multiplayer.is_server():
+					director.force_mimic()
+					print("DevCli: mimic"))
 	if _args.has("host"):
 		Net.host(player_name, port)
 	elif _args.has("join"):
@@ -286,6 +327,47 @@ func _warp(spec: String) -> void:
 	print("DevCli: warp — своего игрока нет")
 
 
+func _location_name(player: Player) -> String:
+	var area := LocationArea.locate(get_tree(), player.global_position + Vector3.UP * 0.9)
+	return "%s / %s" % [area.region, area.display_name] if area else "—"
+
+
+func _warp_to_horror(distance: float) -> void:
+	var horror := get_tree().get_first_node_in_group(Horror.GROUP) as Node3D
+	for node in get_tree().get_nodes_in_group("players"):
+		if node.is_multiplayer_authority() and horror:
+			var player := node as Node3D
+			var away := player.global_position - horror.global_position
+			away.y = 0.0
+			away = away.normalized() if away.length() > 0.1 else Vector3.BACK
+			player.global_position = horror.global_position + away * distance
+			_face_group(Horror.GROUP)
+			return
+	print("DevCli: warp-horror — нет моба или игрока")
+
+
+func _face_group(group: StringName) -> void:
+	for node in get_tree().get_nodes_in_group("players"):
+		if not node.is_multiplayer_authority():
+			continue
+		var player := node as Node3D
+		var target: Node3D = null
+		for other in get_tree().get_nodes_in_group(group):
+			if other.has_method("is_dead") and other.is_dead():
+				continue
+			if target == null or (other as Node3D).global_position.distance_to(player.global_position) \
+					< target.global_position.distance_to(player.global_position):
+				target = other as Node3D
+		if target == null:
+			break
+		var to := target.global_position + Vector3.UP * 1.3 - (player.global_position + Vector3.UP * 1.6)
+		player.rotation.y = atan2(-to.x, -to.z)
+		(player.get_node("%Head") as Node3D).rotation.x = atan2(to.y, Vector2(to.x, to.z).length())
+		print("DevCli: face %s %s" % [group, target.global_position.snapped(Vector3.ONE * 0.1)])
+		return
+	print("DevCli: face %s — нет цели или игрока" % group)
+
+
 func _give(item_id: StringName) -> void:
 	var inventory := InventoryComponent.of_peer(get_tree(), multiplayer.get_unique_id())
 	var item := ItemData.find(item_id)
@@ -339,7 +421,22 @@ func _dump() -> void:
 	var corpses := []
 	for node in get_tree().get_nodes_in_group("corpses"):
 		var corpse := node as Corpse
-		corpses.append("%s %s" % [corpse.get_title(), corpse.get_bag().entries])
+		corpses.append("%s @%s %s" % [corpse.get_title(), corpse.global_position.snapped(Vector3.ONE * 0.1), corpse.get_bag().entries])
+	var horrors := []
+	for node in get_tree().get_nodes_in_group(Horror.GROUP):
+		var horror := node as Horror
+		horrors.append("%s @%s" % [Horror.State.keys()[horror.anim_state], horror.global_position.snapped(Vector3.ONE * 0.1)])
+	var director := HorrorDirector.of(get_tree())
+	var mine := get_tree().get_nodes_in_group("players").filter(func(n: Node) -> bool: return n.is_multiplayer_authority())
+	var me: Array = get_tree().get_nodes_in_group("players").filter(func(n: Node) -> bool: return n.is_multiplayer_authority())
+	if not me.is_empty():
+		var p := me[0] as Player
+		print("DevCli: опыт xp=%d ур=%d навыки=%s мои: hp=%.0f/%.0f выносл=%.0f урон=%.1f удар=%.2fс локация=%s" % [GameState.xp,
+			GameState.get_level(), GameState.skill_ranks, p.get_health().hp, p.get_health().max_hp,
+			p.get_stamina().max_stamina, p.get_combat().weapon.damage, p.get_combat().weapon.attack_duration,
+			_location_name(p)])
+	print("DevCli: horror мобы=%s режиссёр=[%s] мой бой=%s" % [horrors, director.status() if director else "нет",
+		PlayerCombat.State.keys()[(mine[0] as Player).get_combat().state] if not mine.is_empty() else "?"])
 	print("DevCli: dump id=%d деньги=%d players=%s enemies=[%s] items=[%s] corpses=[%s]" % [multiplayer.get_unique_id(), GameState.money,
 		", ".join(lines), "; ".join(enemies), "; ".join(items), "; ".join(corpses)])
 

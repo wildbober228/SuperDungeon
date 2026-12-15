@@ -1,0 +1,3396 @@
+[
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/vitality.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "id",
+"value": "vitality"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "title",
+"value": "Крепкое тело"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "description",
+"value": "+{v} к запасу здоровья"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "stat",
+"value": 0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "per_rank",
+"value": 12.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "percent",
+"value": false
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/vitality.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/might.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "id",
+"value": "might"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "title",
+"value": "Тяжёлая рука"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "description",
+"value": "Меч бьёт на {v} сильнее"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "stat",
+"value": 1
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "per_rank",
+"value": 0.08
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/might.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/haste.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "id",
+"value": "haste"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "title",
+"value": "Быстрый клинок"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "description",
+"value": "Удар на {v} быстрее"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "stat",
+"value": 2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "per_rank",
+"value": 0.05
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/haste.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/endurance.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "id",
+"value": "endurance"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "title",
+"value": "Выносливость"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "description",
+"value": "+{v} к запасу выносливости"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "stat",
+"value": 3
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "per_rank",
+"value": 12.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "percent",
+"value": false
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/endurance.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/second_wind.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "id",
+"value": "second_wind"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "title",
+"value": "Второе дыхание"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "description",
+"value": "Выносливость восстанавливается на {v} быстрее"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "stat",
+"value": 4
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "per_rank",
+"value": 0.1
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/second_wind.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/swift.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "id",
+"value": "swift"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "title",
+"value": "Лёгкий шаг"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "description",
+"value": "Ходьба и бег на {v} быстрее"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "stat",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "per_rank",
+"value": 0.04
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/swift.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/bloodthirst.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "id",
+"value": "bloodthirst"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "title",
+"value": "Жажда крови"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "description",
+"value": "Каждое попадание мечом лечит {v} HP"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "stat",
+"value": 6
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "per_rank",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "percent",
+"value": false
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/bloodthirst.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/steady.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "id",
+"value": "steady"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "title",
+"value": "Стальная стойка"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "description",
+"value": "Блок тратит на {v} меньше выносливости"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "stat",
+"value": 7
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "per_rank",
+"value": 0.08
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/steady.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/grip.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "id",
+"value": "grip"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "title",
+"value": "Мёртвая хватка"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "description",
+"value": "Клинч побеждаешь на {v} быстрее"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "stat",
+"value": 8
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "per_rank",
+"value": 0.12
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/grip.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/thrift.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "id",
+"value": "thrift"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "title",
+"value": "Бережливость"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "description",
+"value": "Масло в фонаре горит на {v} медленнее"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "stat",
+"value": 9
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "per_rank",
+"value": 0.1
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/thrift.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/quiet.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "id",
+"value": "quiet"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "title",
+"value": "Тихий шаг"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "description",
+"value": "Тварь в стенах слышит твой бег, удары и голос на {v} хуже"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "stat",
+"value": 10
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "per_rank",
+"value": 0.12
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "percent",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/quiet.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/regen.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "script",
+"value": "res://resources/skills/skill_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "id",
+"value": "regen"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "title",
+"value": "Живучесть"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "description",
+"value": "+{v} HP в секунду"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "stat",
+"value": 11
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "per_rank",
+"value": 0.3
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "percent",
+"value": false
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/regen.tres",
+"property": "max_rank",
+"value": 5
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/skills/progression.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/progression.tres",
+"property": "script",
+"value": "res://resources/skills/progression_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/progression.tres",
+"property": "first_level_xp",
+"value": 50
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/progression.tres",
+"property": "xp_growth",
+"value": 1.25
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/progression.tres",
+"property": "max_level",
+"value": 40
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/skills/progression.tres",
+"property": "choices",
+"value": 3
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/objectives/part_1.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_1.tres",
+"property": "script",
+"value": "res://resources/objectives/objective_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_1.tres",
+"property": "title",
+"value": "Поднимите флаг над Частью 1"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_1.tres",
+"property": "hint",
+"value": "Башня за главным залом. Держите E у флагштока и отбивайтесь от волн нежити."
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_1.tres",
+"property": "part_id",
+"value": "part_1"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/objectives/part_2.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_2.tres",
+"property": "script",
+"value": "res://resources/objectives/objective_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_2.tres",
+"property": "title",
+"value": "Поднимите флаг над Частью 2"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_2.tres",
+"property": "hint",
+"value": "Путь — через погреба: лестница в главном зале, дальше на восток к цистерне. Флаг — на колокольне."
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_2.tres",
+"property": "part_id",
+"value": "part_2"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/objectives/part_3.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_3.tres",
+"property": "script",
+"value": "res://resources/objectives/objective_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_3.tres",
+"property": "title",
+"value": "Поднимите флаг над донжоном"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_3.tres",
+"property": "hint",
+"value": "Путь к донжону лежит через Катакомбы. Их ещё предстоит найти."
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/part_3.tres",
+"property": "part_id",
+"value": "part_3"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/objectives/objectives.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/objectives.tres",
+"property": "script",
+"value": "res://resources/objectives/objective_list.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/objectives.tres",
+"property": "goal",
+"value": "Отбить замок"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/objectives.tres",
+"property": "finished",
+"value": "Замок отбит!"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/objectives/objectives.tres",
+"property": "side_hint",
+"value": "Добычу — торговцу на опушке. Под землёй не шумите."
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/enemies/zombie.tres",
+"property": "xp_reward",
+"value": 10
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/enemies/skeleton_warrior.tres",
+"property": "xp_reward",
+"value": 15
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/enemies/skeleton_archer.tres",
+"property": "xp_reward",
+"value": 15
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/enemies/skeleton_mage.tres",
+"property": "xp_reward",
+"value": 20
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/enemies/training_dummy.tres",
+"property": "xp_reward",
+"value": 0
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://ui/theme/bar_xp_style.tres",
+"type": "StyleBoxFlat"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://ui/theme/bar_xp_style.tres",
+"property": "bg_color",
+"value": {
+"r": 0.42,
+"g": 0.6,
+"b": 0.82,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://ui/theme/bar_xp_style.tres",
+"property": "corner_radius_top_left",
+"value": 2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://ui/theme/bar_xp_style.tres",
+"property": "corner_radius_top_right",
+"value": 2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://ui/theme/bar_xp_style.tres",
+"property": "corner_radius_bottom_right",
+"value": 2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://ui/theme/bar_xp_style.tres",
+"property": "corner_radius_bottom_left",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_type": "Control",
+"node_name": "LocationTitle"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://ui/hud/location_title/location_title.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "anchor_left",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "anchor_right",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "anchor_bottom",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "offset_left",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "offset_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "offset_right",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"property": "offset_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "Region"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "theme_override_font_sizes/font_size",
+"value": 26
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "theme_override_fonts/font",
+"value": "res://assets/fonts/AlegreyaSC-Regular.ttf"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "theme_override_colors/font_color",
+"value": {
+"r": 0.82,
+"g": 0.68,
+"b": 0.42,
+"a": 1.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "anchor_left",
+"value": 0.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "anchor_right",
+"value": 0.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "anchor_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "offset_left",
+"value": -700.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "offset_top",
+"value": 250.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "offset_right",
+"value": 700.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Region",
+"property": "offset_bottom",
+"value": 286.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "Place"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "theme_type_variation",
+"value": "HeaderLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "theme_override_font_sizes/font_size",
+"value": 64
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "theme_override_colors/font_shadow_color",
+"value": {
+"r": 0.0,
+"g": 0.0,
+"b": 0.0,
+"a": 0.9
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "theme_override_constants/shadow_offset_x",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "theme_override_constants/shadow_offset_y",
+"value": 4
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "anchor_left",
+"value": 0.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "anchor_right",
+"value": 0.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "anchor_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "offset_left",
+"value": -800.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "offset_top",
+"value": 284.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "offset_right",
+"value": 800.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/location_title/location_title.tscn",
+"node_path": "Place",
+"property": "offset_bottom",
+"value": 364.0
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_type": "VBoxContainer",
+"node_name": "Objectives"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://ui/hud/objectives/objectives_panel.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "objectives",
+"value": "res://resources/objectives/objectives.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "theme_override_constants/separation",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "anchor_left",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "anchor_right",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "anchor_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "offset_left",
+"value": -560.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "offset_top",
+"value": 30.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "offset_right",
+"value": -30.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"property": "offset_bottom",
+"value": 330.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "LocationLine"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "LocationLine",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "LocationLine",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "LocationLine",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "LocationLine",
+"property": "theme_override_font_sizes/font_size",
+"value": 20
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "LocationLine",
+"property": "horizontal_alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "Header"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "text",
+"value": "Цель"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "theme_override_font_sizes/font_size",
+"value": 20
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "horizontal_alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "theme_override_fonts/font",
+"value": "res://assets/fonts/AlegreyaSC-Regular.ttf"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "Header",
+"property": "theme_override_colors/font_color",
+"value": {
+"r": 0.82,
+"g": 0.68,
+"b": 0.42,
+"a": 1.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "ObjectiveTitle"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveTitle",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveTitle",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveTitle",
+"property": "theme_type_variation",
+"value": "PromptLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveTitle",
+"property": "autowrap_mode",
+"value": 3
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveTitle",
+"property": "theme_override_font_sizes/font_size",
+"value": 26
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveTitle",
+"property": "horizontal_alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "ObjectiveHint"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveHint",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveHint",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveHint",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveHint",
+"property": "autowrap_mode",
+"value": 3
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveHint",
+"property": "theme_override_font_sizes/font_size",
+"value": 19
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveHint",
+"property": "horizontal_alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "ObjectiveProgress"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveProgress",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveProgress",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveProgress",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveProgress",
+"property": "theme_override_font_sizes/font_size",
+"value": 18
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "ObjectiveProgress",
+"property": "horizontal_alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "SideHint"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "SideHint",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "SideHint",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "SideHint",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "SideHint",
+"property": "autowrap_mode",
+"value": 3
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "SideHint",
+"property": "theme_override_font_sizes/font_size",
+"value": 17
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/objectives/objectives_panel.tscn",
+"node_path": "SideHint",
+"property": "horizontal_alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_type": "PanelContainer",
+"node_name": "SkillCard"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://ui/hud/skills/skill_card.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": ".",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": ".",
+"property": "custom_minimum_size",
+"value": {
+"x": 330.0,
+"y": 160.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": ".",
+"node_type": "VBoxContainer",
+"node_name": "Box"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box",
+"property": "theme_override_constants/separation",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box",
+"node_type": "Label",
+"node_name": "Key"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Key",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Key",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Key",
+"property": "theme_type_variation",
+"value": "PromptLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Key",
+"property": "theme_override_font_sizes/font_size",
+"value": 22
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Key",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box",
+"node_type": "Label",
+"node_name": "Title"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Title",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Title",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Title",
+"property": "theme_type_variation",
+"value": "HeaderLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Title",
+"property": "theme_override_font_sizes/font_size",
+"value": 30
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Title",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box",
+"node_type": "Label",
+"node_name": "Ranks"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Ranks",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Ranks",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Ranks",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Ranks",
+"property": "theme_override_font_sizes/font_size",
+"value": 18
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Ranks",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Ranks",
+"property": "theme_override_colors/font_color",
+"value": {
+"r": 0.82,
+"g": 0.68,
+"b": 0.42,
+"a": 1.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box",
+"node_type": "Label",
+"node_name": "Description"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "autowrap_mode",
+"value": 3
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "custom_minimum_size",
+"value": {
+"x": 290.0,
+"y": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "theme_override_font_sizes/font_size",
+"value": 20
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/skill_card.tscn",
+"node_path": "Box/Description",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_type": "Control",
+"node_name": "LevelHud"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://ui/hud/skills/level_hud.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "anchor_left",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "anchor_right",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "anchor_bottom",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "offset_left",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "offset_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "offset_right",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"property": "offset_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"node_type": "ProgressBar",
+"node_name": "XpBar"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "theme_type_variation",
+"value": "XpBar"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "max_value",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "step",
+"value": 0.001
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "show_percentage",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "anchor_left",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "anchor_right",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "anchor_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "offset_left",
+"value": 24.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "offset_top",
+"value": 8.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "offset_right",
+"value": -24.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "XpBar",
+"property": "offset_bottom",
+"value": 16.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"node_type": "Label",
+"node_name": "LevelLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "theme_type_variation",
+"value": "HintLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "text",
+"value": "Ур. 1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "theme_override_font_sizes/font_size",
+"value": 20
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "horizontal_alignment",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "anchor_left",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "anchor_top",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "anchor_right",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "anchor_bottom",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "offset_left",
+"value": 24.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "offset_top",
+"value": 18.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "offset_right",
+"value": 300.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelLabel",
+"property": "offset_bottom",
+"value": 46.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"node_type": "VBoxContainer",
+"node_name": "Picker"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "theme_override_constants/separation",
+"value": 8
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "alignment",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "anchor_left",
+"value": 0.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "anchor_top",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "anchor_right",
+"value": 0.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "anchor_bottom",
+"value": 1.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "offset_left",
+"value": -560.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "offset_top",
+"value": -340.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "offset_right",
+"value": 560.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"property": "offset_bottom",
+"value": -120.0
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"node_type": "Label",
+"node_name": "PickerHeader"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/PickerHeader",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/PickerHeader",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/PickerHeader",
+"property": "theme_type_variation",
+"value": "PromptLabel"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/PickerHeader",
+"property": "theme_override_font_sizes/font_size",
+"value": 26
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/PickerHeader",
+"property": "horizontal_alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker",
+"node_type": "HBoxContainer",
+"node_name": "Cards"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards",
+"property": "mouse_filter",
+"value": 2
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards",
+"property": "alignment",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards",
+"property": "theme_override_constants/separation",
+"value": 16
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards",
+"instance_path": "res://ui/hud/skills/skill_card.tscn",
+"node_name": "Card1"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards/Card1",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards",
+"instance_path": "res://ui/hud/skills/skill_card.tscn",
+"node_name": "Card2"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards/Card2",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards",
+"instance_path": "res://ui/hud/skills/skill_card.tscn",
+"node_name": "Card3"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "Picker/Cards/Card3",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer",
+"node_name": "LevelUpSound"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelUpSound",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelUpSound",
+"property": "stream",
+"value": "res://assets/sounds/oga_80_rpg/spell_01.ogg"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelUpSound",
+"property": "volume_db",
+"value": -4.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/skills/level_hud.tscn",
+"node_path": "LevelUpSound",
+"property": "bus",
+"value": "SFX"
+}
+]
+]

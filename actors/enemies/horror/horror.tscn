@@ -1,0 +1,120 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/horror/horror.gd" id="1_4hw15"]
+[ext_resource type="Resource" path="res://resources/enemies/horror.tres" id="2_nxjy8"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_General.glb" id="3_mxd0c"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_CombatMelee.glb" id="4_0pfi2"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_Special.glb" id="5_mvyly"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_MovementBasic.glb" id="6_48pnv"]
+[ext_resource type="AnimationLibrary" path="res://assets/models/kaykit_animations/Rig_Medium_MovementAdvanced.glb" id="7_bi4od"]
+[ext_resource type="Material" path="res://actors/enemies/horror/horror_dark_material.tres" id="8_pc0w6"]
+[ext_resource type="Material" path="res://actors/enemies/horror/horror_face_material.tres" id="9_us2u4"]
+[ext_resource type="Shape3D" path="res://actors/enemies/horror/horror_capsule.tres" id="10_821yh"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_skeletons/characters/Skeleton_Rogue.glb" id="11_1re6e"]
+[ext_resource type="PackedScene" path="res://components/hurtbox/hurtbox.tscn" id="12_crtst"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="13_hrwok"]
+[ext_resource type="Shape3D" path="res://actors/enemies/horror/horror_hurt_shape.tres" id="14_hrwok"]
+[ext_resource type="SceneReplicationConfig" path="res://actors/enemies/horror/horror_sync.tres" id="15_dgnfo"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_footstep.tres" id="16_ppx7q"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_horror_scream.tres" id="17_0kutk"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_horror_grab.tres" id="18_5gd35"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_bone_hit.tres" id="19_j8r57"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_horror_crawl.tres" id="20_sblu2"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/hit_fx.tscn" id="21_rxq6a"]
+[ext_resource type="Script" path="res://components/hit_fx/hit_fx.gd" id="22_54f18"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/fx/ichor_burst.tscn" id="23_54f18"]
+
+[node name="Horror" type="CharacterBody3D"]
+collision_layer = 4
+script = ExtResource("1_4hw15")
+data = ExtResource("2_nxjy8")
+general_library = ExtResource("3_mxd0c")
+combat_library = ExtResource("4_0pfi2")
+special_library = ExtResource("5_mvyly")
+movement_library = ExtResource("6_48pnv")
+advanced_library = ExtResource("7_bi4od")
+dark_material = ExtResource("8_pc0w6")
+face_material = ExtResource("9_us2u4")
+face_meshes = PackedStringArray("Head", "Jaw")
+hidden_meshes = PackedStringArray("Eyes")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = ExtResource("10_821yh")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("11_1re6e")]
+unique_name_in_owner = true
+transform = Transform3D(-0.62, 0, -9.36174e-08, 0, 1.12, 0, 9.36174e-08, 0, -0.62, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+root_node = NodePath("../Model")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+unique_name_in_owner = true
+path_desired_distance = 0.6
+path_postprocessing = 1
+height = 1.8
+radius = 0.4
+
+[node name="Hurtbox" type="Area3D" parent="." instance=ExtResource("12_crtst")]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_hrwok")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = ExtResource("14_hrwok")
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = ExtResource("15_dgnfo")
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+stream = ExtResource("16_ppx7q")
+volume_db = -16.0
+unit_size = 2.5
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="ScreamSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+stream = ExtResource("17_0kutk")
+volume_db = 2.0
+unit_size = 8.0
+max_distance = 60.0
+bus = &"SFX"
+
+[node name="GrabSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+stream = ExtResource("18_5gd35")
+unit_size = 5.0
+max_distance = 40.0
+bus = &"SFX"
+
+[node name="HitSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+stream = ExtResource("19_j8r57")
+volume_db = -4.0
+unit_size = 3.0
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="CrawlSound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+stream = ExtResource("20_sblu2")
+volume_db = -6.0
+unit_size = 3.0
+max_distance = 20.0
+bus = &"SFX"
+
+[node name="HitFx" type="Node" parent="." instance=ExtResource("21_rxq6a")]
+script = ExtResource("22_54f18")
+burst_scene = ExtResource("23_54f18")

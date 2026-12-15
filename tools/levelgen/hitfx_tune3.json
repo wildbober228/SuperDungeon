@@ -1,0 +1,51 @@
+[
+[
+"scene_action",
+{
+"action": "remove",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "amount",
+"value": 28
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "spread",
+"value": 60.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "initial_velocity_max",
+"value": 5.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chip_mesh.tres",
+"property": "size",
+"value": {
+"x": 0.04,
+"y": 0.04,
+"z": 0.04
+}
+}
+]
+]

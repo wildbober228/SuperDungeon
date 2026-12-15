@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_xmswo"]
 [ext_resource type="Material" path="res://shaders/damage_vignette/damage_vignette_material.tres" id="2_4d6w6"]
@@ -15,6 +15,13 @@
 [ext_resource type="Script" path="res://ui/map/map_window.gd" id="13_5mn0o"]
 [ext_resource type="Texture2D" path="res://ui/map/map_surface.png" id="14_3mxrk"]
 [ext_resource type="Texture2D" path="res://ui/map/map_under.png" id="15_6gxmt"]
+[ext_resource type="PackedScene" path="res://ui/hud/location_title/location_title.tscn" id="16_olkg6"]
+[ext_resource type="Script" path="res://ui/hud/location_title/location_title.gd" id="17_hk13k"]
+[ext_resource type="PackedScene" path="res://ui/hud/objectives/objectives_panel.tscn" id="18_m6r7j"]
+[ext_resource type="Script" path="res://ui/hud/objectives/objectives_panel.gd" id="19_3rj2y"]
+[ext_resource type="Resource" path="res://resources/objectives/objectives.tres" id="20_sm7np"]
+[ext_resource type="PackedScene" path="res://ui/hud/skills/level_hud.tscn" id="21_sm7np"]
+[ext_resource type="Script" path="res://ui/hud/skills/level_hud.gd" id="22_wkyli"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_xmswo")
@@ -38,6 +45,7 @@ offset_left = -3.0
 offset_top = -3.0
 offset_right = 3.0
 offset_bottom = 3.0
+pivot_offset = Vector2(3, 3)
 mouse_filter = 2
 color = Color(0.92, 0.86, 0.74, 0.75)
 
@@ -335,3 +343,41 @@ offset_top = 56.0
 offset_right = 600.0
 offset_bottom = 200.0
 theme_type_variation = &"HintLabel"
+
+[node name="LocationTitle" type="Control" parent="Root" instance=ExtResource("16_olkg6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_hk13k")
+
+[node name="Objectives" type="VBoxContainer" parent="Root" instance=ExtResource("18_m6r7j")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = 330.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+script = ExtResource("19_3rj2y")
+objectives = ExtResource("20_sm7np")
+
+[node name="LevelHud" type="Control" parent="Root" instance=ExtResource("21_sm7np")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("22_wkyli")

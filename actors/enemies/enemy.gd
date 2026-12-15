@@ -80,6 +80,8 @@ var _swing_age: float = 0.0
 var _swing_rolled: bool = true
 
 @onready var _model: Node3D = %Model
+## Кровь, раны, пятна от ударов (компонент HitFx; у манекена его нет).
+@onready var _hit_fx: HitFx = get_node_or_null("HitFx")
 @onready var _anim: AnimationPlayer = %AnimationPlayer
 @onready var _agent: NavigationAgent3D = %Agent
 @onready var _health: HealthComponent = %Health
@@ -133,11 +135,18 @@ func _ready() -> void:
 
 func _dress_model() -> void:
 	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		# Слой тел: на него ложатся раны от ударов (HitFx).
+		mesh.layers |= HitFx.BODY_LAYER
 		for part in hidden_meshes:
 			if part in String(mesh.name):
 				mesh.visible = false
 		if skin_material:
 			mesh.material_override = skin_material
+
+
+## Закрывается ли щитом от удара с этой стороны (у всех пиров, по anim_state): тогда крови нет.
+func is_shielding_from(point: Vector3) -> bool:
+	return anim_state == State.BLOCK and _angle_to(point) <= data.block_angle * 0.5
 
 
 func is_dead() -> bool:
@@ -162,6 +171,8 @@ func receive_hit(damage: float, attacker: Node3D) -> void:
 	_health.apply_damage(damage)
 	if _health.is_dead():
 		_die()
+		if attacker is Player:
+			GameState.add_xp(data.xp_reward)
 		return
 	# Напарник сбил моба с игрока в клинче.
 	if _state == State.CLINCH and attacker != _target:
@@ -438,6 +449,8 @@ func _update_far(delta: float) -> void:
 func _on_damaged(_amount: float) -> void:
 	_flinch = 1.0
 	_hit_sound.play()
+	if _hit_fx:
+		_hit_fx.play_confirmed()
 	if _health.hp > 0.0 and randf() < 0.5:
 		_voice_sound.stop()
 		_pain_sound.play()

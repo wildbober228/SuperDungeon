@@ -60,7 +60,7 @@ spawn_path = NodePath("../Players")
 unique_name_in_owner = true
 
 [node name="EnemySpawner" type="MultiplayerSpawner" parent="WorldView/GameViewport/World"]
-_spawnable_scenes = PackedStringArray("res://actors/enemies/zombie/zombie.tscn", "res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn", "res://actors/enemies/skeleton_archer/skeleton_archer.tscn", "res://actors/enemies/skeleton_mage/skeleton_mage.tscn")
+_spawnable_scenes = PackedStringArray("res://actors/enemies/zombie/zombie.tscn", "res://actors/enemies/skeleton_warrior/skeleton_warrior.tscn", "res://actors/enemies/skeleton_archer/skeleton_archer.tscn", "res://actors/enemies/skeleton_mage/skeleton_mage.tscn", "res://actors/enemies/horror/horror.tscn")
 spawn_path = NodePath("../Enemies")
 
 [node name="Items" type="Node3D" parent="WorldView/GameViewport/World"]

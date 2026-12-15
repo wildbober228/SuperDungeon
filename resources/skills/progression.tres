@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ProgressionData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/progression_data.gd" id="1_f1m7j"]
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="2_pve55"]
+[ext_resource type="Resource" path="res://resources/skills/vitality.tres" id="s3_vitality"]
+[ext_resource type="Resource" path="res://resources/skills/might.tres" id="s4_might"]
+[ext_resource type="Resource" path="res://resources/skills/haste.tres" id="s5_haste"]
+[ext_resource type="Resource" path="res://resources/skills/endurance.tres" id="s6_endurance"]
+[ext_resource type="Resource" path="res://resources/skills/second_wind.tres" id="s7_second_wind"]
+[ext_resource type="Resource" path="res://resources/skills/swift.tres" id="s8_swift"]
+[ext_resource type="Resource" path="res://resources/skills/bloodthirst.tres" id="s9_bloodthirst"]
+[ext_resource type="Resource" path="res://resources/skills/steady.tres" id="s10_steady"]
+[ext_resource type="Resource" path="res://resources/skills/grip.tres" id="s11_grip"]
+[ext_resource type="Resource" path="res://resources/skills/thrift.tres" id="s12_thrift"]
+[ext_resource type="Resource" path="res://resources/skills/quiet.tres" id="s13_quiet"]
+[ext_resource type="Resource" path="res://resources/skills/regen.tres" id="s14_regen"]
+
+[resource]
+script = ExtResource("1_f1m7j")
+skills = Array[ExtResource("2_pve55")]([ExtResource("s3_vitality"), ExtResource("s4_might"), ExtResource("s5_haste"), ExtResource("s6_endurance"), ExtResource("s7_second_wind"), ExtResource("s8_swift"), ExtResource("s9_bloodthirst"), ExtResource("s10_steady"), ExtResource("s11_grip"), ExtResource("s12_thrift"), ExtResource("s13_quiet"), ExtResource("s14_regen")])

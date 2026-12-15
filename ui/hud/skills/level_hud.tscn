@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/skills/level_hud.gd" id="1_3mu26"]
+[ext_resource type="PackedScene" path="res://ui/hud/skills/skill_card.tscn" id="2_ddkg2"]
+[ext_resource type="Script" path="res://ui/hud/skills/skill_card.gd" id="3_tuill"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/spell_01.ogg" id="4_tuill"]
+
+[node name="LevelHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_3mu26")
+
+[node name="XpBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 8.0
+offset_right = -24.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_type_variation = &"XpBar"
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 300.0
+offset_bottom = 46.0
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 20
+text = "Ур. 1"
+
+[node name="Picker" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -340.0
+offset_right = 560.0
+offset_bottom = -120.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="PickerHeader" type="Label" parent="Picker"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Picker"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Card1" type="PanelContainer" parent="Picker/Cards" instance=ExtResource("2_ddkg2")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 160)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_tuill")
+
+[node name="Card2" type="PanelContainer" parent="Picker/Cards" instance=ExtResource("2_ddkg2")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 160)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_tuill")
+
+[node name="Card3" type="PanelContainer" parent="Picker/Cards" instance=ExtResource("2_ddkg2")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 160)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_tuill")
+
+[node name="LevelUpSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_tuill")
+volume_db = -4.0
+bus = &"SFX"

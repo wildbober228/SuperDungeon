@@ -1,0 +1,86 @@
+[
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "Scrape"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": "Scrape",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 1.3,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": "Scrape",
+"property": "stream",
+"value": "res://resources/sfx/sfx_horror_scrape.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": "Scrape",
+"property": "volume_db",
+"value": -2.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": "Scrape",
+"property": "unit_size",
+"value": 5.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": "Scrape",
+"property": "max_distance",
+"value": 30.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://levels/pieces/horror_hole/horror_hole.tscn",
+"node_path": "Scrape",
+"property": "bus",
+"value": "SFX"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://levels/castle/castle.tscn",
+"node_path": ".",
+"instance_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_name": "HorrorDirector"
+}
+]
+]

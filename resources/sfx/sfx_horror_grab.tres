@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=5 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_monster_01.ogg" id="1_b3v11"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_monster_02.ogg" id="2_21lc5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_monster_03.ogg" id="3_sgta7"]
+[ext_resource type="AudioStream" path="res://assets/sounds/oga_80_rpg/creature_monster_04.ogg" id="4_7klmb"]
+
+[resource]
+random_pitch = 1.1
+random_volume_offset_db = 2.0
+streams_count = 4
+stream_0/stream = ExtResource("1_b3v11")
+stream_1/stream = ExtResource("2_21lc5")
+stream_2/stream = ExtResource("3_sgta7")
+stream_3/stream = ExtResource("4_7klmb")

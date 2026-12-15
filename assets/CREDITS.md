@@ -65,3 +65,14 @@
 | `res://ui/main_menu/menu_bg.jpg` | фон меню: замок на холме ночью, low poly |
 | `res://ui/theme/panel_frame.png` | рамка панели, 9-slice (уменьшена до 384 px) |
 | `res://ui/theme/button_*.png` | кнопка; состояния наведения, нажатия и недоступности получены PIL из одной картинки |
+
+## Свои текстуры эффектов (нарисованы скриптом, 2026-12-14)
+
+`tools/fx_textures.py` (PIL, многоугольники под low poly), без внешних источников.
+
+| Где используется | Что |
+|---|---|
+| `res://assets/textures/fx/blood_splatter.png` | пятно крови на полу |
+| `res://assets/textures/fx/ichor_splatter.png` | чёрная жижа (пока не используется) |
+| `res://assets/textures/fx/wound_cuts.png` | порезы на теле зомби |
+| `res://assets/textures/fx/bone_cracks.png` | трещины на костях скелетов |

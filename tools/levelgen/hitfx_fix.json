@@ -1,0 +1,2 @@
+[["resource_action",{"action":"create","path":"res://components/hit_fx/fx/bone_dust_process.tres","type":"ParticleProcessMaterial"}],
+ ["resource_action",{"action":"create","path":"res://components/hit_fx/fx/bone_dust_mesh.tres","type":"BoxMesh"}]]

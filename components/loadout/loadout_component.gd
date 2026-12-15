@@ -120,7 +120,9 @@ func _physics_process(delta: float) -> void:
 	var player := owner as Player
 	if not player.is_alive() or (not burn_in_hub and HubArea.contains(get_tree(), player)):
 		return
-	_oil_exact = maxf(_oil_exact - get_lantern().burn_per_second * delta, 0.0)
+	# Навык «Бережливость»: масло горит медленнее.
+	var thrift := clampf(player.get_skill_bonus(SkillData.Stat.OIL_SAVING), 0.0, 0.8)
+	_oil_exact = maxf(_oil_exact - get_lantern().burn_per_second * (1.0 - thrift) * delta, 0.0)
 	if absf(_oil_exact - oil) >= oil_sync_step or _oil_exact <= 0.0:
 		oil = _oil_exact
 
@@ -180,7 +182,8 @@ func _drop_everything() -> void:
 	var spawner := CorpseSpawner.of(get_tree())
 	if spawner == null:
 		return
-	var corpse := spawner.spawn_corpse(player.global_position, player.global_rotation.y, player.player_name)
+	# Убитого хоррор-мобом он утаскивает: останки ложатся в его логове.
+	var corpse := spawner.spawn_corpse(Horror.remains_spot(player), player.global_rotation.y, player.player_name)
 	var bag := corpse.get_bag()
 	for item in _inventory().take_all():
 		bag.add_item(item)

@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/fx/wound_cuts.png" id="1_oovx3"]
+[ext_resource type="Script" path="res://components/hit_fx/fading_decal.gd" id="1_xlto0"]
+
+[node name="WoundCuts" type="Decal"]
+size = Vector3(0.38, 0.8, 0.38)
+texture_albedo = ExtResource("1_oovx3")
+normal_fade = 0.4
+cull_mask = 8
+script = ExtResource("1_xlto0")
+life = 600.0

@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://levels/pieces/horror_hole/horror_hole.gd" id="1_fl8op"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/wall_broken.gltf" id="2_vuhjm"]
+[ext_resource type="Shape3D" path="res://levels/pieces/wall/wall_shape.tres" id="3_u4on7"]
+[ext_resource type="BoxMesh" path="res://levels/pieces/horror_hole/void_mesh.tres" id="4_rvhoh"]
+[ext_resource type="AudioStream" path="res://resources/sfx/sfx_horror_scrape.tres" id="5_d1vqc"]
+[ext_resource type="PackedScene" path="res://assets/models/kaykit_dungeon/wall.gltf" id="6_148jw"]
+
+[node name="HorrorHole" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_fl8op")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_vuhjm")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = ExtResource("3_u4on7")
+
+[node name="Void" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.2)
+cast_shadow = 0
+mesh = ExtResource("4_rvhoh")
+
+[node name="Exit" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 1.1)
+
+[node name="Scrape" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+stream = ExtResource("5_d1vqc")
+volume_db = -2.0
+unit_size = 5.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="Sealed" type="Node3D" parent="." instance=ExtResource("6_148jw")]
+visible = false

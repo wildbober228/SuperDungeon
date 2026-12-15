@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjectiveList" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/objectives/objective_data.gd" id="1_5c2e8"]
+[ext_resource type="Script" path="res://resources/objectives/objective_list.gd" id="2_sgxl7"]
+[ext_resource type="Resource" path="res://resources/objectives/part_1.tres" id="o3_part_1"]
+[ext_resource type="Resource" path="res://resources/objectives/part_2.tres" id="o4_part_2"]
+[ext_resource type="Resource" path="res://resources/objectives/part_3.tres" id="o5_part_3"]
+
+[resource]
+script = ExtResource("2_sgxl7")
+objectives = Array[ExtResource("1_5c2e8")]([ExtResource("o3_part_1"), ExtResource("o4_part_2"), ExtResource("o5_part_3")])
+goal = "Отбить замок"
+side_hint = "Добычу — торговцу на опушке. Под землёй не шумите."

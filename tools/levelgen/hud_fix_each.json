@@ -1,0 +1,22 @@
+[
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root/Objectives",
+"property": "layout_mode",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://ui/hud/hud.tscn",
+"node_path": "Root/Objectives",
+"property": "anchors_preset",
+"value": -1
+}
+]
+]

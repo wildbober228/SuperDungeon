@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://actors/enemies/enemy.gd" id="1_d8am3"]
 [ext_resource type="Resource" path="res://resources/enemies/zombie.tres" id="2_f67x1"]
@@ -20,6 +20,11 @@
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_hit_flesh.tres" id="18_k618s"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_zombie_hurt.tres" id="19_hrl4h"]
 [ext_resource type="AudioStream" path="res://resources/sfx/sfx_zombie_death.tres" id="20_23kq2"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/hit_fx.tscn" id="21_hd1sx"]
+[ext_resource type="Script" path="res://components/hit_fx/hit_fx.gd" id="22_o7f5m"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/fx/blood_burst.tscn" id="23_o7f5m"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/fx/wound_cuts.tscn" id="24_23hhx"]
+[ext_resource type="PackedScene" path="res://components/hit_fx/fx/blood_splatter.tscn" id="25_5wec4"]
 
 [node name="Zombie" type="CharacterBody3D"]
 collision_layer = 4
@@ -109,3 +114,9 @@ stream = ExtResource("20_23kq2")
 volume_db = -4.0
 unit_size = 4.0
 bus = &"SFX"
+
+[node name="HitFx" type="Node" parent="." instance=ExtResource("21_hd1sx")]
+script = ExtResource("22_o7f5m")
+burst_scene = ExtResource("23_o7f5m")
+wound_scene = ExtResource("24_23hhx")
+splatter_scene = ExtResource("25_5wec4")

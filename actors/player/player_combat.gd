@@ -5,9 +5,10 @@ extends Node
 ## срабатывают без задержки сети. Врагов считает хост. Обмен — RPC на этой ноде
 ## (путь одинаков у всех пиров):
 ##   владелец → хост: report_hit, report_attack_result, report_clinch_end;
-##   хост → владелец: incoming_attack, release_clinch.
+##   хост → владелец: incoming_attack, release_clinch, horror_grab, horror_release.
 
-enum State { IDLE, ATTACK, BLOCK, CLINCH, STUNNED, DEAD }
+## Новые состояния — только в конец: state уходит по сети числом.
+enum State { IDLE, ATTACK, BLOCK, CLINCH, STUNNED, DEAD, GRABBED }
 ## Чем закончился удар по игроку (уходит хосту, тот передаёт атакующему).
 enum AttackResult { HIT, BLOCKED, PARRIED, CLINCH, GUARD_BROKEN, IGNORED }
 
@@ -41,8 +42,15 @@ var _swing_hits: int = 0
 var _clinch_attacker: NodePath
 var _clinch_strength: float = 1.0
 var _clinch_damage: float = 0.0
+## Хват хоррор-моба: кто держит, урон в секунду и шаг урона.
+var _grab_attacker: NodePath
+var _grab_dps: float = 0.0
+var _grab_tick: float = 0.5
+var _grab_time: float = 0.0
 ## Хост: последний засчитанный удар по каждой цели (instance_id → swing), против двойных попаданий.
 var _host_hits: Dictionary = {}
+## Навык «Живучесть»: накопленное восстановление, отдаётся целыми HP (меньше сетевых обновлений).
+var _regen_pool: float = 0.0
 
 @onready var _player: Player = owner
 @onready var _health: HealthComponent = %Health
@@ -71,7 +79,7 @@ func get_move_multiplier() -> float:
 			return rules.block_move_multiplier
 		State.STUNNED:
 			return rules.stunned_move_multiplier
-		State.CLINCH, State.DEAD:
+		State.CLINCH, State.DEAD, State.GRABBED:
 			return 0.0
 	return 1.0
 
@@ -137,7 +145,22 @@ func _physics_process(delta: float) -> void:
 		State.STUNNED:
 			if _timer >= _stun_time:
 				_set_state(State.BLOCK if wants_block else State.IDLE)
+		State.GRABBED:
+			_update_grab(delta)
 	_stamina.regen_blocked = state == State.BLOCK or state == State.CLINCH
+	_update_regen(delta)
+
+
+## Навык «Живучесть»: HP понемногу восстанавливается, пока жив.
+func _update_regen(delta: float) -> void:
+	var rate := _player.get_skill_bonus(SkillData.Stat.HP_REGEN)
+	if rate <= 0.0 or state == State.DEAD or _health.hp >= _health.max_hp:
+		_regen_pool = 0.0
+		return
+	_regen_pool += rate * delta
+	if _regen_pool >= 1.0:
+		_health.heal(floorf(_regen_pool))
+		_regen_pool -= floorf(_regen_pool)
 
 
 func _set_state(new_state: State) -> void:
@@ -173,7 +196,27 @@ func _on_sword_hit(hurtbox: Hurtbox) -> void:
 		return
 	_swing_hits += 1
 	hit_landed.emit()
+	_show_hit(hurtbox, target)
+	# Навык «Жажда крови»: попадание лечит.
+	var lifesteal := _player.get_skill_bonus(SkillData.Stat.LIFESTEAL)
+	if lifesteal > 0.0 and state != State.DEAD:
+		_health.heal(lifesteal)
 	report_hit.rpc_id(1, target.get_path(), swing_count)
+
+
+## Владелец: кровь и рана сразу в точке касания, не дожидаясь хоста (HitFx). В щит — без крови.
+func _show_hit(hurtbox: Hurtbox, target: Node3D) -> void:
+	var fx := HitFx.of(target)
+	if fx == null or (target.has_method("is_shielding_from") and target.is_shielding_from(_player.global_position)):
+		return
+	var aim := hurtbox.get_aim_point()
+	var query := PhysicsRayQueryParameters3D.create(_head.global_position, aim, hurtbox.collision_layer)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var hit := _player.get_world_3d().direct_space_state.intersect_ray(query)
+	var point: Vector3 = hit["position"] if not hit.is_empty() else aim
+	var normal: Vector3 = hit["normal"] if not hit.is_empty() else (_head.global_position - aim).normalized()
+	fx.play_predicted(point, normal)
 
 
 ## Владелец → хост: меч попал в цель.
@@ -216,7 +259,8 @@ func _resolve_attack(attacker_path: NodePath, damage: float, clinch_strength: fl
 		parried.emit()
 		return AttackResult.PARRIED
 	var multiplier := rules.magic_block_multiplier if kind == CombatRules.AttackKind.MAGIC else rules.block_stamina_multiplier
-	var cost := damage * multiplier
+	# Навык «Стальная стойка»: блок дешевле.
+	var cost := damage * multiplier * maxf(1.0 - _player.get_skill_bonus(SkillData.Stat.BLOCK_COST), 0.3)
 	_stamina.spend(cost)
 	if _stamina.stamina <= 0.0:
 		_break_guard()
@@ -283,7 +327,9 @@ func _start_clinch(attacker_path: NodePath, strength: float, damage: float) -> v
 func _clinch_click() -> void:
 	if not Input.is_action_pressed("block"):
 		return
-	clinch_progress = minf(clinch_progress + rules.clinch_click_fill, 1.0)
+	# Навык «Мёртвая хватка»: клик в клинче сильнее.
+	var fill := rules.clinch_click_fill * (1.0 + _player.get_skill_bonus(SkillData.Stat.CLINCH))
+	clinch_progress = minf(clinch_progress + fill, 1.0)
 	_stamina.restore(rules.clinch_click_stamina)
 	clinch_progress_changed.emit(clinch_progress)
 	if clinch_progress >= 1.0:
@@ -325,6 +371,51 @@ func release_clinch(attacker_path: NodePath) -> void:
 		clinch_progress = 0.0
 		clinch_ended.emit(true)
 		_set_state(State.BLOCK)
+
+
+# --- Хват хоррор-моба ---
+
+## Хост → владелец: моб схватил. Игрок стоит и теряет dps HP в секунду, пока моба не ударит
+## напарник (horror_release) или пока игрок не умрёт. Сам вырваться не может.
+@rpc("any_peer", "call_local", "reliable")
+func horror_grab(attacker_path: NodePath, dps: float, tick: float) -> void:
+	if not is_multiplayer_authority() or _sender_id() != 1 or state == State.DEAD:
+		return
+	if state == State.CLINCH:
+		# Клинч с другим мобом обрывается без урона.
+		clinch_progress = 0.0
+		clinch_ended.emit(false)
+		report_clinch_end.rpc_id(1, _clinch_attacker, false)
+	_grab_attacker = attacker_path
+	_grab_dps = dps
+	_grab_tick = maxf(tick, 0.1)
+	_grab_time = 0.0
+	_set_state(State.GRABBED)
+
+
+## Хост → владелец: моба отогнали.
+@rpc("any_peer", "call_local", "reliable")
+func horror_release(attacker_path: NodePath) -> void:
+	if not is_multiplayer_authority() or _sender_id() != 1:
+		return
+	if state == State.GRABBED and attacker_path == _grab_attacker:
+		_set_state(State.IDLE)
+
+
+## Кто держит игрока (хоррор-моб) или null.
+func get_grabber() -> Node3D:
+	return get_node_or_null(_grab_attacker) as Node3D if state == State.GRABBED else null
+
+
+func _update_grab(delta: float) -> void:
+	# Моб пропал (новая вылазка, хост убрал) — свободны.
+	if get_node_or_null(_grab_attacker) == null:
+		_set_state(State.IDLE)
+		return
+	_grab_time += delta
+	if _grab_time >= _grab_tick:
+		_grab_time -= _grab_tick
+		_take_damage(_grab_dps * _grab_tick)
 
 
 # --- Временная смерть (настоящая — этап 4) ---

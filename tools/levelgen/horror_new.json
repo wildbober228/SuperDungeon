@@ -1,0 +1,1394 @@
+[
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/enemies/horror.tres",
+"type": "Resource"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/enemies/horror.tres",
+"property": "script",
+"value": "res://resources/enemies/horror_data.gd"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"type": "AudioStreamRandomizer"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "streams_count",
+"value": 4
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "random_pitch",
+"value": 1.25
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "random_volume_offset_db",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "stream_0/stream",
+"value": "res://assets/sounds/oga_80_rpg/stones_01.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "stream_1/stream",
+"value": "res://assets/sounds/oga_80_rpg/stones_02.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "stream_2/stream",
+"value": "res://assets/sounds/oga_80_rpg/stones_03.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scrape.tres",
+"property": "stream_3/stream",
+"value": "res://assets/sounds/oga_80_rpg/stones_04.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"type": "AudioStreamRandomizer"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"property": "streams_count",
+"value": 3
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"property": "random_pitch",
+"value": 1.08
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"property": "random_volume_offset_db",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"property": "stream_0/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_roar_01.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"property": "stream_1/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_roar_02.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_scream.tres",
+"property": "stream_2/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_roar_03.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"type": "AudioStreamRandomizer"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "streams_count",
+"value": 4
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "random_pitch",
+"value": 1.1
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "random_volume_offset_db",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "stream_0/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_monster_01.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "stream_1/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_monster_02.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "stream_2/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_monster_03.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_grab.tres",
+"property": "stream_3/stream",
+"value": "res://assets/sounds/oga_80_rpg/creature_monster_04.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"type": "AudioStreamRandomizer"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "streams_count",
+"value": 4
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "random_pitch",
+"value": 1.2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "random_volume_offset_db",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "stream_0/stream",
+"value": "res://assets/sounds/oga_80_rpg/item_stone_01.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "stream_1/stream",
+"value": "res://assets/sounds/oga_80_rpg/item_stone_02.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "stream_2/stream",
+"value": "res://assets/sounds/oga_80_rpg/item_stone_03.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://resources/sfx/sfx_horror_crawl.tres",
+"property": "stream_3/stream",
+"value": "res://assets/sounds/oga_80_rpg/item_stone_04.ogg"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://actors/enemies/horror/horror_dark_material.tres",
+"type": "StandardMaterial3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_dark_material.tres",
+"property": "roughness",
+"value": 1.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_dark_material.tres",
+"property": "albedo_color",
+"value": {
+"r": 0.025,
+"g": 0.025,
+"b": 0.03,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://actors/enemies/horror/horror_face_material.tres",
+"type": "StandardMaterial3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_face_material.tres",
+"property": "roughness",
+"value": 0.9
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_face_material.tres",
+"property": "albedo_color",
+"value": {
+"r": 0.8,
+"g": 0.78,
+"b": 0.72,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_face_material.tres",
+"property": "emission_enabled",
+"value": true
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_face_material.tres",
+"property": "emission",
+"value": {
+"r": 0.75,
+"g": 0.74,
+"b": 0.7,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_face_material.tres",
+"property": "emission_energy_multiplier",
+"value": 0.06
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://actors/enemies/horror/horror_capsule.tres",
+"type": "CapsuleShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_capsule.tres",
+"property": "radius",
+"value": 0.35
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_capsule.tres",
+"property": "height",
+"value": 1.8
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://actors/enemies/horror/horror_hurt_shape.tres",
+"type": "CapsuleShape3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_hurt_shape.tres",
+"property": "radius",
+"value": 0.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://actors/enemies/horror/horror_hurt_shape.tres",
+"property": "height",
+"value": 2.1
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_type": "CharacterBody3D",
+"node_name": "Horror"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://actors/enemies/horror/horror.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "collision_layer",
+"value": 4
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "collision_mask",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "data",
+"value": "res://resources/enemies/horror.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "general_library",
+"value": "res://assets/models/kaykit_animations/Rig_Medium_General.glb"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "combat_library",
+"value": "res://assets/models/kaykit_animations/Rig_Medium_CombatMelee.glb"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "special_library",
+"value": "res://assets/models/kaykit_animations/Rig_Medium_Special.glb"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "movement_library",
+"value": "res://assets/models/kaykit_animations/Rig_Medium_MovementBasic.glb"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "advanced_library",
+"value": "res://assets/models/kaykit_animations/Rig_Medium_MovementAdvanced.glb"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "dark_material",
+"value": "res://actors/enemies/horror/horror_dark_material.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"property": "face_material",
+"value": "res://actors/enemies/horror/horror_face_material.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "CollisionShape3D",
+"node_name": "CollisionShape3D"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CollisionShape3D",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 0.9,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CollisionShape3D",
+"property": "shape",
+"value": "res://actors/enemies/horror/horror_capsule.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"instance_path": "res://assets/models/kaykit_skeletons/characters/Skeleton_Rogue.glb",
+"node_name": "Model"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Model",
+"property": "rotation",
+"value": {
+"x": 0.0,
+"y": 3.141592653589793,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Model",
+"property": "scale",
+"value": {
+"x": 0.85,
+"y": 1.25,
+"z": 0.85
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Model",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "AnimationPlayer",
+"node_name": "AnimationPlayer"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "AnimationPlayer",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "AnimationPlayer",
+"property": "root_node",
+"value": "../Model"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "NavigationAgent3D",
+"node_name": "Agent"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Agent",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Agent",
+"property": "path_desired_distance",
+"value": 0.6
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Agent",
+"property": "path_postprocessing",
+"value": 1
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Agent",
+"property": "height",
+"value": 1.8
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Agent",
+"property": "radius",
+"value": 0.4
+}
+],
+[
+"scene_action",
+{
+"action": "instance",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"instance_path": "res://components/hurtbox/hurtbox.tscn",
+"node_name": "Hurtbox"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox",
+"property": "collision_layer",
+"value": 16
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox",
+"property": "collision_mask",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox",
+"property": "monitoring",
+"value": false
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox",
+"node_type": "CollisionShape3D",
+"node_name": "Shape"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox/Shape",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 1.1,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Hurtbox/Shape",
+"property": "shape",
+"value": "res://actors/enemies/horror/horror_hurt_shape.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "MultiplayerSynchronizer",
+"node_name": "Sync"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "Sync",
+"property": "replication_config",
+"value": "res://actors/enemies/horror/horror_sync.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "StepSound"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 0.1,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "stream",
+"value": "res://resources/sfx/sfx_footstep.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "volume_db",
+"value": -16.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "unit_size",
+"value": 2.5
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "max_distance",
+"value": 14.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "StepSound",
+"property": "bus",
+"value": "SFX"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "ScreamSound"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 1.9,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "stream",
+"value": "res://resources/sfx/sfx_horror_scream.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "volume_db",
+"value": 2.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "unit_size",
+"value": 8.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "max_distance",
+"value": 60.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "ScreamSound",
+"property": "bus",
+"value": "SFX"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "GrabSound"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 1.9,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "stream",
+"value": "res://resources/sfx/sfx_horror_grab.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "volume_db",
+"value": 0.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "unit_size",
+"value": 5.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "max_distance",
+"value": 40.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "GrabSound",
+"property": "bus",
+"value": "SFX"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "HitSound"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 1.3,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "stream",
+"value": "res://resources/sfx/sfx_bone_hit.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "volume_db",
+"value": -4.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "unit_size",
+"value": 3.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "max_distance",
+"value": 25.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "HitSound",
+"property": "bus",
+"value": "SFX"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "CrawlSound"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "position",
+"value": {
+"x": 0.0,
+"y": 0.8,
+"z": 0.0
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "stream",
+"value": "res://resources/sfx/sfx_horror_crawl.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "volume_db",
+"value": -6.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "unit_size",
+"value": 3.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "max_distance",
+"value": 20.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror.tscn",
+"node_path": "CrawlSound",
+"property": "bus",
+"value": "SFX"
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_type": "Node3D",
+"node_name": "HorrorDirector"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://actors/enemies/horror/horror_director.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": ".",
+"property": "data",
+"value": "res://resources/enemies/horror.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": ".",
+"property": "horror_scene",
+"value": "res://actors/enemies/horror/horror.tscn"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": ".",
+"property": "voice_config",
+"value": "res://systems/voice/voice_config.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": ".",
+"node_type": "AudioStreamPlayer3D",
+"node_name": "Mimic"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "unique_name_in_owner",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "stream",
+"value": "res://components/voice_speaker/voice_generator.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "unit_size",
+"value": 5.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "max_distance",
+"value": 40.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "pitch_scale",
+"value": 0.93
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "bus",
+"value": "Voice"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "script",
+"value": "res://actors/enemies/horror/mimic_speaker.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://actors/enemies/horror/horror_director.tscn",
+"node_path": "Mimic",
+"property": "config",
+"value": "res://systems/voice/voice_config.tres"
+}
+]
+]

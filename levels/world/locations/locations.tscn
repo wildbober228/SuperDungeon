@@ -1,0 +1,750 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/pieces/location_area/location_area.tscn" id="1_haxta"]
+[ext_resource type="Script" path="res://levels/pieces/location_area/location_area.gd" id="2_88ynl"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_100x36x69.tres" id="3_88ynl"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_3x20_6x6.tres" id="4_nsj2r"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_12x20_6x6.tres" id="5_4o5w5"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x20_6x6.tres" id="6_ccg6t"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_21x20_6x6.tres" id="7_vata3"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_45x20_6x21.tres" id="8_7kdwh"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_27x20_6x18.tres" id="9_k4cge"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_3x20_6x12.tres" id="10_yh1ow"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x20_6x9.tres" id="11_orniy"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x20_6x18.tres" id="12_tuhce"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_3x20_6x15.tres" id="13_vfwcu"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_6x20_6x3.tres" id="14_mgm5s"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_12x3x12.tres" id="15_65b3r"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_12x10_6x12.tres" id="16_b5g33"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_15x3x12.tres" id="17_cmxna"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_6x3x33.tres" id="18_7ryxv"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_3x3x33.tres" id="19_m2m25"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_3x3x3.tres" id="20_jvqi5"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_12x3x3.tres" id="21_ffy7d"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_15x3x6.tres" id="22_gbu0r"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_39x3x6.tres" id="23_ruvfb"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x3x12.tres" id="24_y3iie"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_30x3x3.tres" id="25_m58g0"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_3x3x6.tres" id="26_a1ilu"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x3x6.tres" id="27_a1kyt"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_24x3x18.tres" id="28_xnc5i"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_6x20_6x9.tres" id="29_nfh8e"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_27x20_6x9.tres" id="30_em4h2"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x20_6x21.tres" id="31_0fjif"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_12x20_6x21.tres" id="32_cdewp"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_12x20_6x3.tres" id="33_oytyo"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_33x20_6x12.tres" id="34_mqbg4"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_6x20_6x21.tres" id="35_vmsg3"]
+[ext_resource type="Shape3D" path="res://levels/world/locations/box_9x20_6x12.tres" id="36_7yjf1"]
+
+[node name="Locations" type="Node3D"]
+
+[node name="Forest" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Опушка"
+
+[node name="Box1" type="CollisionShape3D" parent="Forest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 10.5)
+shape = ExtResource("3_88ynl")
+
+[node name="Gate" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Ворота"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7, -27)
+shape = ExtResource("4_nsj2r")
+
+[node name="Guardhouse" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Кордегардия"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Guardhouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 9.7, -27)
+shape = ExtResource("5_4o5w5")
+
+[node name="Stash" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Тайник"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Stash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 9.7, -27)
+shape = ExtResource("6_ccg6t")
+
+[node name="Armory" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Оружейная"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Armory"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 9.7, -27)
+shape = ExtResource("7_vata3")
+
+[node name="Courtyard" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Внешний двор"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Courtyard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7, -40.5)
+shape = ExtResource("8_7kdwh")
+
+[node name="Hall" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Главный зал"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Hall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7, -60)
+shape = ExtResource("9_k4cge")
+
+[node name="Corridor" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Узкий коридор"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Corridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7, -75)
+shape = ExtResource("10_yh1ow")
+
+[node name="Kitchen" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Кухня"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 9.7, -55.5)
+shape = ExtResource("11_orniy")
+
+[node name="Bakery" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Пекарня"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Bakery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 9.7, -64.5)
+shape = ExtResource("11_orniy")
+
+[node name="Servants" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Людская"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Servants"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 9.7, -60)
+shape = ExtResource("12_tuhce")
+
+[node name="NorthGallery" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Северная галерея"
+hunting = true
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="NorthGallery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 9.7, -76.5)
+shape = ExtResource("13_vfwcu")
+
+[node name="Box2" type="CollisionShape3D" parent="NorthGallery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 9.7, -82.5)
+shape = ExtResource("14_mgm5s")
+
+[node name="Tower0" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Башня — караульня"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Tower0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.9, -87)
+shape = ExtResource("15_65b3r")
+
+[node name="Tower1" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Башня — кладовая"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Tower1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.9, -87)
+shape = ExtResource("15_65b3r")
+
+[node name="Tower2" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Башня — казарма"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Tower2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.9, -87)
+shape = ExtResource("15_65b3r")
+
+[node name="Tower3" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Башня — стрелковая"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Tower3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 9.9, -87)
+shape = ExtResource("15_65b3r")
+
+[node name="Tower4" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Башня — покои коменданта"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Tower4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 12.9, -87)
+shape = ExtResource("15_65b3r")
+
+[node name="Tower5" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Внешний двор и главный зал"
+display_name = "Крыша башни"
+part_id = &"part_1"
+
+[node name="Box1" type="CollisionShape3D" parent="Tower5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 19.7, -87)
+shape = ExtResource("16_b5g33")
+
+[node name="Store" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Кладовые"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Store"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -2.1, -42)
+shape = ExtResource("17_cmxna")
+
+[node name="Passage" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Главный ход"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Passage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -2.1, -64.5)
+shape = ExtResource("18_7ryxv")
+
+[node name="Crypt" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Склеп"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Crypt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, -2.1, -63)
+shape = ExtResource("15_65b3r")
+
+[node name="Wine" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Винный погреб"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Wine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2.1, -63)
+shape = ExtResource("15_65b3r")
+
+[node name="Dungeon" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Темница"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Dungeon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -2.1, -87)
+shape = ExtResource("15_65b3r")
+
+[node name="Gallery" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Западная галерея"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Gallery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -2.1, -61.5)
+shape = ExtResource("19_m2m25")
+
+[node name="Box2" type="CollisionShape3D" parent="Gallery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -2.1, -46.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Box3" type="CollisionShape3D" parent="Gallery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, -2.1, -76.5)
+shape = ExtResource("21_ffy7d")
+
+[node name="Tunnel" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Главный туннель"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Tunnel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -2.1, -57)
+shape = ExtResource("22_gbu0r")
+
+[node name="North" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Северный туннель"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -2.1, -75)
+shape = ExtResource("23_ruvfb")
+
+[node name="Box2" type="CollisionShape3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -2.1, -70.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Box3" type="CollisionShape3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, -2.1, -70.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Drain" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Сток"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Drain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -2.1, -75)
+shape = ExtResource("24_y3iie")
+
+[node name="Lair" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Логово"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Lair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, -2.1, -78)
+shape = ExtResource("15_65b3r")
+
+[node name="South" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Южный лаз"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -2.1, -43.5)
+shape = ExtResource("25_m58g0")
+
+[node name="Box2" type="CollisionShape3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -2.1, -48)
+shape = ExtResource("26_a1ilu")
+
+[node name="Box3" type="CollisionShape3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -2.1, -52.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Ossuary" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Костница"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Ossuary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -2.1, -48)
+shape = ExtResource("27_a1kyt")
+
+[node name="Cistern" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Цистерна"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Cistern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, -2.1, -60)
+shape = ExtResource("28_xnc5i")
+
+[node name="Box2" type="CollisionShape3D" parent="Cistern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -2.1, -48)
+shape = ExtResource("26_a1ilu")
+
+[node name="Niches" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Погреба"
+display_name = "Ниша"
+hunting = true
+
+[node name="Box1" type="CollisionShape3D" parent="Niches"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.1, -52.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Box2" type="CollisionShape3D" parent="Niches"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, -2.1, -52.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Box3" type="CollisionShape3D" parent="Niches"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -2.1, -79.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Box4" type="CollisionShape3D" parent="Niches"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -2.1, -40.5)
+shape = ExtResource("20_jvqi5")
+
+[node name="Store2" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Кладовая казарм"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Store2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 9.7, -46.5)
+shape = ExtResource("29_nfh8e")
+
+[node name="Barracks" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Казармы"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Barracks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 9.7, -46.5)
+shape = ExtResource("30_em4h2")
+
+[node name="Mess" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Трапезная"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Mess"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 9.7, -61.5)
+shape = ExtResource("31_0fjif")
+
+[node name="Cloister" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Клуатр"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Cloister"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 9.7, -61.5)
+shape = ExtResource("32_cdewp")
+
+[node name="Box2" type="CollisionShape3D" parent="Cloister"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 9.7, -52.5)
+shape = ExtResource("33_oytyo")
+
+[node name="Box3" type="CollisionShape3D" parent="Cloister"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 9.7, -69)
+shape = ExtResource("5_4o5w5")
+
+[node name="Chapel" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Часовня"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Chapel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 9.7, -78)
+shape = ExtResource("34_mqbg4")
+
+[node name="Infirmary" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Лазарет"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Infirmary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 9.7, -46.5)
+shape = ExtResource("11_orniy")
+
+[node name="EastGallery" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Восточная галерея"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="EastGallery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.5, 9.7, -61.5)
+shape = ExtResource("35_vmsg3")
+
+[node name="Library" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Библиотека"
+hunting = true
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Library"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 9.7, -78)
+shape = ExtResource("36_7yjf1")
+
+[node name="Belfry0" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Колокольня — притвор"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Belfry0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 0.9, -60)
+shape = ExtResource("15_65b3r")
+
+[node name="Belfry1" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Колокольня — ризница"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Belfry1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 3.9, -60)
+shape = ExtResource("15_65b3r")
+
+[node name="Belfry2" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Колокольня — келья звонарей"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Belfry2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 6.9, -60)
+shape = ExtResource("15_65b3r")
+
+[node name="Belfry3" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Колокольня — оружейная"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Belfry3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 9.9, -60)
+shape = ExtResource("15_65b3r")
+
+[node name="Belfry4" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Колокольня — палата реликвий"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Belfry4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 12.9, -60)
+shape = ExtResource("15_65b3r")
+
+[node name="Belfry5" type="Area3D" parent="." instance=ExtResource("1_haxta")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_88ynl")
+region = "Казармы и часовня"
+display_name = "Крыша колокольни"
+part_id = &"part_2"
+
+[node name="Box1" type="CollisionShape3D" parent="Belfry5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.5, 19.7, -60)
+shape = ExtResource("16_b5g33")

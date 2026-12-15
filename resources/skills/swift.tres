@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/skills/skill_data.gd" id="1_tbyq6"]
+
+[resource]
+script = ExtResource("1_tbyq6")
+id = &"swift"
+title = "Лёгкий шаг"
+description = "Ходьба и бег на {v} быстрее"
+stat = 5
+per_rank = 0.04

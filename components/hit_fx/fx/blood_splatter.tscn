@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/fx/blood_splatter.png" id="1_8dm33"]
+[ext_resource type="Script" path="res://components/hit_fx/fading_decal.gd" id="1_rrkye"]
+
+[node name="BloodSplatter" type="Decal"]
+size = Vector3(1.1, 0.5, 1.1)
+texture_albedo = ExtResource("1_8dm33")
+normal_fade = 0.4
+cull_mask = 9
+script = ExtResource("1_rrkye")
+life = 45.0
+group = &"hit_splatters"

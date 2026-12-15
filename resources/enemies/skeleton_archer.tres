@@ -10,6 +10,7 @@ move_speed = 3.0
 turn_speed = 5.0
 clinch_strength = 0.0
 attack_kind = 1
+xp_reward = 15
 aggro_range = 18.0
 lose_range = 26.0
 shot_cooldown = 1.8

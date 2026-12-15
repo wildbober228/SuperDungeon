@@ -1,0 +1,65 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/objectives/objectives_panel.gd" id="1_wybhi"]
+[ext_resource type="Resource" path="res://resources/objectives/objectives.tres" id="2_c5qg4"]
+[ext_resource type="FontFile" path="res://assets/fonts/AlegreyaSC-Regular.ttf" id="3_03v3j"]
+
+[node name="Objectives" type="VBoxContainer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+script = ExtResource("1_wybhi")
+objectives = ExtResource("2_c5qg4")
+
+[node name="LocationLine" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+
+[node name="Header" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_fonts/font = ExtResource("3_03v3j")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.82, 0.68, 0.42, 1)
+text = "Цель"
+horizontal_alignment = 2
+
+[node name="ObjectiveTitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PromptLabel"
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="ObjectiveHint" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="ObjectiveProgress" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+
+[node name="SideHint" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 2
+autowrap_mode = 3

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ObjectiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/objectives/objective_data.gd" id="1_2hdr1"]
+
+[resource]
+script = ExtResource("1_2hdr1")
+title = "Поднимите флаг над Частью 1"
+hint = "Башня за главным залом. Держите E у флагштока и отбивайтесь от волн нежити."
+part_id = &"part_1"

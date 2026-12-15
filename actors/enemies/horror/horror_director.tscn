@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/horror/horror_director.gd" id="1_la3h8"]
+[ext_resource type="Resource" path="res://resources/enemies/horror.tres" id="2_rlapi"]
+[ext_resource type="PackedScene" path="res://actors/enemies/horror/horror.tscn" id="3_newas"]
+[ext_resource type="Resource" path="res://systems/voice/voice_config.tres" id="4_ly130"]
+[ext_resource type="AudioStream" path="res://components/voice_speaker/voice_generator.tres" id="5_y8fge"]
+[ext_resource type="Script" path="res://actors/enemies/horror/mimic_speaker.gd" id="6_cdqe0"]
+
+[node name="HorrorDirector" type="Node3D"]
+script = ExtResource("1_la3h8")
+data = ExtResource("2_rlapi")
+horror_scene = ExtResource("3_newas")
+voice_config = ExtResource("4_ly130")
+
+[node name="Mimic" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_y8fge")
+unit_size = 5.0
+pitch_scale = 0.93
+max_distance = 40.0
+bus = &"Voice"
+script = ExtResource("6_cdqe0")
+config = ExtResource("4_ly130")

@@ -62,6 +62,8 @@
 
 ### Подводные камни (спайк 2026-12-13)
 
+- **Корень вставленной UI-сцены с `layout_mode = 0` в экспорте теряет якоря** (2026-12-14): MCP `instance` пишет инстансу `layout_mode = 0`, из текстовой сцены якоря всё равно применяются, а в собранной игре панель уезжает в левый верхний угол. Корню инстанса ставим `layout_mode = 1` и `anchors_preset = -1` (или делаем корень сцены на весь экран, как `LocationTitle`). Детям внутри своей сцены это не мешает. Проверять UI сборки можно без Windows: `redot --main-pack build/windows/SuperDungeon.exe`.
+
 - **Основной MCP держит `project.godot` в памяти с начала сессии.** Любой его `set_setting / add_input / add_autoload` пересохраняет файл целиком и затирает всё, что изменилось после старта сессии: текстовые правки и правки помощника. Поэтому **настройки проекта меняем только через `tools/mcp_call.py`** (проверено: его свежий сервер читает файл с диска, мышь и `physical_keycode` остаются целы). Основной сервер — только `run`, `stop`, `output`, `get_info`.
 - **MCP-сервер при старте грузит `application/run/main_scene`.** Если такой сцены нет, сервер падает сразу, и в новой сессии инструментов `mcp__redot__*` не будет. Главная сцена должна существовать всегда.
 - **Новый `class_name` игра не видит**, пока не обновлён `.godot/global_script_class_cache.cfg`, а MCP его не обновляет. `code_intel validate` при этом отвечает «Valid». После создания или переименования скрипта с `class_name` запускаем:
@@ -370,5 +372,6 @@ python3 -I tools/itch_dl.py https://kaylousberg.itch.io/kaykit-dungeon-pack <п�
   - Пресет «Windows Desktop» — `export_presets.cfg` (текстом, MCP его не умеет): x86_64, данные встроены в exe (`embed_pck`), плюс `SuperDungeon.console.exe` для диагностики, без rcedit и подписи.
   - Экспорт (3 с): `redot --headless --path . --export-release "Windows Desktop" build/windows/SuperDungeon.exe`.
   - Дымовой тест на Linux без Wine: `redot --main-pack build/windows/SuperDungeon.exe -- --host --shot=5 --shot-path=… --quit=7` — запускает игру из данных внутри exe.
+  - **Графика на чужом железе** (2026-12-14): у друга на Windows были чёрные квадраты, вероятно баг AMD-драйвера с MSAA + SSAO. В настройках игры есть переключатели сглаживания (MSAA / SMAA / выкл) и эффектов (SSAO, туман, свечение), на AMD по умолчанию SMAA. Строка «Графика: …» в логе (`SuperDungeon.console.exe` или `%APPDATA%\Redot\app_userdata\SuperDungeon\logs\`) показывает видеокарту и выбранное. Встроенная AMD этой машины доступна как `--gpu-index 1` (RADV), но баг Windows-драйвера на ней не повторяется.
   - Архив другу: `build/SuperDungeon_win64.zip` (~48 МБ) — exe, console.exe и «КАК ИГРАТЬ.txt» (источник — `tools/windows_readme.txt`).
 - **Хосту (Linux)** перед игрой: поставить Tailscale (`curl -fsSL https://tailscale.com/install.sh | sh`, затем `sudo tailscale up`), пригласить друга в свою сеть или поделиться машиной, назвать ему свой 100.x-адрес (виден внизу главного меню). Если на машине включён файрвол — открыть UDP 7777. Если мешает другой VPN (на машине есть интерфейс `amn0`), на время игры выключить его.

@@ -70,7 +70,7 @@ func update_animation(speed: float, on_floor: bool, combat_state: int, swing_cou
 		PlayerCombat.State.BLOCK, PlayerCombat.State.CLINCH:
 			_play(&"combat/Melee_Blocking", 0.1)
 			return
-		PlayerCombat.State.STUNNED:
+		PlayerCombat.State.STUNNED, PlayerCombat.State.GRABBED:
 			_play(&"general/Hit_B", 0.05)
 			return
 		PlayerCombat.State.DEAD:

@@ -1,0 +1,1595 @@
+[
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/blood_material.tres",
+"type": "StandardMaterial3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_material.tres",
+"property": "albedo_color",
+"value": {
+"r": 0.33,
+"g": 0.02,
+"b": 0.02,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_material.tres",
+"property": "roughness",
+"value": 0.3
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"type": "ParticleProcessMaterial"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "direction",
+"value": {
+"x": 0.0,
+"y": 0.0,
+"z": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "spread",
+"value": 38.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "initial_velocity_min",
+"value": 2.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "initial_velocity_max",
+"value": 5.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "gravity",
+"value": {
+"x": 0.0,
+"y": -9.8,
+"z": 0.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "scale_min",
+"value": 0.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "scale_max",
+"value": 1.4
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "damping_min",
+"value": 0.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "damping_max",
+"value": 1.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "angular_velocity_min",
+"value": -360.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drops_process.tres",
+"property": "angular_velocity_max",
+"value": 360.0
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/blood_drop_mesh.tres",
+"type": "BoxMesh"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drop_mesh.tres",
+"property": "size",
+"value": {
+"x": 0.045,
+"y": 0.045,
+"z": 0.045
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_drop_mesh.tres",
+"property": "material",
+"value": "res://components/hit_fx/fx/blood_material.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"type": "ParticleProcessMaterial"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "direction",
+"value": {
+"x": 0.0,
+"y": 0.0,
+"z": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "spread",
+"value": 70.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "initial_velocity_min",
+"value": 0.8
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "initial_velocity_max",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "gravity",
+"value": {
+"x": 0.0,
+"y": -3.0,
+"z": 0.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "scale_min",
+"value": 1.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "scale_max",
+"value": 2.2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "damping_min",
+"value": 3.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "damping_max",
+"value": 5.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "angular_velocity_min",
+"value": -360.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_process.tres",
+"property": "angular_velocity_max",
+"value": 360.0
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/blood_spray_mesh.tres",
+"type": "BoxMesh"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_mesh.tres",
+"property": "size",
+"value": {
+"x": 0.09,
+"y": 0.09,
+"z": 0.09
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/blood_spray_mesh.tres",
+"property": "material",
+"value": "res://components/hit_fx/fx/blood_material.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_type": "Node3D",
+"node_name": "BloodBurst"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://actors/enemies/projectiles/one_shot_effect.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": ".",
+"property": "lifetime",
+"value": 1.2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": ".",
+"node_type": "GPUParticles3D",
+"node_name": "Drops"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "cast_shadow",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "amount",
+"value": 42
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "lifetime",
+"value": 0.8
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "one_shot",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "explosiveness",
+"value": 0.95
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "process_material",
+"value": "res://components/hit_fx/fx/blood_drops_process.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Drops",
+"property": "draw_pass_1",
+"value": "res://components/hit_fx/fx/blood_drop_mesh.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": ".",
+"node_type": "GPUParticles3D",
+"node_name": "Spray"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "cast_shadow",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "amount",
+"value": 12
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "lifetime",
+"value": 0.35
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "one_shot",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "explosiveness",
+"value": 0.95
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "process_material",
+"value": "res://components/hit_fx/fx/blood_spray_process.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_burst.tscn",
+"node_path": "Spray",
+"property": "draw_pass_1",
+"value": "res://components/hit_fx/fx/blood_spray_mesh.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/bone_chip_material.tres",
+"type": "StandardMaterial3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chip_material.tres",
+"property": "albedo_color",
+"value": {
+"r": 0.82,
+"g": 0.78,
+"b": 0.68,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chip_material.tres",
+"property": "roughness",
+"value": 0.8
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/bone_dust_material.tres",
+"type": "StandardMaterial3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_material.tres",
+"property": "albedo_color",
+"value": {
+"r": 0.42,
+"g": 0.4,
+"b": 0.36,
+"a": 0.45
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_material.tres",
+"property": "roughness",
+"value": 1.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_material.tres",
+"property": "transparency",
+"value": 1
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"type": "ParticleProcessMaterial"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "direction",
+"value": {
+"x": 0.0,
+"y": 0.0,
+"z": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "spread",
+"value": 45.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "initial_velocity_min",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "initial_velocity_max",
+"value": 4.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "gravity",
+"value": {
+"x": 0.0,
+"y": -9.8,
+"z": 0.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "scale_min",
+"value": 0.6
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "scale_max",
+"value": 1.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "damping_min",
+"value": 0.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "damping_max",
+"value": 1.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "angular_velocity_min",
+"value": -360.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chips_process.tres",
+"property": "angular_velocity_max",
+"value": 360.0
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/bone_chip_mesh.tres",
+"type": "BoxMesh"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chip_mesh.tres",
+"property": "size",
+"value": {
+"x": 0.05,
+"y": 0.05,
+"z": 0.05
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_chip_mesh.tres",
+"property": "material",
+"value": "res://components/hit_fx/fx/bone_chip_material.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"type": "ParticleProcessMaterial"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "direction",
+"value": {
+"x": 0.0,
+"y": 0.0,
+"z": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "spread",
+"value": 80.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "initial_velocity_min",
+"value": 0.4
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "initial_velocity_max",
+"value": 1.2
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "gravity",
+"value": {
+"x": 0.0,
+"y": -0.5,
+"z": 0.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "scale_min",
+"value": 1.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "scale_max",
+"value": 3.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "damping_min",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "damping_max",
+"value": 3.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "angular_velocity_min",
+"value": -360.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_process.tres",
+"property": "angular_velocity_max",
+"value": 360.0
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/bone_dust_mesh.tres",
+"type": "BoxMesh"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_mesh.tres",
+"property": "size",
+"value": {
+"x": 0.12,
+"y": 0.12,
+"z": 0.12
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/bone_dust_mesh.tres",
+"property": "material",
+"value": "res://components/hit_fx/fx/bone_dust_material.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_type": "Node3D",
+"node_name": "BoneBurst"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://actors/enemies/projectiles/one_shot_effect.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": ".",
+"property": "lifetime",
+"value": 1.2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": ".",
+"node_type": "GPUParticles3D",
+"node_name": "Chips"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "cast_shadow",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "amount",
+"value": 18
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "lifetime",
+"value": 0.9
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "one_shot",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "explosiveness",
+"value": 0.95
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "process_material",
+"value": "res://components/hit_fx/fx/bone_chips_process.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Chips",
+"property": "draw_pass_1",
+"value": "res://components/hit_fx/fx/bone_chip_mesh.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": ".",
+"node_type": "GPUParticles3D",
+"node_name": "Dust"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "cast_shadow",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "amount",
+"value": 10
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "lifetime",
+"value": 0.7
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "one_shot",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "explosiveness",
+"value": 0.95
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "process_material",
+"value": "res://components/hit_fx/fx/bone_dust_process.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_burst.tscn",
+"node_path": "Dust",
+"property": "draw_pass_1",
+"value": "res://components/hit_fx/fx/bone_dust_mesh.tres"
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/ichor_material.tres",
+"type": "StandardMaterial3D"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_material.tres",
+"property": "albedo_color",
+"value": {
+"r": 0.02,
+"g": 0.02,
+"b": 0.025,
+"a": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_material.tres",
+"property": "roughness",
+"value": 0.2
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"type": "ParticleProcessMaterial"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "direction",
+"value": {
+"x": 0.0,
+"y": 0.0,
+"z": 1.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "spread",
+"value": 40.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "initial_velocity_min",
+"value": 2.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "initial_velocity_max",
+"value": 5.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "gravity",
+"value": {
+"x": 0.0,
+"y": -9.8,
+"z": 0.0
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "scale_min",
+"value": 0.6
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "scale_max",
+"value": 1.6
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "damping_min",
+"value": 0.5
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "damping_max",
+"value": 1.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "angular_velocity_min",
+"value": -360.0
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drops_process.tres",
+"property": "angular_velocity_max",
+"value": 360.0
+}
+],
+[
+"resource_action",
+{
+"action": "create",
+"path": "res://components/hit_fx/fx/ichor_drop_mesh.tres",
+"type": "BoxMesh"
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drop_mesh.tres",
+"property": "size",
+"value": {
+"x": 0.05,
+"y": 0.05,
+"z": 0.05
+}
+}
+],
+[
+"resource_action",
+{
+"action": "modify",
+"path": "res://components/hit_fx/fx/ichor_drop_mesh.tres",
+"property": "material",
+"value": "res://components/hit_fx/fx/ichor_material.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_type": "Node3D",
+"node_name": "IchorBurst"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://actors/enemies/projectiles/one_shot_effect.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": ".",
+"property": "lifetime",
+"value": 1.2
+}
+],
+[
+"scene_action",
+{
+"action": "add",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": ".",
+"node_type": "GPUParticles3D",
+"node_name": "Drops"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "cast_shadow",
+"value": 0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "amount",
+"value": 36
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "lifetime",
+"value": 0.8
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "one_shot",
+"value": true
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "explosiveness",
+"value": 0.95
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "process_material",
+"value": "res://components/hit_fx/fx/ichor_drops_process.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/ichor_burst.tscn",
+"node_path": "Drops",
+"property": "draw_pass_1",
+"value": "res://components/hit_fx/fx/ichor_drop_mesh.tres"
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_type": "Decal",
+"node_name": "BloodSplatter"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://components/hit_fx/fading_decal.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "texture_albedo",
+"value": "res://assets/textures/fx/blood_splatter.png"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "size",
+"value": {
+"x": 1.1,
+"y": 0.5,
+"z": 1.1
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "cull_mask",
+"value": 9
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "normal_fade",
+"value": 0.4
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "life",
+"value": 45.0
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/blood_splatter.tscn",
+"node_path": ".",
+"property": "group",
+"value": "hit_splatters"
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_type": "Decal",
+"node_name": "WoundCuts"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://components/hit_fx/fading_decal.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_path": ".",
+"property": "texture_albedo",
+"value": "res://assets/textures/fx/wound_cuts.png"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_path": ".",
+"property": "size",
+"value": {
+"x": 0.38,
+"y": 0.8,
+"z": 0.38
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_path": ".",
+"property": "cull_mask",
+"value": 8
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_path": ".",
+"property": "normal_fade",
+"value": 0.4
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/wound_cuts.tscn",
+"node_path": ".",
+"property": "life",
+"value": 600.0
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_type": "Decal",
+"node_name": "BoneCracks"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://components/hit_fx/fading_decal.gd"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_path": ".",
+"property": "texture_albedo",
+"value": "res://assets/textures/fx/bone_cracks.png"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_path": ".",
+"property": "size",
+"value": {
+"x": 0.32,
+"y": 0.8,
+"z": 0.32
+}
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_path": ".",
+"property": "cull_mask",
+"value": 8
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_path": ".",
+"property": "normal_fade",
+"value": 0.4
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/fx/bone_cracks.tscn",
+"node_path": ".",
+"property": "life",
+"value": 600.0
+}
+],
+[
+"scene_action",
+{
+"action": "create",
+"scene_path": "res://components/hit_fx/hit_fx.tscn",
+"node_type": "Node",
+"node_name": "HitFx"
+}
+],
+[
+"scene_action",
+{
+"action": "set_prop",
+"scene_path": "res://components/hit_fx/hit_fx.tscn",
+"node_path": ".",
+"property": "script",
+"value": "res://components/hit_fx/hit_fx.gd"
+}
+]
+]

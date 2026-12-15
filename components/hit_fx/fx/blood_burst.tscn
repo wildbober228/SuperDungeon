@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/projectiles/one_shot_effect.gd" id="1_mr81u"]
+[ext_resource type="Material" path="res://components/hit_fx/fx/blood_drops_process.tres" id="2_104jm"]
+[ext_resource type="BoxMesh" path="res://components/hit_fx/fx/blood_drop_mesh.tres" id="3_vjh43"]
+[ext_resource type="Material" path="res://components/hit_fx/fx/blood_spray_process.tres" id="4_75ruh"]
+[ext_resource type="BoxMesh" path="res://components/hit_fx/fx/blood_spray_mesh.tres" id="5_mr0vs"]
+
+[node name="BloodBurst" type="Node3D"]
+script = ExtResource("1_mr81u")
+lifetime = 1.2
+
+[node name="Drops" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 42
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.95
+process_material = ExtResource("2_104jm")
+draw_pass_1 = ExtResource("3_vjh43")
+
+[node name="Spray" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.95
+process_material = ExtResource("4_75ruh")
+draw_pass_1 = ExtResource("5_mr0vs")
