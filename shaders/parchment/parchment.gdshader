@@ -21,8 +21,8 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 
-float lum(sampler2D tex, vec2 uv) {
-	return dot(texture(tex, uv).rgb, vec3(0.3, 0.59, 0.11));
+float lum(vec3 rgb) {
+	return dot(rgb, vec3(0.3, 0.59, 0.11));
 }
 
 void fragment() {
@@ -31,18 +31,18 @@ void fragment() {
 	vec2 d = abs(UV - 0.5) * 2.0;
 	paper = mix(paper, paper_dark.rgb * 0.75, smoothstep(0.8, 1.02, max(d.x, d.y)) * 0.7);
 	// Собель по яркости подложки: стены, столы, деревья — контуры.
-	float tl = lum(TEXTURE, UV + texel * vec2(-1.0, -1.0));
-	float t = lum(TEXTURE, UV + texel * vec2(0.0, -1.0));
-	float tr = lum(TEXTURE, UV + texel * vec2(1.0, -1.0));
-	float l = lum(TEXTURE, UV + texel * vec2(-1.0, 0.0));
-	float r = lum(TEXTURE, UV + texel * vec2(1.0, 0.0));
-	float bl = lum(TEXTURE, UV + texel * vec2(-1.0, 1.0));
-	float b = lum(TEXTURE, UV + texel * vec2(0.0, 1.0));
-	float br = lum(TEXTURE, UV + texel * vec2(1.0, 1.0));
+	float tl = lum(texture(TEXTURE, UV + texel * vec2(-1.0, -1.0)).rgb);
+	float t = lum(texture(TEXTURE, UV + texel * vec2(0.0, -1.0)).rgb);
+	float tr = lum(texture(TEXTURE, UV + texel * vec2(1.0, -1.0)).rgb);
+	float l = lum(texture(TEXTURE, UV + texel * vec2(-1.0, 0.0)).rgb);
+	float r = lum(texture(TEXTURE, UV + texel * vec2(1.0, 0.0)).rgb);
+	float bl = lum(texture(TEXTURE, UV + texel * vec2(-1.0, 1.0)).rgb);
+	float b = lum(texture(TEXTURE, UV + texel * vec2(0.0, 1.0)).rgb);
+	float br = lum(texture(TEXTURE, UV + texel * vec2(1.0, 1.0)).rgb);
 	float gx = (tr + 2.0 * r + br) - (tl + 2.0 * l + bl);
 	float gy = (bl + 2.0 * b + br) - (tl + 2.0 * t + tr);
 	float edge = clamp(length(vec2(gx, gy)) * edge_strength, 0.0, 1.0);
-	float fill = clamp(1.0 - lum(TEXTURE, UV) * 1.6, 0.0, 1.0) * fill_strength;
+	float fill = clamp(1.0 - lum(texture(TEXTURE, UV).rgb) * 1.6, 0.0, 1.0) * fill_strength;
 	float ink = clamp(max(edge * 0.9, fill), 0.0, 0.95);
 	float open = smoothstep(0.3, 0.7, texture(mask_tex, UV).r + (n - 0.5) * 0.35);
 	COLOR = vec4(mix(paper, ink_color.rgb, ink * open), 1.0);

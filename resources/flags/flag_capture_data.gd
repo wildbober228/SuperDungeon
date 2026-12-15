@@ -18,3 +18,13 @@ extends Resource
 @export var wave_radius: float = 14.0
 ## Мобы из волны сразу идут на ближайшего игрока не дальше этого, м (стены не мешают).
 @export var hunt_range: float = 60.0
+
+
+func wave_bounds(solo: bool) -> Vector2i:
+	if not solo:
+		return wave_size
+	return Vector2i(maxi(1, floori(wave_size.x * 0.5)), ceili(wave_size.y * 0.5))
+
+
+func wave_limit(solo: bool) -> int:
+	return ceili(max_wave_alive * 0.5) if solo else max_wave_alive

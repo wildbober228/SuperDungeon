@@ -1,5 +1,6 @@
-[gd_scene load_steps=94 format=3]
+[gd_scene load_steps=95 format=3]
 
+[ext_resource type="PackedScene" path="res://levels/castle/cellars/dust.tscn" id="94_dust"]
 [ext_resource type="Script" path="res://levels/castle/castle_part.gd" id="1_lt22g"]
 [ext_resource type="PackedScene" path="res://levels/pieces/wall_tall/wall_tall.tscn" id="3_wmlew"]
 [ext_resource type="PackedScene" path="res://levels/pieces/floor/floor.tscn" id="4_a3i7g"]
@@ -3399,3 +3400,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.5, -88.5)
 occluder = ExtResource("88_xd8tm")
 
 [node name="Wings" type="Node3D" parent="." instance=ExtResource("93_kfd8n")]
+
+[node name="HallMoonlight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.2, -66.5)
+light_color = Color(0.39, 0.59, 1, 1)
+light_energy = 1.15
+omni_range = 5.5
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 6.0
+
+[node name="HallDust" parent="." instance=ExtResource("94_dust")]
+position = Vector3(0, 1.5, -65)

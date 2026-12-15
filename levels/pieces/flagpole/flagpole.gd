@@ -31,6 +31,7 @@ enum State { IDLE, CAPTURING, RAISED }
 @export var wave_in: int = -1
 
 var _holders: Dictionary[int, bool] = {}
+var _prune_timer := 0.0
 var _wave_timer: float = 0.0
 var _wave_spawned: Array[Node] = []
 var _part: CastlePart
@@ -104,16 +105,21 @@ func _physics_process(delta: float) -> void:
 			return
 	if state != State.CAPTURING:
 		return
+	# Считаем всю группу, даже если напарник ушёл в соседнюю комнату.
+	var solo := get_tree().get_node_count_in_group("players") == 1
+	var limit := data.wave_limit(solo)
 	if _players_near():
 		_wave_timer -= delta
-		if _wave_timer <= 0.0:
-			_wave_timer = data.wave_interval
-			_spawn_wave()
-	# При полном отряде не обещаем игроку волну, которой не будет.
-	var full := _wave_spawned.size() >= data.max_wave_alive
-	if full:
+	_prune_timer -= delta
+	if not _wave_spawned.is_empty() and (_prune_timer <= 0.0 or _wave_timer <= 0.0):
+		_prune_timer = 0.25
 		_prune_wave()
-		full = _wave_spawned.size() >= data.max_wave_alive
+		if solo and _wave_spawned.is_empty():
+			_wave_timer = maxf(_wave_timer, 8.0)
+	if _wave_timer <= 0.0:
+		_wave_timer = data.wave_interval * (1.3 if solo else 1.0)
+		_spawn_wave(data.wave_bounds(solo), limit)
+	var full := _wave_spawned.size() >= limit
 	wave_in = -1 if full else ceili(maxf(_wave_timer, 0.0))
 
 
@@ -133,9 +139,8 @@ func _prune_wave() -> void:
 			_wave_spawned.remove_at(i)
 
 
-func _spawn_wave() -> void:
-	_prune_wave()
-	if _wave_spawned.size() >= data.max_wave_alive:
+func _spawn_wave(bounds: Vector2i, limit: int) -> void:
+	if _wave_spawned.size() >= limit:
 		return
 	var points: Array[Node3D] = []
 	for child in get_children():
@@ -144,7 +149,7 @@ func _spawn_wave() -> void:
 	var container := get_tree().get_first_node_in_group("enemies_root")
 	if points.is_empty() or container == null or data.wave_enemies.is_empty():
 		return
-	var count := mini(randi_range(data.wave_size.x, data.wave_size.y), data.max_wave_alive - _wave_spawned.size())
+	var count := mini(randi_range(bounds.x, bounds.y), limit - _wave_spawned.size())
 	for i in count:
 		var point := points[i % points.size()]
 		var enemy := data.wave_enemies.pick_random().instantiate() as Node3D

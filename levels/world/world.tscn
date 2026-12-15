@@ -26,7 +26,7 @@ light_energy = 0.6
 light_cull_mask = 1048571
 shadow_enabled = true
 directional_shadow_mode = 1
-directional_shadow_max_distance = 40.0
+directional_shadow_max_distance = 28.0
 
 [node name="Forest" type="Node3D" parent="." instance=ExtResource("3_b8p08")]
 
