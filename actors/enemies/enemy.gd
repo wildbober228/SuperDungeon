@@ -70,7 +70,8 @@ var _knockback := Vector3.ZERO
 var _knockback_decel: float = 0.0
 var _anim_started: bool = false
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var _flinch: float = 0.0
+var _flinch_left := 0.0
+var _flinch_strength := 0.0
 ## Время в текущей анимации-состоянии у каждого пира (для свечения мага и т. п.).
 var _anim_time: float = 0.0
 var _block_ready_in: float = 0.0
@@ -420,9 +421,12 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(sync_position, weight)
 		rotation.y = lerp_angle(rotation.y, sync_yaw, weight)
 	# Вздрагивание от удара и дрожь в клинче.
-	_flinch = move_toward(_flinch, 0.0, delta * 2.5)
+	if _flinch_left > 0.0:
+		_flinch_left = maxf(0.0, _flinch_left - delta)
+		var t := 1.0 - _flinch_left / 0.32
+		var rise := sin(minf(t * 3.0, 0.5) * PI)
+		_model.rotation.x = -_flinch_strength * rise * (1.0 - smoothstep(0.17, 1.0, t))
 	var shake := sin(Time.get_ticks_msec() * 0.05) * 0.03 if anim_state == State.CLINCH else 0.0
-	_model.rotation.x = -_flinch * 0.35
 	_model.rotation.z = shake
 	# Стоны — у каждого пира свои, синхронизировать их незачем.
 	if anim_state != State.DEAD and anim_state != State.SPAWNING:
@@ -446,8 +450,9 @@ func _update_far(delta: float) -> void:
 		_anim.active = near
 
 
-func _on_damaged(_amount: float) -> void:
-	_flinch = 1.0
+func _on_damaged(amount: float) -> void:
+	_flinch_left = 0.32
+	_flinch_strength = deg_to_rad(clampf(6.0 + amount * 0.45, 6.0, 18.0))
 	_hit_sound.play()
 	if _hit_fx:
 		_hit_fx.play_confirmed()

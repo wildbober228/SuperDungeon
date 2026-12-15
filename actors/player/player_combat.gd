@@ -14,7 +14,7 @@ enum AttackResult { HIT, BLOCKED, PARRIED, CLINCH, GUARD_BROKEN, IGNORED }
 
 signal state_changed(state: State)
 signal attack_started(swing: int)
-signal hit_landed
+signal hit_landed(shielded: bool)
 signal blocked_hit(stamina_cost: float)
 signal parried
 signal guard_broken
@@ -195,8 +195,10 @@ func _on_sword_hit(hurtbox: Hurtbox) -> void:
 	if not _player.get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 		return
 	_swing_hits += 1
-	hit_landed.emit()
-	_show_hit(hurtbox, target)
+	var shielded: bool = target.has_method("is_shielding_from") and target.is_shielding_from(_player.global_position)
+	hit_landed.emit(shielded)
+	if not shielded:
+		_show_hit(hurtbox, target)
 	# Навык «Жажда крови»: попадание лечит.
 	var lifesteal := _player.get_skill_bonus(SkillData.Stat.LIFESTEAL)
 	if lifesteal > 0.0 and state != State.DEAD:
@@ -207,7 +209,7 @@ func _on_sword_hit(hurtbox: Hurtbox) -> void:
 ## Владелец: кровь и рана сразу в точке касания, не дожидаясь хоста (HitFx). В щит — без крови.
 func _show_hit(hurtbox: Hurtbox, target: Node3D) -> void:
 	var fx := HitFx.of(target)
-	if fx == null or (target.has_method("is_shielding_from") and target.is_shielding_from(_player.global_position)):
+	if fx == null:
 		return
 	var aim := hurtbox.get_aim_point()
 	var query := PhysicsRayQueryParameters3D.create(_head.global_position, aim, hurtbox.collision_layer)

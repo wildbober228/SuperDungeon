@@ -272,7 +272,7 @@ func _connect_feedback() -> void:
 		if state != PlayerCombat.State.ATTACK:
 			_camera.cancel_swing())
 	_combat.hit_landed.connect(_view_model.hit_stop)
-	_combat.hit_landed.connect(_camera.shake.bind(hit_shake))
+	_combat.hit_landed.connect(_camera.shake.bind(hit_shake).unbind(1))
 	_combat.blocked_hit.connect(func(_cost: float) -> void:
 		_view_model.play_block_hit()
 		_camera.shake(0.35))

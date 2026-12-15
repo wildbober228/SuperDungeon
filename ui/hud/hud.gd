@@ -34,6 +34,7 @@ var _respawn_left: float = -1.0
 var _oil_fraction: float = 1.0
 var _announce_left: float = 0.0
 ## Метка попадания: прицел вспыхивает красным и раздувается.
+var _shield_mark := false
 var _hit_mark: float = 0.0
 
 @onready var _prompt: Label = %Prompt
@@ -104,8 +105,9 @@ func _process(delta: float) -> void:
 func _update_hit_mark(delta: float) -> void:
 	_hit_mark = maxf(_hit_mark - delta / hit_mark_time, 0.0)
 	var k := _hit_mark * _hit_mark
-	_crosshair.color = crosshair_color.lerp(hit_mark_color, k)
-	_crosshair.scale = Vector2.ONE * (1.0 + 1.6 * k)
+	var flash := Color(0.52, 0.8, 1.0) if _shield_mark else hit_mark_color
+	_crosshair.color = crosshair_color.lerp(flash, k)
+	_crosshair.scale = Vector2.ONE.lerp(Vector2(3.5, 1.0) if _shield_mark else Vector2(2.6, 2.6), k)
 
 
 func _find_local_player() -> Player:
@@ -129,7 +131,9 @@ func _bind(player: Player) -> void:
 	stamina.changed.connect(_on_stamina_changed)
 	combat.clinch_progress_changed.connect(_on_clinch_progress)
 	combat.state_changed.connect(_on_combat_state)
-	combat.hit_landed.connect(func() -> void: _hit_mark = 1.0)
+	combat.hit_landed.connect(func(shielded: bool) -> void:
+		_shield_mark = shielded
+		_hit_mark = 1.0)
 	var inventory := player.get_inventory()
 	_backpack.bind(inventory)
 	inventory.notice.connect(show_notice)

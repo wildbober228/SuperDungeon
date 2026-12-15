@@ -47,6 +47,8 @@ var _bob_weight: float = 0.0
 var _smooth_velocity := Vector3.ZERO
 var _attack_speed: float = 1.0
 var _state: int = 0
+var _kick_time := 0.0
+var _kick_strength := 0.0
 var _hit_stop_left: float = 0.0
 var _attack_time: float = -1.0
 var _hit_start: float = 0.26
@@ -133,6 +135,9 @@ func set_combat_state(state: int) -> void:
 	var previous := _state
 	_state = state
 	if state != PlayerCombat.State.ATTACK:
+		_kick_time = 0.0
+		_hit_stop_left = 0.0
+		_anim.speed_scale = 1.0
 		_attack_time = -1.0
 	match state:
 		PlayerCombat.State.IDLE:
@@ -155,8 +160,10 @@ func play_block_hit() -> void:
 		_play(&"block_hit", 0.03)
 
 
-func hit_stop() -> void:
+func hit_stop(shielded: bool) -> void:
 	_hit_stop_left = hit_stop_time
+	_kick_strength = 1.0 if shielded else 0.45
+	_kick_time = 0.18
 
 
 func _play(anim_name: StringName, blend: float, speed: float = 1.0) -> void:
@@ -191,6 +198,13 @@ func update_motion(local_velocity: Vector3, on_floor: bool, step_phase: float, d
 	_pivot.position = _rest_position + Vector3(_sway.x, -_sway.y, 0.0) + bob + Vector3(inertia.x, inertia.y * 0.5, inertia.z)
 	var tilt := deg_to_rad(strafe_tilt_degrees) * clampf(-local_velocity.x, -3.0, 3.0)
 	_pivot.rotation = _rest_rotation + Vector3(0.0, 0.0, tilt)
+	# Визуальный отскок не двигает камеру и область попадания.
+	if _kick_time > 0.0:
+		_kick_time = maxf(0.0, _kick_time - delta)
+		var t := 1.0 - _kick_time / 0.18
+		var kick := _kick_strength * sin(PI * t) * (1.0 - t) * 1.7
+		_pivot.position.z += 0.065 * kick
+		_pivot.rotation.x += deg_to_rad(6.0) * kick
 	if _held.visible:
 		_held.position = _held_rest + Vector3(_sway.x, -_sway.y, 0.0) * 0.6 + bob * 1.5 + Vector3(inertia.x, inertia.y * 0.5, inertia.z)
 
